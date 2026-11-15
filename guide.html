@@ -203,6 +203,9 @@
   .stop:hover .go-arrow, .stop:focus-visible .go-arrow { opacity: 1; transform: none; }
   @media (hover: none) { .stop .go-arrow { opacity: 1; transform: none; } }
   .stop:active { opacity: .7; }
+  .about h2 { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.01em; margin: 0 0 12px; }
+  .about p { max-width: 68ch; color: var(--muted); line-height: 1.65; margin: 0 0 10px; }
+  .about a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   @keyframes drawv { from { transform: scaleY(0); } }
   @media (min-width: 960px) {   /* wide screens: the route sits to the right of the headline */
     .hero-inner { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 40px; align-content: center; }
@@ -633,6 +636,12 @@
       <div class="sec-head"><div><h2 id="h-soon" data-i="soon.h">Coming up</h2><p data-i="soon.p">Dates and deadlines worth knowing about. Tap one to sign up.</p></div>
         <div class="tl-nav"><button type="button" id="tlPrev" aria-label="Earlier dates" data-i-aria="tl.prev" disabled>&larr;</button><button type="button" id="tlNext" aria-label="Later dates" data-i-aria="tl.next">&rarr;</button></div></div>
       <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="block reveal about" data-view="home" aria-labelledby="h-about">
+      <h2 id="h-about" data-i="about.h">Teen volunteering in Coquitlam, Port Coquitlam and Port Moody</h2>
+      <p data-i="about.p">This is a free, student-made list of volunteer opportunities for teens in the Tri-Cities. It covers city programs, libraries, arts centres, hatcheries, food banks and other nonprofits, and every listing is checked against the organization's own website. Use it to find where to start for your age, and see what each place asks for before you apply.</p>
+      <p data-i="about.links">Browse by city: <a href="#coquitlam">Coquitlam</a>, <a href="#port-coquitlam">Port Coquitlam</a>, <a href="#port-moody">Port Moody</a>, or <a href="#beyond">nearby cities</a> like Burnaby and Vancouver.</p>
     </section>
 
     <section class="block reveal home-next" data-view="home" aria-label="More">
@@ -1592,6 +1601,12 @@ const inCat = (l, c) => l.category === c || (l.also || []).includes(c);
 const CAT_NAMES = Object.keys(CATS);
 const state = { q: "", age: null, city: "All", cat: "All", path: null, openOnly: false, savedOnly: false, sort: "az", focus: false };
 let fromTile = false, backToTiles = false;
+// Each city has its own page (/coquitlam ...) that shows the Opportunities list for that city
+const CITY_PAGE = { "coquitlam": "Coquitlam", "port-coquitlam": "Port Coquitlam", "port-moody": "Port Moody" };
+const CITY_SLUG = { "Coquitlam": "coquitlam", "Port Coquitlam": "port-coquitlam", "Port Moody": "port-moody" };
+const HOME_TITLE = "Tri-Cities Teen Volunteer Opportunities | Coquitlam, Port Coquitlam, Port Moody";
+let cityPage = null;
+const cityCount = c => TRI_LIST.filter(l => l.city === c || l.city === "Tri-Cities wide").length;   // same rule as the city filter
 const $ = (id) => document.getElementById(id);
 
 // ---------- Language ----------
@@ -1661,14 +1676,13 @@ function stats() {
 }
 
 function routeStops() {
-  const n = c => TRI_LIST.filter(l => l.city === c || l.city === "Tri-Cities wide").length;   // same rule as the city filter
+  const n = cityCount;
   const opps = k => `${k} ${tr(k === 1 ? "tile.one" : "tile.many")}`;
   $("route").innerHTML = ["Coquitlam", "Port Coquitlam", "Port Moody"].map(c =>
     `<button class="stop" type="button" data-city="${c}"><b>${esc(cityName(c))}</b><small>${opps(n(c))}<span class="go-arrow" aria-hidden="true">→</span></small></button>`).join("") +
     `<button class="stop end" type="button" data-city=""><b>${tr("nav.beyond")}</b><small>${opps(BEYOND.length)}<span class="go-arrow" aria-hidden="true">→</span></small></button>`;
   $("route").querySelectorAll(".stop").forEach(b => b.onclick = () => {
-    if (!b.dataset.city) return goView("beyond");
-    reset(); state.city = b.dataset.city; syncChips(); render(); goView("find");
+    goView(b.dataset.city ? CITY_SLUG[b.dataset.city] : "beyond");
   });
 }
 
@@ -1802,6 +1816,10 @@ function render(still) {
   const topic = state.cat !== "All";
   $("h-find").textContent = topic ? catName(state.cat) : tr("find.h");
   $("findSub").textContent = topic ? tr("find.topic", { d: tr("catd." + state.cat) }) : tr("find.sub");
+  if (cityPage && state.city === cityPage && !topic) {
+    $("h-find").textContent = tr("city.h", { c: cityName(cityPage) });
+    $("findSub").textContent = tr("city.p", { c: cityName(cityPage), n: cityCount(cityPage) });
+  }
   if (!topic) state.focus = false;
   $("focusBar").hidden = !state.focus;
   $("finder").hidden = state.focus;
@@ -1937,7 +1955,7 @@ $("pathChip").onclick = () => { state.path = null; paths(); render(); };
 // =====================================================================
 //  PAGES: the header switches between views using #home, #find, #future, #guide
 // =====================================================================
-const VIEW_OF = { "": "home", home: "home", find: "find", future: "future", beyond: "beyond", guide: "guide", suggest: "guide" };
+const VIEW_OF = { "": "home", home: "home", "coquitlam": "find", "port-coquitlam": "find", "port-moody": "find", find: "find", future: "future", beyond: "beyond", guide: "guide", suggest: "guide" };
 const viewHref = n => CLEAN ? (n === "home" ? "/" : "/" + n) : "#" + n;
 function currentKey() {
   const h = location.hash.replace("#", "");
@@ -1964,8 +1982,9 @@ if (CLEAN) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest("a[href]");
     if (!a) return;
-    const m = a.getAttribute("href").match(/^\/([a-z]*)$/);
+    const m = a.getAttribute("href").match(/^[\/#]([a-z-]*)$/);
     if (!m || VIEW_OF[m[1]] === undefined) return;
+    if (a.getAttribute("href")[0] === "#" && (m[1] === "" || m[1] === "suggest")) return;   // plain in-page anchors
     e.preventDefault();
     goView(m[1] || "home");
   });
@@ -1974,6 +1993,15 @@ if (CLEAN) {
 function route(animate = true) {
   const h = currentKey();
   const v = VIEW_OF[h] || "home";
+  const cp = CITY_PAGE[h] || null;
+  if (cp) {
+    Object.assign(state, { city: cp, cat: "All", path: null, q: "", focus: false, openOnly: false, savedOnly: false });
+    $("q").value = ""; paths(); syncChips();
+    cityPage = cp; render();
+  } else if (cityPage && v === "find" && !fromTile) {   // left a city page for "Opportunities": show everything again
+    state.city = "All"; cityPage = null; syncChips(); render();
+  } else { cityPage = null; }
+  document.title = cp ? `Teen Volunteer Opportunities in ${cp}, BC | Tri-Cities Volunteer Finder` : HOME_TITLE;
   if (v === "find" && !fromTile && state.focus) { state.focus = false; render(); }
   fromTile = false;
   document.querySelectorAll("[data-view]").forEach(el => {
@@ -1992,7 +2020,7 @@ function route(animate = true) {
     else window.scrollTo(0, 0);
   };
   go(); setTimeout(go, 0); requestAnimationFrame(go);
-  track(v);
+  track(cp ? CITY_SLUG[cp] : v);
 }
 // Visit counting (GoatCounter): one hit per page view, including views reached via the header links
 let lastTracked = null;
