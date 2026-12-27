@@ -4,7 +4,10 @@
 // Run with:  node build.js   (or ./build.sh). Run after every change to index.html or translations.js.
 const fs = require("fs");
 const SITE = "https://tricitiesvolunteer.ca";
-const src = fs.readFileSync(__dirname + "/index.html", "utf8");
+// The translations.js link carries a short code made from its contents. When the text changes the code changes,
+// so browsers fetch the new file instead of using an old saved copy with the new page.
+const ver = require("crypto").createHash("md5").update(fs.readFileSync(__dirname + "/translations.js")).digest("hex").slice(0, 8);
+const src = fs.readFileSync(__dirname + "/index.html", "utf8").replace(/<script src="translations\.js[^"]*">/, `<script src="translations.js?v=${ver}">`);
 global.window = {}; eval(fs.readFileSync(__dirname + "/translations.js", "utf8") + ";global.I18N=I18N");
 const EN = I18N.en;
 const base = src.replace(/<!-- faq-data -->[\s\S]*?<!-- \/faq-data -->\n?/, "");   // the FAQ data belongs to the home page only
@@ -70,7 +73,7 @@ const N = tri.length, built = [];
 // so the FAQ structured data is written into index.html between two markers.
 let home = base;
 home = home.replace("</head>", `<!-- faq-data --><script type="application/ld+json">${JSON.stringify(faq)}</script><!-- /faq-data -->\n</head>`);
-if (home !== src) fs.writeFileSync(__dirname + "/index.html", home);
+fs.writeFileSync(__dirname + "/index.html", home);
 
 built.push(page("find", {
   title: PAGE_TITLES.find,
