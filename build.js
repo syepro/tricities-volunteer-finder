@@ -77,13 +77,13 @@ fs.writeFileSync(__dirname + "/index.html", home);
 
 built.push(page("find", {
   title: PAGE_TITLES.find,
-  desc: `${N} youth volunteer opportunities in the Tri-Cities, filtered by age, city and interest. Every listing is checked against the organization's own website.`,
+  desc: `${N} youth volunteer opportunities in the Tri-Cities, filtered by age, city and interest. Made by a local student.`,
   list: tri, ld: [itemList("Teen volunteer opportunities in the Tri-Cities", tri, "/find")] }));
 for (const [slug, c] of [["coquitlam", "Coquitlam"], ["port-coquitlam", "Port Coquitlam"], ["port-moody", "Port Moody"]]) {
   const L = inCity(c);
   built.push(page(slug, {
     title: PAGE_TITLES.city(c),
-    desc: `${L.length} youth volunteer opportunities for teens in ${c}, BC, from city programs, libraries and nonprofits. Every listing is checked against the organization's own website.`,
+    desc: `${L.length} youth volunteer opportunities for teens in ${c}, BC, from city programs, libraries and nonprofits. Made by a local student.`,
     h: EN["city.h"].replace("{c}", c), sub: EN["city.p"].replace("{c}", c).replace("{n}", L.length),
     list: L, ld: [itemList(`Teen volunteer opportunities in ${c}`, L, "/" + slug)] }));
 }
