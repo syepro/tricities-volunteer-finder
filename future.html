@@ -23,8 +23,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tri-Cities Teen Volunteer Opportunities | Coquitlam, Port Coquitlam, Port Moody</title>
-<meta name="description" content="Youth volunteer opportunities in Coquitlam, Port Coquitlam and Port Moody, all in one place and checked against each organization's website.">
+<title>Volunteering for Your Future Career: Engineering, Health, Law &amp; More | Tri-Cities</title>
+<meta name="description" content="Pick a career you're curious about and see Tri-Cities volunteer roles that build experience for it, from engineering and health care to law, teaching and the arts.">
 <meta name="theme-color" content="#1f6b4a">
 <link rel="canonical" href="https://tricitiesvolunteer.ca/future">
 <!-- Google Search Console: add the verification meta tag here if you verify that way
@@ -43,8 +43,8 @@
 <!-- Link preview (what shows when the link is shared in a chat or on social media) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tricitiesvolunteer.ca/future">
-<meta property="og:title" content="Tri-Cities Teen Volunteer Finder">
-<meta property="og:description" content="Find youth volunteer opportunities in Coquitlam, Port Coquitlam and Port Moody, all in one place.">
+<meta property="og:title" content="Volunteering for Your Future Career: Engineering, Health, Law &amp; More | Tri-Cities">
+<meta property="og:description" content="Pick a career you're curious about and see Tri-Cities volunteer roles that build experience for it, from engineering and health care to law, teaching and the arts.">
 <meta property="og:image" content="https://tricitiesvolunteer.ca/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -52,8 +52,8 @@
 <meta property="og:site_name" content="Tri-Cities Teen Volunteer Finder">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tri-Cities Teen Volunteer Finder">
-<meta name="twitter:description" content="Find youth volunteer opportunities in Coquitlam, Port Coquitlam and Port Moody, all in one place.">
+<meta name="twitter:title" content="Volunteering for Your Future Career: Engineering, Health, Law &amp; More | Tri-Cities">
+<meta name="twitter:description" content="Pick a career you're curious about and see Tri-Cities volunteer roles that build experience for it, from engineering and health care to law, teaching and the arts.">
 <meta name="twitter:image" content="https://tricitiesvolunteer.ca/og-image.png">
 <meta name="twitter:image:alt" content="Find your volunteer spot in the Tri-Cities">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -206,6 +206,16 @@
   .about h2 { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.01em; margin: 0 0 12px; }
   .about p { max-width: 68ch; color: var(--muted); line-height: 1.65; margin: 0 0 10px; }
   .about a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .faq h2 { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.01em; margin: 0 0 12px; }
+  .faq details { border-top: 1px solid var(--line); max-width: 760px; }
+  .faq details:last-of-type { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; padding: 16px 32px 16px 0; font-weight: 600; font-size: 17px; list-style: none; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 22px; color: var(--green); transition: transform .2s cubic-bezier(.23,1,.32,1); }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { margin: 0 0 16px; color: var(--muted); line-height: 1.65; max-width: 68ch; }
+  .faq a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .foot-browse a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   @keyframes drawv { from { transform: scaleY(0); } }
   @media (min-width: 960px) {   /* wide screens: the route sits to the right of the headline */
     .hero-inner { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 40px; align-content: center; }
@@ -571,19 +581,19 @@
 
 <nav class="topbar" aria-label="Main">
   <div class="wrap topbar-inner">
-    <a class="brand" href="#home" aria-label="Tri-Cities Teen Volunteer Finder, home">
+    <a class="brand" href="/" aria-label="Tri-Cities Teen Volunteer Finder, home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1f6b4a"/><path d="M5 23l7-9 4 5 3-4 8 8z" fill="#9fe0bd"/><circle cx="23" cy="10" r="3" fill="#f2b33d"/></svg>
       <span><small>Tri-Cities Teen</small>Volunteer Finder</span>
     </a>
     <div class="navlinks" id="navlinks">
-      <a href="#home" data-nav="home" data-i="nav.home">Home</a>
-      <a href="#find" data-nav="find" data-i="nav.find">Opportunities</a>
-      <a href="#future" data-nav="future" data-i="nav.future">Your future</a>
-      <a href="#beyond" data-nav="beyond" data-i="nav.beyond">Nearby cities</a>
-      <a href="#guide" data-nav="guide" data-i="nav.guide">How it works</a>
+      <a href="/" data-nav="home" data-i="nav.home">Home</a>
+      <a href="/find" data-nav="find" data-i="nav.find">Opportunities</a>
+      <a href="/future" data-nav="future" data-i="nav.future">Your future</a>
+      <a href="/beyond" data-nav="beyond" data-i="nav.beyond">Nearby cities</a>
+      <a href="/guide" data-nav="guide" data-i="nav.guide">How it works</a>
     </div>
     <div class="lang"><button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" data-i-aria="lang.label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><span class="cur" id="langCur">English</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="lang-menu" id="langMenu" role="listbox"></ul></div>
-    <a class="btn small nav-cta" href="#find" data-i="nav.cta">Find</a>
+    <a class="btn small nav-cta" href="/find" data-i="nav.cta">Find</a>
     <button class="menu-btn" type="button" id="menuBtn" aria-label="Menu" data-i-aria="nav.menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -594,11 +604,11 @@
     <h1 id="heroH1">Find your<br><em class="rot"><span id="rotWord">volunteer spot</span></em><br>in the <span style="white-space:nowrap">Tri-Cities.</span></h1>
     <p class="lede" data-i="hero.lede">Youth volunteer opportunities from cities, libraries, arts centres, hatcheries and nonprofits, all in one place. Every listing is checked against the organization's own website.</p>
     <div class="hero-cta">
-      <a class="btn" href="#find">
+      <a class="btn" href="/find">
         <span data-i="hero.cta">Find opportunities</span>
         <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="btn ghost" href="#guide" data-i="hero.cta2">New to volunteering?</a>
+      <a class="btn ghost" href="/guide" data-i="hero.cta2">New to volunteering?</a>
     </div>
     <!-- City shortcuts: one stop per city (filled in by the script) -->
     <div class="route" id="route"></div>
@@ -641,13 +651,24 @@
     <section class="block reveal about" data-view="home" aria-labelledby="h-about">
       <h2 id="h-about" data-i="about.h">Teen volunteering in Coquitlam, Port Coquitlam and Port Moody</h2>
       <p data-i="about.p">This is a free, student-made list of volunteer opportunities for teens in the Tri-Cities. It covers city programs, libraries, arts centres, hatcheries, food banks and other nonprofits, and every listing is checked against the organization's own website. Use it to find where to start for your age, and see what each place asks for before you apply.</p>
-      <p data-i="about.links">Browse by city: <a href="#coquitlam">Coquitlam</a>, <a href="#port-coquitlam">Port Coquitlam</a>, <a href="#port-moody">Port Moody</a>, or <a href="#beyond">nearby cities</a> like Burnaby and Vancouver.</p>
+      <p data-i="about.ages">Browse by age: <a href="/age-13">13</a>, <a href="/age-14">14</a>, <a href="/age-15">15</a>, <a href="/age-16">16 and up</a>.</p>
+      <p data-i="about.links">Browse by city: <a href="/coquitlam">Coquitlam</a>, <a href="/port-coquitlam">Port Coquitlam</a>, <a href="/port-moody">Port Moody</a>, or <a href="/beyond">nearby cities</a> like Burnaby and Vancouver.</p>
+    </section>
+
+    <section class="block reveal faq" data-view="home" aria-labelledby="h-faq">
+      <h2 id="h-faq" data-i="faq.h">Questions teens ask</h2>
+      <details><summary data-i="faq.q1">Where can a 13-year-old volunteer in the Tri-Cities?</summary><p data-i="faq.a1">The Coquitlam and Port Moody libraries, the City of Coquitlam, Place des Arts, the BC SPCA and ACCESS Youth Outreach all take volunteers at 13. See <a href="/age-13">every listing open to 13-year-olds</a>.</p></details>
+      <details><summary data-i="faq.q2">Where can I volunteer at 14 or 15?</summary><p data-i="faq.a2">Most city recreation programs start at 14 or 15, along with library programs like Reading Buddies and arts centre events. See listings for <a href="/age-14">14-year-olds</a> and <a href="/age-15">15-year-olds</a>.</p></details>
+      <details><summary data-i="faq.q3">Do I need a criminal record check?</summary><p data-i="faq.a3">Many programs that work with children ask for one, including the libraries and city programs. Each listing says what's needed. In BC, checks for volunteers are usually free.</p></details>
+      <details><summary data-i="faq.q4">Do volunteer hours count for school?</summary><p data-i="faq.a4">Many students use volunteer hours for school or for scholarship and university applications. Ask your school's career centre what counts, and keep a record of your hours, dates and a supervisor's contact.</p></details>
+      <details><summary data-i="faq.q5">How do I apply?</summary><p data-i="faq.a5">Open a listing and follow its "How to apply" steps on the organization's own website. This site doesn't take applications.</p></details>
+      <details><summary data-i="faq.q6">Is this an official site?</summary><p data-i="faq.a6">No. It's a free list made by a Tri-Cities student. Every listing links to the organization's own page and shows the date it was last checked.</p></details>
     </section>
 
     <section class="block reveal home-next" data-view="home" aria-label="More">
-      <a href="#future" class="next-link"><b data-i="next.future.b">Planning for university?</b><span data-i="next.future.s">See volunteering that fits your future major →</span></a>
-      <a href="#beyond" class="next-link"><b data-i="next.far.b">Willing to travel?</b><span data-i="next.far.s"><span class="beyondN"></span> more in Burnaby, Vancouver &amp; nearby →</span></a>
-      <a href="#guide" class="next-link"><b data-i="next.guide.b">New to volunteering?</b><span data-i="next.guide.s">How applying works, plus common questions →</span></a>
+      <a href="/future" class="next-link"><b data-i="next.future.b">Planning for university?</b><span data-i="next.future.s">See volunteering that fits your future major →</span></a>
+      <a href="/beyond" class="next-link"><b data-i="next.far.b">Willing to travel?</b><span data-i="next.far.s"><span class="beyondN"></span> more in Burnaby, Vancouver &amp; nearby →</span></a>
+      <a href="/guide" class="next-link"><b data-i="next.guide.b">New to volunteering?</b><span data-i="next.guide.s">How applying works, plus common questions →</span></a>
     </section>
 
     <section class="block reveal" id="future" aria-labelledby="h-future" data-view="future">
@@ -703,9 +724,9 @@
           </select>
         </div>
       </div>
-      <a class="far-hint" id="farHint" href="#beyond" hidden></a>
+      <a class="far-hint" id="farHint" href="/beyond" hidden></a>
       <div class="grid" id="list"></div>
-      <a class="beyond-cta" href="#beyond"><b data-i="far.cta.b">Want more options?</b> <span data-i="far.cta.s"><span class="beyondN"></span> more opportunities in Burnaby, New Westminster, Vancouver and other nearby cities →</span></a>
+      <a class="beyond-cta" href="/beyond"><b data-i="far.cta.b">Want more options?</b> <span data-i="far.cta.s"><span class="beyondN"></span> more opportunities in Burnaby, New Westminster, Vancouver and other nearby cities →</span></a>
     </section>
 
     <section class="block" id="beyond" aria-labelledby="h-beyond" data-view="beyond">
@@ -763,6 +784,7 @@
 <footer>
   <div class="wrap">
     <div data-i="foot.1"><b>Tri-Cities Teen Volunteer Finder</b>, built by a Tri-Cities student to make volunteering easier to find.</div>
+    <div class="foot-browse" data-i="foot.browse"><a href="/coquitlam">Coquitlam</a> · <a href="/port-coquitlam">Port Coquitlam</a> · <a href="/port-moody">Port Moody</a> · <a href="/beyond">Nearby cities</a> · By age: <a href="/age-13">13</a> · <a href="/age-14">14</a> · <a href="/age-15">15</a> · <a href="/age-16">16+</a></div>
     <div data-i="foot.2">Questions, corrections or a listing to add? Email <a href="mailto:hello@tricitiesvolunteer.ca">hello@tricitiesvolunteer.ca</a>.</div>
     <div data-i="foot.3">Every listing was checked against the organization's own website on the date shown. Where an organization's page doesn't give a minimum age, we use the age from the SD43 Youth Volunteer Directory and say so, or show "Check age". Programs change often, so always confirm on the organization's page before applying.</div>
   </div>
@@ -1646,8 +1668,21 @@ let fromTile = false, backToTiles = false;
 // Each city has its own page (/coquitlam ...) that shows the Opportunities list for that city
 const CITY_PAGE = { "coquitlam": "Coquitlam", "port-coquitlam": "Port Coquitlam", "port-moody": "Port Moody" };
 const CITY_SLUG = { "Coquitlam": "coquitlam", "Port Coquitlam": "port-coquitlam", "Port Moody": "port-moody" };
-const HOME_TITLE = "Tri-Cities Teen Volunteer Opportunities | Coquitlam, Port Coquitlam, Port Moody";
+// Browser-tab and search-result titles for each page. build.js uses the same ones for the page files.
+const PAGE_TITLES = {
+  home: "Tri-Cities Teen Volunteer Opportunities | Coquitlam, Port Coquitlam, Port Moody",
+  find: "All Teen Volunteer Opportunities in Coquitlam, Port Coquitlam & Port Moody",
+  beyond: "Teen Volunteer Opportunities Near the Tri-Cities: Burnaby, Vancouver & More",
+  future: "Volunteering for Your Future Career: Engineering, Health, Law & More | Tri-Cities",
+  guide: "How to Start Volunteering as a Teen in the Tri-Cities: A Step-by-Step Guide",
+  city: c => `Teen Volunteer Opportunities in ${c}, BC | Tri-Cities Volunteer Finder`,
+  age: a => `Volunteer Opportunities for ${a}-Year-Olds in the Tri-Cities, BC`
+};
 let cityPage = null;
+// Age pages (/age-13 ...): the Opportunities list for one age
+const AGE_PAGE = { "age-13": 13, "age-14": 14, "age-15": 15, "age-16": 16 };
+let agePage = null;
+const ageCount = a => TRI_LIST.filter(l => !l.minAge || l.minAge <= a).length;   // same rule as the age filter
 const cityCount = c => TRI_LIST.filter(l => l.city === c || l.city === "Tri-Cities wide").length;   // same rule as the city filter
 const $ = (id) => document.getElementById(id);
 
@@ -1670,6 +1705,7 @@ function applyStatic() {
   document.querySelectorAll("[data-i-aria]").forEach(el => { el.setAttribute("aria-label", tr(el.dataset.iAria)); });
   const link = CLEAN ? ` <a href="https://translate.google.com/translate?sl=en&tl=${LANG === "zh" ? "zh-CN" : LANG}&u=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">${tr("note.link")}</a>` : "";
   document.querySelectorAll(".lang-note").forEach(n => { n.hidden = LANG === "en"; n.innerHTML = tr("note.en") + link; });
+  if (linksReady) fixLinks();
 }
 function fitRot() { const w = $("rotWord"); if (w) w.parentElement.style.setProperty("--uw", w.offsetWidth + "px"); }
 function heroText() {
@@ -1862,6 +1898,10 @@ function render(still) {
     $("h-find").textContent = tr("city.h", { c: cityName(cityPage) });
     $("findSub").textContent = tr("city.p", { c: cityName(cityPage), n: cityCount(cityPage) });
   }
+  if (agePage && state.age === agePage && state.city === "All" && !topic) {
+    $("h-find").textContent = tr("age.h", { a: agePage });
+    $("findSub").textContent = tr("age.p", { a: agePage, n: ageCount(agePage) });
+  }
   if (!topic) state.focus = false;
   $("focusBar").hidden = !state.focus;
   $("finder").hidden = state.focus;
@@ -1997,7 +2037,7 @@ $("pathChip").onclick = () => { state.path = null; paths(); render(); };
 // =====================================================================
 //  PAGES: the header switches between views using #home, #find, #future, #guide
 // =====================================================================
-const VIEW_OF = { "": "home", home: "home", "coquitlam": "find", "port-coquitlam": "find", "port-moody": "find", find: "find", future: "future", beyond: "beyond", guide: "guide", suggest: "guide" };
+const VIEW_OF = { "": "home", home: "home", "age-13": "find", "age-14": "find", "age-15": "find", "age-16": "find", "coquitlam": "find", "port-coquitlam": "find", "port-moody": "find", find: "find", future: "future", beyond: "beyond", guide: "guide", suggest: "guide" };
 const viewHref = n => CLEAN ? (n === "home" ? "/" : "/" + n) : "#" + n;
 function currentKey() {
   const h = location.hash.replace("#", "");
@@ -2015,11 +2055,17 @@ function goView(n) {
   if (location.pathname + location.hash !== viewHref(n)) history.pushState(null, "", viewHref(n));
   route();
 }
-if (CLEAN) {
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    const n = a.getAttribute("href").slice(1);
+var linksReady = false;   // applyStatic() runs before this point the first time
+// Links in the page are written as real paths (/find, /coquitlam) so search engines can follow them.
+// Off the live domain (preview), they become #links instead.
+function fixLinks(root = document) {
+  root.querySelectorAll('a[href^="#"], a[href^="/"]').forEach(a => {
+    const raw = a.getAttribute("href"), n = raw === "/" ? "home" : raw.replace(/^[\/#]/, "");
     if (VIEW_OF[n] !== undefined && n !== "suggest" && n !== "") a.setAttribute("href", viewHref(n));
   });
+}
+fixLinks(); linksReady = true;
+if (CLEAN) {
   document.addEventListener("click", e => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest("a[href]");
@@ -2035,15 +2081,15 @@ if (CLEAN) {
 function route(animate = true) {
   const h = currentKey();
   const v = VIEW_OF[h] || "home";
-  const cp = CITY_PAGE[h] || null;
-  if (cp) {
-    Object.assign(state, { city: cp, cat: "All", path: null, q: "", focus: false, openOnly: false, savedOnly: false });
-    $("q").value = ""; paths(); syncChips();
-    cityPage = cp; render();
-  } else if (cityPage && v === "find" && !fromTile) {   // left a city page for "Opportunities": show everything again
-    state.city = "All"; cityPage = null; syncChips(); render();
-  } else { cityPage = null; }
-  document.title = cp ? `Teen Volunteer Opportunities in ${cp}, BC | Tri-Cities Volunteer Finder` : HOME_TITLE;
+  const cp = CITY_PAGE[h] || null, ap = AGE_PAGE[h] || null;
+  if (cp || ap) {
+    Object.assign(state, { city: cp || "All", age: ap, cat: "All", path: null, q: "", focus: false, openOnly: false, savedOnly: false });
+    $("q").value = ""; $("age").value = ap || ""; paths(); syncChips();
+    cityPage = cp; agePage = ap; render();
+  } else if ((cityPage || agePage) && v === "find" && !fromTile) {   // left a city or age page for "Opportunities": show everything again
+    state.city = "All"; state.age = null; $("age").value = ""; cityPage = null; agePage = null; syncChips(); render();
+  } else { cityPage = null; agePage = null; }
+  document.title = cp ? PAGE_TITLES.city(cp) : ap ? PAGE_TITLES.age(ap) : PAGE_TITLES[v] || PAGE_TITLES.home;
   if (v === "find" && !fromTile && state.focus) { state.focus = false; render(); }
   fromTile = false;
   document.querySelectorAll("[data-view]").forEach(el => {
@@ -2062,7 +2108,7 @@ function route(animate = true) {
     else window.scrollTo(0, 0);
   };
   go(); setTimeout(go, 0); requestAnimationFrame(go);
-  track(cp ? CITY_SLUG[cp] : v);
+  track(cp ? CITY_SLUG[cp] : ap ? "age-" + ap : v);
 }
 // Visit counting (GoatCounter): one hit per page view, including views reached via the header links
 let lastTracked = null;
