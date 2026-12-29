@@ -14,6 +14,11 @@
                - PATHS     the career paths on "Your future"
                - CATS      topic names, colours and icons
 
+  Optional listing details:
+  - time   how much time it takes: "once", "regular", "breaks" (summer and school breaks), "flex" (pick your own)
+  - dates  shows a label when it gets close, and hides it afterwards:
+           { opens: "2027-01-04" }  { starts: "..." }  { event: "..." }  { apply: ["2027-01"] } (a month to apply in)
+
   TO UPDATE A LISTING: search this file for its title, change the text,
   set status to "open", "seasonal" or "paused", and update "checked"
   to today's date. Then save and upload to GitHub.
@@ -59,7 +64,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<noscript><style>.reveal { opacity: 1 !important; transform: none !important; } .stats { display: none !important; }</style></noscript>
+<noscript><style>.stats { display: none !important; }</style></noscript>
+<script>document.documentElement.classList.add("js", "first");</script>
 <style>
   /* =====================================================================
      STYLES
@@ -135,6 +141,12 @@
   .navlinks a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14.5px; padding: 8px 12px; border-radius: 999px; transition: background .15s, color .15s; }
   .navlinks a:hover { color: var(--ink); background: var(--bg-2); }
   .navlinks a.on { color: var(--ink); background: var(--card); box-shadow: var(--shadow); }
+  /* On a computer, one white pill slides between the menu links instead */
+  .navlinks { position: relative; } .navpill { display: none; }
+  @media (min-width: 961px) {
+    .navlinks.pilled a { position: relative; z-index: 1; } .navlinks.pilled a.on, .navlinks.pilled a:hover { background: none; box-shadow: none; }
+    .navlinks.pilled .navpill { display: block; position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); transition: transform .32s cubic-bezier(.23,1,.32,1), width .32s cubic-bezier(.23,1,.32,1), opacity .15s; }
+  }
   .nav-cta { display: none; }
   .lang { position: relative; flex: none; }
   .lang-btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0 12px; height: 38px; cursor: pointer; }
@@ -340,9 +352,9 @@
   @media (max-width: 640px) { .tl { flex-basis: 230px; } }
 
   /* The links at the bottom of Home */
-  .home-next { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: 72px; }
+  .home-next { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); margin-top: 72px; }
   .next-link { display: block; padding: 34px 4px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
-  .next-link + .next-link { padding-inline-start: 30px; border-inline-start: 1px solid var(--line); }
+  .next-link:nth-child(even) { padding-inline-start: 30px; border-inline-start: 1px solid var(--line); }
   .next-link { padding-inline-end: 24px; }
   .next-link span span { color: inherit; font: inherit; }
   .next-link b { display: block; font-family: "Bricolage Grotesque", "Vazirmatn", sans-serif; font-size: 26px; margin-bottom: 4px; }
@@ -351,7 +363,7 @@
   @media (max-width: 640px) {
     .home-next { grid-template-columns: 1fr; margin-top: 52px; }
     .next-link { padding: 26px 4px; }
-    .next-link + .next-link { padding-inline-start: 4px; border-inline-start: 0; }
+    .next-link:nth-child(even) { padding-inline-start: 4px; border-inline-start: 0; }
     .next-link b { font-size: 22px; }
   }
 
@@ -362,7 +374,7 @@
   .lbl { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
   .field { position: relative; }
   .field svg { position: absolute; inset-inline-start: 13px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--muted); fill: none; stroke-width: 2; }
-  input[type="search"], input[type="number"], input[type="text"], input[type="url"], select, textarea {
+  input[type="search"], input[type="number"], input[type="text"], input[type="url"], input[type="date"], select, textarea {
     width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); color: var(--ink); }
   .field input { padding-inline-start: 40px; }
   textarea { min-height: 80px; resize: vertical; }
@@ -377,8 +389,6 @@
   .focus-bar .back { font-weight: 700; }
   .focus-bar[hidden], .finder[hidden] { display: none; }
   .finder.opening { animation: rise .35s ease both; }
-  .view-in { animation: viewin .45s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes viewin { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   @media (max-width: 560px) { .row { grid-template-columns: 1fr 104px; } }
 
   /* Results count, toggles and sort */
@@ -391,9 +401,8 @@
 
   /* Listing cards */
   .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-  .still .card { animation: none; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; display: flex; flex-direction: column; overflow: hidden;
-    box-shadow: var(--shadow); transition: transform .18s, box-shadow .18s; animation: rise .35s ease both; }
+    box-shadow: var(--shadow); transition: transform .18s, box-shadow .18s; }
   .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
   .card-top { display: flex; align-items: center; gap: 10px; padding: 14px 18px; background: var(--cs); }
   .card-top .ico { width: 34px; height: 34px; border-radius: 10px; background: var(--card); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
@@ -467,7 +476,7 @@
   .path[aria-pressed="true"] b { color: #fff; }
   .path[aria-pressed="true"] .ico { background: rgba(255,255,255,.9); }
   .path-panel { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-inline-start: 5px solid var(--c); border-radius: 22px;
-    padding: 28px; box-shadow: var(--shadow); animation: up .4s cubic-bezier(.2,.8,.2,1); }
+    padding: 28px; box-shadow: var(--shadow); }
   .path-panel h3 { margin: 0 0 4px; font-size: 30px; }
   .path-panel .majors { color: var(--muted); font-size: 15.5px; margin-bottom: 18px; }
   .path-panel .btn { margin-top: 14px; background: var(--c); color: #fff; }
@@ -543,12 +552,10 @@
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   /* ---------- 11. Animations ---------- */
-  .hero-inner > * { animation: up .7s cubic-bezier(.2,.8,.2,1) both; }
-  .hero-inner > *:nth-child(2) { animation-delay: .08s; }
-  .hero-inner > *:nth-child(3) { animation-delay: .16s; }
-  .hero-inner > *:nth-child(4) { animation-delay: .24s; }
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
-  .reveal.shown { opacity: 1; transform: none; }
+  .first .hero-inner > * { animation: up .7s cubic-bezier(.2,.8,.2,1) both; }
+  .first .hero-inner > *:nth-child(2) { animation-delay: .08s; }
+  .first .hero-inner > *:nth-child(3) { animation-delay: .16s; }
+  .first .hero-inner > *:nth-child(4) { animation-delay: .24s; }
   .btn:active, .chip:active, .tile:active { transform: scale(.96); }
   .hero-art .sun { transform-origin: 780px 58px; animation: pulse 5s ease-in-out infinite; }
   .hero-art .wave { animation: slide 16s linear infinite; }
@@ -571,7 +578,6 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html, .timeline { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; }
   }
 
   .mini { display: flex; gap: 18px; margin: -2px 0 -6px; }
@@ -588,6 +594,90 @@
   @media (min-width: 961px) { .navlinks { gap: 2px; } .navlinks a { padding: 8px 10px; } #navSaved .w { display: none; } }   /* just the star and number, to save space */
   @media (max-width: 960px) { #navSaved .s { display: none; } }
   @media (prefers-color-scheme: dark) { .tile .ico { color: color-mix(in srgb, var(--c) 45%, #fff); } }
+
+  /* ---------- Date label on a card, and the hours log ---------- */
+  .soon { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; padding: 5px 12px 5px 9px; border-radius: 999px; background: var(--sun); color: #2b1d00; }
+  .soon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  @media (min-width: 961px) { .menu-only { display: none; } }
+  .step .step-link { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--green); text-underline-offset: 3px; }
+  .h-total { display: grid; grid-template-columns: 1fr 130px; gap: 14px 20px; align-items: end; margin: 0 0 26px; }
+  .h-num { font-family: "Bricolage Grotesque", "Vazirmatn", sans-serif; font-weight: 800; font-size: clamp(40px, 8vw, 68px); line-height: 1; color: var(--green); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .h-bar { grid-column: 1 / -1; height: 12px; border-radius: 999px; background: var(--bg-2); overflow: hidden; } .h-bar[hidden] { display: none; }
+  .h-bar i { display: block; height: 100%; border-radius: 999px; background: var(--green); transform-origin: left; transition: transform .6s cubic-bezier(.23,1,.32,1), background .3s; }
+  .h-bar.done i { background: var(--sun); }
+  [dir="rtl"] .h-bar i { transform-origin: right; }
+  .h-form { grid-template-columns: 1fr 1fr; gap: 16px; } .h-form .btn { justify-self: start; align-self: end; }
+  @media (min-width: 820px) { .h-form { grid-template-columns: 170px 120px 1fr 1fr; } .h-form .wide:nth-of-type(5) { grid-column: 1 / 4; } }
+  @media (max-width: 819px) { .h-form .wide { grid-column: 1 / -1; } }
+  .h-form input { min-width: 0; }
+  .h-rows { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .h-rows li { display: flex; align-items: center; gap: 18px; padding: 16px 4px; border-bottom: 1px solid var(--line); }
+  .h-rows li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; } .h-rows small { display: block; color: var(--muted); font-size: 14px; } .h-rows p { margin: 4px 0 0; font-size: 15px; }
+  .h-n { flex: none; min-width: 52px; text-align: center; font-family: "Bricolage Grotesque", "Vazirmatn", sans-serif; font-size: 26px; color: var(--green); font-variant-numeric: tabular-nums; }
+  .h-btns { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: flex-end; }
+  .h-btns button { font: inherit; font-size: 14px; color: var(--muted); background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; } .h-btns button:hover { color: var(--ink); }
+  #hList .empty { margin-top: 26px; }
+  .h-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 26px; } .h-actions[hidden] { display: none; } .h-actions > div { flex: 1 1 260px; max-width: 360px; }
+  .h-note { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+  #sheet { display: none; }
+  @media print {
+    body:has(#sheet table) > *:not(#sheet) { display: none !important; }
+    #sheet { display: block; color: #000; background: #fff; font-family: "Inter", "Vazirmatn", system-ui, sans-serif; }
+    body:has(#sheet table) { background: #fff; }
+    #sheet h1 { font-size: 24px; max-width: none; } #sheet .who { font-size: 16px; margin: 4px 0 16px; } #sheet .sum { font-weight: 700; font-size: 16px; }
+    #sheet table { width: 100%; border-collapse: collapse; font-size: 12px; } #sheet th, #sheet td { border: 1px solid #888; padding: 8px 6px; text-align: start; vertical-align: top; } #sheet .sig { width: 22%; height: 34px; } #sheet tr { break-inside: avoid; }
+  }
+
+  /* ---------- Motion ----------
+     Each one has a job: pages slide the way you are going, the topic you tap becomes the page title,
+     cards glide to their new place when you filter, and the home page has one sunrise when it first loads. */
+  :root { --out: cubic-bezier(.23,1,.32,1); interpolate-size: allow-keywords; }
+  @media (prefers-reduced-motion: no-preference) {
+    .topbar { view-transition-name: topbar; } #toast { view-transition-name: toast; }
+    ::view-transition-group(topbar) { z-index: 5; } ::view-transition-group(toast) { z-index: 9; }
+    ::view-transition-old(topbar) { display: none; } ::view-transition-new(topbar) { animation: none; }
+    ::view-transition-old(root) { animation: vt-out .13s ease-out both; }
+    ::view-transition-new(root) { animation: vt-in .34s var(--out) both; }
+    @keyframes vt-out { to { opacity: 0; transform: translateX(calc(var(--dir, 1) * -40px)); } }
+    @keyframes vt-in { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 72px)); } }
+    @media (max-width: 640px) {   /* phones: whole pages slide, like swiping between screens in an app */
+      ::view-transition-old(root) { animation: vt-out-p .3s var(--out) both; } ::view-transition-new(root) { animation-name: vt-in-p; }
+      @keyframes vt-out-p { to { opacity: .4; transform: translateX(calc(var(--dir, 1) * -28%)); } }
+      @keyframes vt-in-p { from { transform: translateX(calc(var(--dir, 1) * 100%)); } }
+    }
+    ::view-transition-group(topic) { animation-duration: .38s; animation-timing-function: var(--out); z-index: 4; }
+    ::view-transition-old(topic) { display: none; } ::view-transition-new(topic) { animation: none; height: 100%; width: auto; }
+
+    /* First load of the home page: the sun comes up and the hills settle into place */
+    .first .sunwrap { animation: sunrise 1.3s var(--out) both; } @keyframes sunrise { from { transform: translateY(120px); } }
+    .first .hero-art .far { animation: hill .9s var(--out) both; } .first .hero-art .near { animation: hill .7s .08s var(--out) both; } @keyframes hill { from { transform: translateY(70px); } }
+
+    /* Home sections, once each: headings wipe up, topics step in, the timeline draws itself */
+    .js .reveal .sec-head h2 { transition: clip-path .5s var(--out), transform .5s var(--out); }
+    .js .reveal:not(.shown) .sec-head h2 { clip-path: inset(0 0 100% 0); transform: translateY(55%); }
+    .js .reveal .tile .ico { transition: transform .45s cubic-bezier(.3,1.5,.5,1); transition-delay: calc(var(--i, 0) * 35ms); }
+    .js .reveal:not(.shown) .tile .ico { transform: scale(.4) rotate(-25deg); }
+    .js .reveal .timeline .tl::before { transition: transform .5s var(--out); transition-delay: calc(var(--i, 0) * 110ms); transform-origin: left; }
+    .js .reveal:not(.shown) .timeline .tl::before { transform: scaleX(0); }
+    .js .reveal .timeline .tl::after { transition: transform .4s cubic-bezier(.3,1.7,.5,1); transition-delay: calc(var(--i, 0) * 110ms); }
+    .js .reveal:not(.shown) .timeline .tl::after { transform: scale(0); }
+
+    /* How it works: the four numbers pop in order */
+    .step::before { animation: stepin .45s cubic-bezier(.3,1.5,.5,1) both; } @keyframes stepin { from { transform: scale(.3); opacity: 0; } }
+    .step:nth-child(1)::before { animation-delay: .12s; } .step:nth-child(2)::before { animation-delay: .22s; } .step:nth-child(3)::before { animation-delay: .32s; } .step:nth-child(4)::before { animation-delay: .42s; }
+
+    .path-panel { animation: panel .32s var(--out); } @keyframes panel { from { clip-path: inset(0 0 100% 0 round 22px); } to { clip-path: inset(0 0 0 0 round 22px); } }
+    #navSaved.bump { animation: bump .4s cubic-bezier(.3,1.6,.5,1); } @keyframes bump { 40% { transform: scale(1.25); } }
+    .h-rows li.new { animation: rowin .6s var(--out); } @keyframes rowin { from { background: var(--green-soft); transform: translateY(-14px); } }
+    .card.linked { animation: linked .9s .3s var(--out) both; } @keyframes linked { from { outline-color: transparent; outline-offset: 16px; } }
+
+    /* Questions and "How to apply" open smoothly instead of jumping */
+    details::details-content { height: 0; overflow: clip; transition: height .26s var(--out), content-visibility .26s allow-discrete; }
+    details[open]::details-content { height: auto; }
+    .btn:active, .chip:active, .path:active, .go:active { transform: scale(.97); }
+    .chip { transition: background .15s, transform .12s ease-out; }
+  }
+  .js[dir="rtl"] .reveal .timeline .tl::before { transform-origin: right; }
 
   /* Right-to-left languages (Persian). Listing text stays English, so it keeps its own direction. */
   [dir="rtl"] *:not([lang="en"]) { letter-spacing: 0 !important; }
@@ -626,7 +716,9 @@
       <a href="/future" data-nav="future" data-i="nav.future">Your future</a>
       <a href="/beyond" data-nav="beyond" data-i="nav.beyond">Nearby cities</a>
       <a href="/guide" data-nav="guide" data-i="nav.guide">How it works</a>
+      <a href="/hours" data-nav="hours" class="menu-only" data-i="nav.hours">Hours log</a>
       <a href="/find" id="navSaved" hidden></a>
+      <span class="navpill" id="navPill" aria-hidden="true"></span>
     </div>
     <div class="lang"><button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" data-i-aria="lang.label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><span class="cur" id="langCur">English</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="lang-menu" id="langMenu" role="listbox"></ul></div>
     <a class="btn small nav-cta" href="/find" data-i="nav.cta">Find</a>
@@ -706,6 +798,7 @@
       <a href="/future" class="next-link"><b data-i="next.future.b">Planning for university?</b><span data-i="next.future.s">See volunteering that fits your future major →</span></a>
       <a href="/beyond" class="next-link"><b data-i="next.far.b">Willing to travel?</b><span data-i="next.far.s"><span class="beyondN"></span> more in Burnaby, Vancouver &amp; nearby →</span></a>
       <a href="/guide" class="next-link"><b data-i="next.guide.b">New to volunteering?</b><span data-i="next.guide.s">How applying works, plus common questions →</span></a>
+      <a href="/hours" class="next-link"><b data-i="next.hours.b">Already volunteering?</b><span data-i="next.hours.s">Log your hours and print them for school →</span></a>
     </section>
 
     <section class="block reveal" id="future" aria-labelledby="h-future" data-view="future">
@@ -747,6 +840,7 @@
         </div>
         <div><span class="lbl" data-i="find.city">City</span><div class="chips" id="cities"></div></div>
         <div><span class="lbl" data-i="find.interest">Interest</span><div class="chips" id="cats"></div></div>
+        <div><span class="lbl" data-i="find.time">Time</span><div class="chips" id="times"></div></div>
       </div>
 
       <div class="toolbar">
@@ -757,6 +851,7 @@
           <button class="chip" type="button" id="savedOnly" aria-pressed="false">★ Saved (0)</button>
           <select id="sort" aria-label="Sort listings" data-i-aria="sort.aria">
             <option value="open" data-i="sort.open">Sort: accepting now first</option>
+            <option value="soon" data-i="sort.soon">Sort: coming up soonest</option>
             <option value="az" data-i="sort.az">Sort: organization A–Z</option>
             <option value="age" data-i="sort.age">Sort: youngest age first</option>
             <option value="city" data-i="sort.city">Sort: by city</option>
@@ -775,6 +870,7 @@
       <p class="lang-note" hidden></p>
       <div class="bfilter">
         <div><label class="lbl" for="bCat" data-i="find.interest">Interest</label><select id="bCat"></select></div>
+        <div><label class="lbl" for="bTime" data-i="find.time">Time</label><select id="bTime"></select></div>
         <div class="age"><label class="lbl" for="bAge" data-i="find.age">My age</label><input id="bAge" type="number" min="5" max="25" inputmode="numeric" placeholder="e.g. 14" data-i-ph="find.agePh"></div>
         <button class="chip" type="button" id="bExtra" hidden></button>
         <button class="chip" type="button" id="bClear" data-i="empty.reset" hidden>Clear filters</button>
@@ -789,7 +885,7 @@
         <div class="step"><b data-i="step.1.b">Pick two or three</b><span data-i="step.1.s">Save a few that match your age and interests. Applying to more than one helps, since popular programs fill up.</span></div>
         <div class="step"><b data-i="step.2.b">Read the requirements</b><span data-i="step.2.s">Check the minimum age, time commitment and dates. Some programs only take new volunteers at certain times of year.</span></div>
         <div class="step"><b data-i="step.3.b">Apply</b><span data-i="step.3.s">Most use an online form. Many also ask for references, an interview, an orientation or a police check.</span></div>
-        <div class="step"><b data-i="step.4.b">Track your hours</b><span data-i="step.4.s">Write down the date, hours and what you did after every shift, and ask your supervisor to sign off.</span></div>
+        <div class="step"><b data-i="step.4.b">Track your hours</b><span data-i="step.4.s">Write down the date, hours and what you did after every shift, and ask your supervisor to sign off.</span><a class="step-link" href="/hours" data-i="step.4.a">Open the hours log →</a></div>
       </div>
       <div class="faq">
         <details><summary data-i="faq.1.q">What's a police information check?</summary><p data-i="faq.1.a">It's a background check. A lot of places want one before you work with kids or the public. They'll tell you how to get it, and it's often free for volunteers.</p></details>
@@ -797,6 +893,30 @@
         <details><summary data-i="faq.3.q">Will these count for my school volunteer hours?</summary><p data-i="faq.3.a">Often, but it's up to your school, so ask your career centre. Some places also give you a reference letter at the end.</p></details>
         <details><summary data-i="faq.4.q">What if I'm too young for most of these?</summary><p data-i="faq.4.a">Put your age in the filter. Some spots start at 12 or 13, like library teen councils, the BC SPCA (with a parent) and SHARE's holiday programs.</p></details>
       </div>
+    </section>
+
+    <section class="block" id="hours" aria-labelledby="h-hours" data-view="hours">
+      <div class="sec-head page-head"><div><span class="eyebrow" data-i="nav.hours">Hours log</span><h1 id="h-hours" data-i="hours.h">Your volunteer hours</h1><p data-i="hours.p">Add each shift, then print the list and get it signed for school.</p></div></div>
+      <div class="h-total">
+        <div class="h-num" id="hTotal" role="status"></div>
+        <div class="h-goal"><label class="lbl" for="hGoal" data-i="hours.goal">My goal</label><input id="hGoal" type="number" min="1" max="2000" step="1" inputmode="numeric" placeholder="30"></div>
+        <div class="h-bar" id="hBar" hidden><i id="hFill"></i></div>
+      </div>
+      <form class="finder h-form" id="hForm">
+        <div><label class="lbl" for="hDate" data-i="hours.date">Date</label><input id="hDate" type="date" required></div>
+        <div><label class="lbl" for="hN" data-i="hours.n">Hours</label><input id="hN" type="number" min="0.25" max="24" step="0.25" inputmode="decimal" placeholder="2.5" required></div>
+        <div class="wide"><label class="lbl" for="hOrg" data-i="hours.org">Where</label><input id="hOrg" type="text" list="hOrgs" maxlength="120" required autocomplete="off"><datalist id="hOrgs"></datalist></div>
+        <div class="wide"><label class="lbl" for="hWhat" data-i="hours.what">What you did</label><input id="hWhat" type="text" maxlength="300"></div>
+        <div class="wide"><label class="lbl" for="hSup" data-i="hours.sup">Supervisor</label><input id="hSup" type="text" maxlength="120"></div>
+        <button class="btn" type="submit" id="hAdd"></button>
+      </form>
+      <div id="hList"></div>
+      <div class="h-actions" id="hActions" hidden>
+        <div><label class="lbl" for="hName" data-i="hours.name">Your name (for the printout)</label><input id="hName" type="text" maxlength="80" autocomplete="name"></div>
+        <button class="btn" type="button" id="hPrint" data-i="hours.print">Print</button>
+        <button class="btn ghost" type="button" id="hCsv" data-i="hours.csv">Download spreadsheet</button>
+      </div>
+      <p class="h-note" id="hNote"></p>
     </section>
 
     <section class="block reveal" id="suggest" aria-labelledby="h-sug" data-view="guide">
@@ -831,15 +951,16 @@
 <footer>
   <div class="wrap">
     <div data-i="foot.1"><b>Tri-Cities Teen Volunteer Finder</b>, made by a student in the Tri-Cities.</div>
-    <div class="foot-browse" data-i="foot.browse"><a href="/coquitlam">Coquitlam</a> · <a href="/port-coquitlam">Port Coquitlam</a> · <a href="/port-moody">Port Moody</a> · <a href="/beyond">Nearby cities</a> · By age: <a href="/age-13">13</a> · <a href="/age-14">14</a> · <a href="/age-15">15</a> · <a href="/age-16">16+</a></div>
+    <div class="foot-browse" data-i="foot.browse"><a href="/coquitlam">Coquitlam</a> · <a href="/port-coquitlam">Port Coquitlam</a> · <a href="/port-moody">Port Moody</a> · <a href="/beyond">Nearby cities</a> · By age: <a href="/age-13">13</a> · <a href="/age-14">14</a> · <a href="/age-15">15</a> · <a href="/age-16">16+</a> · <a href="/hours">Hours log</a></div>
     <div data-i="foot.2">See something wrong, or know a spot I missed? Email <a href="mailto:hello@tricitiesvolunteer.ca">hello@tricitiesvolunteer.ca</a>.</div>
     <div data-i="foot.3">The date on each listing is when I last looked it up. Some ages come from the SD43 volunteer directory, and those say so. Things change, so check the organization's page before you apply.</div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
+<div id="sheet" aria-hidden="true"></div>
 
-<script src="translations.js?v=74551eae"></script>
+<script src="translations.js?v=b350b2c7"></script>
 <script>
 // =====================================================================
 //  SETTINGS
@@ -886,6 +1007,7 @@ const LISTINGS = [
     paths: ["edu", "sport", "biz"],
     category: "Recreation & events", minAge: 13, who: "13+",
     desc: "Help with swimming and skating lessons, festivals, day camps, and sports or arts programs at community centres like Maillardville, Pinetree and Poirier.",
+    time: ["regular", "once", "breaks"],
     how: "Create a profile on the city's volunteer portal. You'll need two references, a free police information check and an orientation.",
     status: "open", url: "https://www.coquitlam.ca/415/Volunteer-Opportunities", checked: "2026-12-26" },
   { title: "Park Spark youth teams", org: "City of Coquitlam", city: "Coquitlam",
@@ -893,6 +1015,7 @@ const LISTINGS = [
     category: "Environment", minAge: 13, who: "13+ (garden team: ages 13–17)",
     desc: "Grow food with the YOUth Urban Garden team at Town Centre Park's Inspiration Garden, or help with park clean-ups and invasive plant removal. The city also runs a Youth Activity Committee and an Outdoor Youth Sport Committee.",
     when: "Garden team meets Friday evenings, 4–7 pm.",
+    time: ["regular", "once"],
     how: "Email parkspark@coquitlam.ca (or call 604-927-6329) and say which team or park you're interested in.",
     status: "open", url: "https://coquitlam.ca/734/Park-Spark", checked: "2026-12-26" },
   { title: "Coquitlam Youth Council", org: "City of Coquitlam", city: "Coquitlam",
@@ -900,6 +1023,7 @@ const LISTINGS = [
     category: "Leadership & councils", minAge: 15, who: "Going into Grades 10–12, Coquitlam residents",
     desc: "Give the city feedback on programs and youth issues, and lead your own community volunteer projects. Meets every second Wednesday, 4–5 pm, September to June.",
     pause: "This year's intake has closed. Applications open again next summer (2026 intake ran July 6 – Aug 17).",
+    time: ["regular"],
     how: "Apply with the online form on the city's website during the summer intake.",
     status: "paused", url: "https://www.coquitlam.ca/420/Coquitlam-Youth-Council-CYC", checked: "2026-12-20" },
   { title: "Community Police Station volunteer", org: "Coquitlam RCMP", city: "Coquitlam",
@@ -921,6 +1045,7 @@ const LISTINGS = [
     category: "Recreation & events", minAge: 14, who: "14+ for events; 15+ for camps & kids' programs",
     desc: "Face painting and games at city events, helping with skating and bike lessons (14+ and in Grade 9), and supporting preschool, after-school and day camp programs (15+).",
     when: "Recruiting now: face painters for city events (14+). Skating & bike recruitment opens May 2027.",
+    time: ["once", "regular", "breaks"],
     how: "Apply through the 'Learn More & Apply' links (BetterImpact portal). Questions: 604-927-7953.",
     status: "open", url: "https://www.portcoquitlam.ca/explore-poco/volunteering/volunteer-recreation", checked: "2026-12-20" },
   { title: "PoCo Youth Leadership Group", org: "City of Port Coquitlam", city: "Port Coquitlam",
@@ -928,6 +1053,7 @@ const LISTINGS = [
     category: "Leadership & councils", minAge: 14, who: "Ages 14–18 (Grades 9–12)",
     desc: "A youth-led team that meets weekly to plan community events and projects like Pink Shirt Day and Youth Week. Members can earn volunteer hours toward graduation.",
     when: "Meets Tuesdays, 4:30–5:30 pm. Now recruiting for the 2026–27 school year.",
+    time: ["regular"],
     how: "Fill in an application on the PYLG volunteer page. Questions: 604-927-7953.",
     status: "open", url: "https://app.betterimpact.com/PublicOrganization/a965d64c-ced6-467c-b0c9-bef7b8cb611c/1", checked: "2026-12-26" },
 
@@ -937,6 +1063,7 @@ const LISTINGS = [
     category: "Recreation & events", minAge: 14, who: "14+ (under 16 needs parent consent)",
     desc: "Help at day camps, recreation programs and big events like Canada Day, Car Free Day and Cheer at the Pier: setup, greeting people, leading games and cleanup.",
     when: "Applications reopened Oct 15, 2026.",
+    time: ["once", "regular", "breaks"],
     how: "Email volunteers@portmoody.ca. You'll need a City recreation account, a police information check and an orientation before you can book shifts.",
     status: "open", url: "https://www.portmoody.ca/parks-recreation-and-environment/volunteering/", checked: "2026-12-27" },
   { title: "Youth Seat on a city committee", org: "City of Port Moody", city: "Port Moody",
@@ -944,6 +1071,7 @@ const LISTINGS = [
     category: "Leadership & councils", minAge: 15, who: "Ages 15–25",
     desc: "Most of Port Moody's civic committees, including Climate Action, Parks and Environment, Arts and Transportation, have a Youth Seat to advise City Council.",
     pause: "Recruitment is on hold until the new City Council sets up its 2027 committees.",
+    time: ["regular"],
     how: "Apply online through portmoody.ca/committees when recruitment is open.",
     status: "paused", url: "https://www.portmoody.ca/city-government/council-advisory-bodies/", checked: "2026-12-26" },
 
@@ -953,6 +1081,8 @@ const LISTINGS = [
     category: "Kids & tutoring", minAge: 14, who: "14+ and in Grades 9–12",
     desc: "Help a young reader in Grades 1–4 practise reading at the Poirier or City Centre branch. Hours count toward community service hours.",
     when: "Winter session, 4–5 pm: Tuesdays Feb 2 – Mar 9 at City Centre, or Thursdays Feb 4 – Mar 11 at Poirier.",
+    time: ["regular"],
+    dates: { starts: "2027-02-02" },
     how: "Fill in the teen application form on the program page. New volunteers need a criminal record check. Questions: cmiller@coqlibrary.ca.",
     status: "open", url: "https://coqlibrary.ca/reading-buddies/", checked: "2026-12-20" },
   { title: "Homework Help Club", org: "Coquitlam Public Library", city: "Coquitlam",
@@ -960,6 +1090,7 @@ const LISTINGS = [
     category: "Kids & tutoring", minAge: 13, who: "Grades 8–12",
     desc: "Be a Big Buddy and help students in Grades 1–6 with homework at the Poirier branch. Hours count toward community service hours.",
     pause: "Teen spots for the fall session (Fridays, Nov 13 – Dec 18) were full, and the next session isn't posted yet.",
+    time: ["regular"],
     how: "Email cmiller@coqlibrary.ca to ask about the next session.",
     status: "paused", url: "https://coqlibrary.ca/homework-help-club/", checked: "2026-12-20" },
   { title: "Parlez-Nous en Français", org: "Coquitlam Public Library", city: "Coquitlam",
@@ -967,6 +1098,8 @@ const LISTINGS = [
     category: "Kids & tutoring", minAge: 13, who: "Grades 8–12, fluent in French",
     desc: "Help French Immersion and Francophone kids in Grades 1–6 with homework and French conversation at the Poirier branch.",
     when: "Next session: Fridays 3:45–4:30 pm, Jan 8 – Feb 19.",
+    time: ["regular"],
+    dates: { starts: "2027-01-08" },
     how: "Fill in the teen application form on the program page.",
     status: "open", url: "https://coqlibrary.ca/parlez-nous-en-francais/", checked: "2026-12-20" },
   { title: "Teen Advisory Council", org: "Coquitlam Public Library", city: "Coquitlam",
@@ -974,6 +1107,7 @@ const LISTINGS = [
     category: "Leadership & councils", minAge: 11, who: "Grades 6–12",
     desc: "Plan and run programs for youth and advise the library, all on Zoom. New members are always welcome, and you earn community service hours.",
     when: "Next meetings: Jan 20, Feb 17, Mar 17 (4:15–5:15 pm, on Zoom).",
+    time: ["regular"],
     how: "Fill in the online application on the Teen Advisory Council page.",
     status: "open", url: "https://coqlibrary.ca/teen-advisory-council/", checked: "2026-12-20" },
   { title: "Book Buddies", org: "Port Moody Public Library", city: "Port Moody",
@@ -981,6 +1115,7 @@ const LISTINGS = [
     category: "Kids & tutoring", minAge: 13, who: "13+",
     desc: "Read and share books with kids to help them build reading skills. You get a reference letter listing your hours.",
     when: "After school, 4–5 pm, in short sessions through the school year. Spots fill up, so you may be placed in a later session.",
+    time: ["regular"],
     how: "Apply online, then an interview, police information check and training.",
     status: "seasonal", url: "https://portmoodylibrary.ca/teen-volunteer-application-form", checked: "2026-12-27" },
   { title: "Tutoring for Kids", org: "Port Moody Public Library", city: "Port Moody",
@@ -988,6 +1123,7 @@ const LISTINGS = [
     category: "Kids & tutoring", minAge: 14, who: "14+",
     desc: "Help kids with their homework and get tutoring experience. You get a reference letter listing your hours.",
     when: "After school, 4–5 pm, in short sessions through the school year. Spots fill up, so you may be placed in a later session.",
+    time: ["regular"],
     how: "Apply online, then an interview, police information check and training.",
     status: "seasonal", url: "https://portmoodylibrary.ca/teen-volunteer-application-form", checked: "2026-12-27" },
   { title: "Teen Advisory Group", org: "Port Moody Public Library", city: "Port Moody",
@@ -1010,6 +1146,7 @@ const LISTINGS = [
     category: "Arts & culture", minAge: 13, who: "Over 13 (14+ for Spring Break camp)",
     desc: "Supervise kids and help teachers at art camps on Pro-D days, Spring Break and summer, plus other roles around the arts centre.",
     when: "Applications have reopened.",
+    time: ["breaks"],
     how: "Apply online. Includes an interview, references and a criminal record check. Phone: 604-664-1636.",
     status: "open", url: "https://placedesarts.ca/volunteer/", checked: "2026-12-26" },
   { title: "Youth Arts Council", org: "Place des Arts", city: "Coquitlam",
@@ -1017,12 +1154,14 @@ const LISTINGS = [
     category: "Arts & culture", also: ["Leadership & councils"], minAge: 14, who: "Grades 9–12 (per SD43 directory)",
     desc: "A council that gets local teens involved in the arts community and organizes youth arts events.",
     pause: "Not accepting applicants for the 2026/2027 council.",
+    time: ["regular"],
     how: "Check the volunteer page for the next council's application.",
     status: "paused", url: "https://placedesarts.ca/volunteer/", checked: "2026-12-27" },
   { title: "Youth Actors – Summer Theatre Troupe", org: "Place des Arts", city: "Coquitlam",
     paths: ["arts"],
     category: "Arts & culture", minAge: 13, who: "Ages 13–17 (audition)",
     desc: "A volunteer acting role in a summer theatre troupe, with a $500 honorarium when you finish.",
+    time: ["breaks"],
     how: "Watch the volunteer page for audition details.",
     status: "seasonal", url: "https://placedesarts.ca/volunteer/", checked: "2026-12-26" },
   { title: "Theatre, gallery & camp volunteer", org: "Evergreen Cultural Centre", city: "Coquitlam",
@@ -1030,12 +1169,15 @@ const LISTINGS = [
     category: "Arts & culture", minAge: 15, who: "15+ (their site says 16+ for some roles)",
     desc: "Usher, run concessions or coat check at shows, help in the gallery, join the AGE Youth Committee, or be an arts camp counsellor (minimum one week).",
     when: "Apply any time. For camps, apply in January (Spring Break) or April (July).",
+    time: ["breaks"],
+    dates: { apply: ["2027-01", "2027-04"] },
     how: "Apply online, then an interview, a free criminal record check and orientation. Contact volunteer@evergreenculturalcentre.ca.",
     status: "open", url: "https://evergreenculturalcentre.ca/get-involved/volunteer-opportunities/", checked: "2026-12-26" },
   { title: "Youth arts volunteer", org: "PoMoArts", city: "Port Moody",
     paths: ["arts", "biz"],
     category: "Arts & culture", minAge: 14, who: "14+",
     desc: "Help with kids' art camps, the ceramics studio, gallery openings, recitals and the Art Out Side Festival. Youth with 30+ hours can apply for an arts scholarship.",
+    time: ["breaks", "once"],
     how: "Fill in the Youth Volunteer Application on the PoMoArts website.",
     status: "open", url: "https://www.pomoarts.ca/get-involved/volunteer", checked: "2026-12-26" },
   { title: "Museum volunteer", org: "POMO Museum", city: "Port Moody",
@@ -1049,6 +1191,7 @@ const LISTINGS = [
     category: "Arts & culture", minAge: 15, who: "15+ (youngest age group on their form)",
     desc: "Help run BC's biggest francophone festival in Mackin Park. Good if you speak French or want to practise.",
     when: "The 2027 festival is expected March 5–7 (check their site to confirm).",
+    time: ["once"],
     how: "Fill in the online volunteer form. Questions: info@maillardville.com.",
     status: "seasonal", url: "https://www.festivaldubois.ca/volunteer/", checked: "2026-12-26" },
 
@@ -1058,12 +1201,14 @@ const LISTINGS = [
     category: "Community & food", minAge: 12, who: "Ages 12–17 (youth form)",
     desc: "Help with SHARE's holiday programs: Gift Wrap, Toy Bank and the Enchanted Elevator.",
     when: "Runs before Christmas each year, so it's finished for 2026. Watch for sign-ups next fall.",
+    time: ["once"],
     how: "Apply through Better Impact using the Youth (12–17) form. For the gift wrap kiosk, SHARE has asked teens to sign up with an adult.",
     status: "seasonal", url: "https://sharesociety.ca/volunteer-for-share", checked: "2026-12-26" },
   { title: "Community events & fundraisers", org: "SHARE Family & Community Services", city: "Tri-Cities wide",
     paths: ["biz", "law"],
     category: "Community & food", minAge: null, who: "Age not listed (the food bank itself is 19+)",
     desc: "Collect food and cash donations at events, help out with SHARE Bear, or tell people about SHARE. You choose when.",
+    time: ["flex", "once"],
     how: "Email community@sharesociety.ca.",
     status: "open", url: "https://sharesociety.ca/volunteer-for-share", checked: "2026-12-27" },
   { title: "Pride festival volunteer", org: "Tri-Cities Pride Society", city: "Tri-Cities wide",
@@ -1071,12 +1216,14 @@ const LISTINGS = [
     category: "Community & food", minAge: 16, who: "16+ (per SD43 directory)",
     desc: "Help run Pride events in Port Moody, Coquitlam and Port Coquitlam each summer. You don't need to be a member or part of the 2S/LGBTQIA+ community.",
     when: "Three festivals each summer. In 2026: June 26 (Port Moody youth pride), July 4 (Coquitlam) and July 19 (Port Coquitlam).",
+    time: ["once"],
     how: "Join the general volunteer list using the form on their volunteer page.",
     status: "seasonal", url: "https://tricitiespride.ca/volunteer/", checked: "2026-12-26" },
   { title: "Volunteer roles", org: "Low Entropy Foundation", city: "Tri-Cities wide",
     paths: ["arts", "biz"],
     category: "Community & food", minAge: 15, who: "15+ for the thrift store",
     desc: "Community programs and personal-growth projects, plus blog and magazine writing. Its Bridging Generations program pairs youth 16–24 with adults 55+ for weekly activities (Fridays 4–6 pm, Coquitlam Aquatic Complex).",
+    time: ["regular"],
     how: "Thrift store volunteers do at least one shift a week for six months. See open roles through the application link on their volunteer page.",
     status: "open", url: "https://lowentropy.org/get-involved/volunteer-opportunities/", checked: "2026-12-26" },
   { title: "Food bank volunteer", org: "PoCo People's Pantry", city: "Port Coquitlam",
@@ -1098,6 +1245,7 @@ const LISTINGS = [
     category: "Leadership & councils", minAge: 15, who: "Ages 15–18",
     desc: "A non-partisan youth council in the Port Moody–Coquitlam riding. Members discuss national issues like climate change and youth employment and take on community projects.",
     pause: "The current council runs until March 2027. The last intake closed March 1, 2026, so watch for the next one early in the year.",
+    time: ["regular"],
     how: "Apply with the online form when the next intake opens. Questions: 778-786-2595.",
     status: "paused", url: "https://zoeroyer.libparl.ca/tag/news/", checked: "2026-12-26" },
 
@@ -1107,18 +1255,21 @@ const LISTINGS = [
     category: "Health & care", minAge: null, who: "Under 19s can apply (separate form)",
     desc: "Help at the hospital gift shop in Port Moody or the thrift shop in Port Coquitlam: sorting, pricing, stocking and serving customers.",
     when: "Thrift shop shifts are 4 hours, once a week.",
+    time: ["regular"],
     how: "Download the under-19 application and email it to erha1976@gmail.com.",
     status: "open", url: "https://erha.ca/volunteer/", checked: "2026-12-27" },
   { title: "Hospital & care home volunteer", org: "Eagle Ridge Hospital & Manor", city: "Port Moody",
     paths: ["health"],
     category: "Health & care", minAge: 16, who: "16+ (some programs are older), Tri-Cities residents",
     desc: "Support patients and residents at Eagle Ridge Hospital and Manor. One 2–4 hour shift a week for at least 16 weeks.",
+    time: ["regular"],
     how: "Apply online, then a criminal record check, interview, two references and training.",
     status: "open", url: "https://www.fraserhealth.ca/about-us/volunteer-opportunities/volunteer-opportunities-eagle-ridge-hospital-and-manor", checked: "2026-12-26" },
   { title: "Sport program volunteer", org: "Special Olympics BC – Coquitlam", city: "Tri-Cities wide",
     paths: ["health", "sport", "edu"],
     category: "Health & care", minAge: 14, who: "14+ (16+ to be an assistant coach)",
     desc: "Help coach or support athletes with intellectual disabilities in sports like swimming, basketball, bowling, soccer and skating. No sport background needed.",
+    time: ["regular"],
     how: "Register on the Coquitlam local page and search open roles. Volunteers 16 and up need a criminal record check. Questions: 604-525-2208.",
     status: "open", url: "https://specialolympics.ca/node/2449", checked: "2026-12-26" },
 
@@ -1135,6 +1286,7 @@ const LISTINGS = [
     category: "Animals", minAge: 14, who: "14–15: Welcome Volunteer only; 16+ for other roles",
     desc: "Help injured and orphaned wild animals at the wildlife hospital by Burnaby Lake, just next to the Tri-Cities. Roles include animal care, rescue, transport, the helpline and photography.",
     when: "Minimum 100 hours. Recruitment is busiest early in the year.",
+    time: ["regular"],
     how: "Apply through their BetterImpact page and watch the recorded info session. Animal Care roles also have a virtual group interview, usually in spring.",
     status: "open", url: "https://www.wildliferescue.ca/get-involved/volunteer", checked: "2026-12-26" },
   { title: "Student Ambassador", org: "Elephanatics", city: "Tri-Cities wide",
@@ -1158,18 +1310,21 @@ const LISTINGS = [
     category: "Environment", also: ["Animals"], minAge: null, who: "Families and high school students welcome (age not listed)",
     desc: "Help raise coho and chum salmon, test water quality, remove invasive plants and help at the Fingerling Festival.",
     when: "New volunteers can drop in Saturdays, 9–11 am, at 300 Ioco Road.",
+    time: ["regular", "flex"],
     how: "Drop in on a Saturday morning. Regular volunteers need a paid society membership. Questions: portmoodyecologicalsociety@hotmail.com.",
     status: "open", url: "https://noonscreek.org/volunteer", checked: "2026-12-26" },
   { title: "Hyde Creek hatchery volunteer", org: "Hyde Creek Watershed Society", city: "Port Coquitlam",
     paths: ["env", "vet", "edu"],
     category: "Environment", also: ["Animals"], minAge: null, who: "High school students welcome",
     desc: "Guide hatchery tours and classes, help plan events like the Fish Release, and help with day-to-day hatchery work. You pick your own days.",
+    time: ["flex"],
     how: "Email hcws.info@gmail.com.",
     status: "open", url: "https://www.hydecreek.org/volunteer", checked: "2026-12-27" },
   { title: "Camp volunteer", org: "Camp Sasamat", city: "Anmore / Belcarra",
     paths: ["edu", "sport"],
     category: "Recreation & events", minAge: 17, who: "17+ (or turning 17 this year)",
     desc: "Assist camp counsellors with kids' programs, or help the kitchen or maintenance team at the camp in Belcarra.",
+    time: ["breaks"],
     how: "Apply through the camp's online staff portal. Needs a criminal record check with vulnerable sector search.",
     status: "open", url: "https://www.sasamat.org/get-involved", checked: "2026-12-26" },
 
@@ -1178,6 +1333,8 @@ const LISTINGS = [
     category: "Recreation & events", also: ["Health & care"], minAge: 15, who: "15+",
     desc: "Help kids and teens with disabilities play soccer in the club's Adaptive Soccer Program at Trasolini Field. No soccer experience needed, and they give volunteer letters for graduation hours.",
     when: "Winter session: Fridays, January 8 – March 12, 2027 (no session February 12). Also runs in fall and spring.",
+    time: ["regular"],
+    dates: { starts: "2027-01-08" },
     how: "Email the Adaptive Soccer Program through the club's website.",
     status: "seasonal", url: "https://portmoodysoccer.com/club-chat/pmscs-adaptive-program-is-now-recruiting-volunteers-age-15/", checked: "2026-12-26" },
   { title: "Outdoor camp volunteer", org: "Rainforest Adventure Camps", city: "Tri-Cities wide",
@@ -1185,6 +1342,7 @@ const LISTINGS = [
     category: "Recreation & events", minAge: 13, who: "13+ (some of their postings say 14+, so ask first)",
     desc: "Help lead games and outdoor adventures for kids at White Pine Beach, the Coquitlam River and local pools. Run by a Tri-Cities nonprofit, with flexible hours.",
     when: "Spring Break and summer camps. Summer 2027 runs June 30 – September 3.",
+    time: ["breaks", "flex"],
     how: "Apply on the camp's volunteer page. You'll need a police information check and orientation.",
     status: "seasonal", url: "https://www.rfcamps.com/Volunteer/", checked: "2026-12-26" },
 
@@ -1193,6 +1351,7 @@ const LISTINGS = [
     paths: ["eng", "edu"],
     category: "Science & tech", also: ["Kids & tutoring"], minAge: 15, who: "Grade 10+",
     desc: "Help UBC's engineering outreach team run STEM summer camps, weekly clubs and one-day events for kids. Geering Up runs camps in several cities, including Port Coquitlam.",
+    time: ["breaks", "regular", "once"],
     how: "Check the Junior Instructor program page for timing, or email geering.up@ubc.ca.",
     status: "seasonal", url: "https://geeringup.apsc.ubc.ca/join-us/general-information/volunteering/", checked: "2026-12-26" },
   { title: "STEM Leadership Program", org: "Geering Up (UBC Engineering)", city: "Vancouver",
@@ -1200,6 +1359,7 @@ const LISTINGS = [
     category: "Science & tech", also: ["Leadership & councils"], minAge: 15, who: "Grades 10–12",
     desc: "A year-long program that trains high school students as STEM leaders, followed by volunteering with Geering Up. You can continue as a STEM Ambassador.",
     when: "Their site lists the program as running February to September, so check it early in the year for applications.",
+    time: ["regular"],
     how: "Check the STEM Leadership program page on Geering Up's site, or email geering.up@ubc.ca.",
     status: "seasonal", url: "https://geeringup.apsc.ubc.ca/join-us/general-information/volunteering/", checked: "2026-12-26" },
   { title: "Summer Academy volunteer", org: "Science Alive (SFU)", city: "Burnaby",
@@ -1207,6 +1367,7 @@ const LISTINGS = [
     category: "Science & tech", also: ["Kids & tutoring"], minAge: 15, who: "Grades 10–12, interested in STEAM",
     desc: "Support SFU's summer STEAM programs for kids. Useful skills include coding, robotics, engineering and explaining science.",
     pause: "This year's application window has closed. Watch for the next call in spring.",
+    time: ["breaks"],
     how: "Apply with the online form on their volunteer page when it reopens. Questions: sciencealive@sfu.ca.",
     status: "paused", url: "https://sciencealive.ca/volunteer-with-us", checked: "2026-12-27" },
   { title: "Core volunteer", org: "Science World", city: "Vancouver",
@@ -1214,12 +1375,14 @@ const LISTINGS = [
     category: "Science & tech", minAge: 16, who: "16+, 100-hour minimum",
     desc: "Volunteer at Science World in Vancouver with one 2–3 hour shift a week. Grade 11–12 students can also be nominated by a teacher for High School Work Experience.",
     pause: "Volunteer intake is closed right now. Intake and training happen once a year.",
+    time: ["regular"],
     how: "Check their volunteer page for the next intake.",
     status: "paused", url: "https://www.scienceworld.ca/volunteer/", checked: "2026-12-26" },
   { title: "Junior medical volunteer", org: "Odyssey Medical", city: "Around Metro Vancouver",
     paths: ["health"],
     category: "Health & care", minAge: 15, who: "Grades 10–12, valid first aid certificate",
     desc: "Work with a supervised medical team in a field hospital at music festivals, races and sports events: do first aid and talk with patients. You get reference letters and volunteer-hour sign-off.",
+    time: ["once"],
     how: "Ask first if the high school role is still running. Apply with the 'Apply to Join Odyssey's Crew' link. You need parent permission and a current first aid certificate.",
     status: "open", url: "https://odysseymedical.ca/crew/whoisodysseycrew/", checked: "2026-11-07" },
   { title: "Fraser Youth Parliament", org: "BC Youth Parliament", city: "Tri-Cities wide",
@@ -1227,6 +1390,7 @@ const LISTINGS = [
     category: "Leadership & councils", minAge: 14, who: "Ages 14–18, nominated by a youth organization",
     desc: "Debate local and world issues in a real parliamentary session held at Coquitlam City Hall, then join the group's service and fundraising events. Registration is $50.",
     pause: "Applications for the 2026 session have closed. The session runs each spring, so watch for the next call.",
+    time: ["once"],
     how: "When applications open, get a school or club to nominate you (with five signatures), then apply online. Questions: fyp@bcyp.org.",
     status: "paused", url: "https://bcyp.org/fyp", checked: "2026-12-20" },
 
@@ -1236,6 +1400,7 @@ const LISTINGS = [
     category: "Kids & tutoring", minAge: 16, who: "16+",
     desc: "Help children and youth with their homework at the S.U.C.C.E.S.S. office in Henderson Mall (1163 Pinetree Way).",
     when: "Flexible weekday afternoons, Mon–Fri about 3:30–5 pm.",
+    time: ["regular", "flex"],
     how: "Apply on their BetterImpact volunteer page. You'll need a free vulnerable sector criminal record check.",
     status: "open", url: "https://app.betterimpact.com/PublicEnterprise/EnterpriseActivity?enterpriseGuid=c2ee653d-cda4-44e8-892e-25e1f885f432&activityGuid=c5e55af0-7730-4aed-bbba-dd5ab49f4157", checked: "2026-12-20" },
   { title: "Volunteer Assistant Teacher", org: "Neulbom Korean School", city: "Coquitlam",
@@ -1243,6 +1408,7 @@ const LISTINGS = [
     category: "Kids & tutoring", also: ["Arts & culture"], minAge: 14, who: "Grade 9+ (14+), reads and writes Korean",
     desc: "Help with class setup, crafts and activities in a Saturday Korean language and culture school for kids. Earn volunteer hours and a certificate.",
     when: "Saturdays, September 2026 – June 2027, at the Coquitlam or BCIT (Burnaby) site.",
+    time: ["regular"],
     how: "Use the application form linked in the bio of their Instagram (@neulbom_koreanschool). Questions: neulbomkorean@gmail.com.",
     status: "open", url: "https://www.sd43.bc.ca/school/charlesbest/ProgramsServices/career/Documents/volunteer26-27_Neulbom.pdf", checked: "2026-12-20" },
   { title: "Youth volunteer list", org: "ACCESS Youth Outreach Services", city: "Port Coquitlam",
@@ -1255,12 +1421,14 @@ const LISTINGS = [
     paths: ["biz", "law"],
     category: "Community & food", minAge: null, who: "High school students welcome (age not listed)",
     desc: "Help a local service club run community projects for families, youth and neighbourhoods in Coquitlam, from a few hours a month to bigger projects.",
+    time: ["flex"],
     how: "Fill in the volunteer form on their website. It asks whether you need high school volunteer hours.",
     status: "open", url: "https://coquitlamkin.com/volunteer/", checked: "2026-12-20" },
   { title: "Pride Youth Committee", org: "Tri-Cities Pride Society", city: "Tri-Cities wide",
     paths: ["law", "arts"],
     category: "Leadership & councils", minAge: 14, who: "Ages 14–19",
     desc: "Join a youth-led group that plans events for queer youth and helps organize Port Moody Youth Pride and the Coquitlam Pride Festival.",
+    time: ["regular"],
     how: "Fill in the form on the Youth Committee page.",
     status: "open", url: "https://tricitiespride.ca/youth-committee/", checked: "2026-12-26" },
   { title: "Youth Focus Committee", org: "City of Port Moody", city: "Port Moody",
@@ -1268,6 +1436,7 @@ const LISTINGS = [
     category: "Leadership & councils", minAge: 12, who: "Ages 12–19",
     desc: "Join a group of 15 youth who meet with City Council members about what matters to young people in Port Moody.",
     when: "Meets the second Wednesday of each month, September to June.",
+    time: ["regular"],
     how: "Call the Recreation Complex at 604-469-4556 and ask when they're taking new members.",
     status: "seasonal", url: "https://www.portmoody.ca/parks-recreation-and-environment/recreation/youth-recreation/", checked: "2026-12-27" },
   { title: "Storm drain marking", org: "City of Coquitlam", city: "Coquitlam",
@@ -1275,6 +1444,7 @@ const LISTINGS = [
     category: "Environment", minAge: null, who: "Residents and groups (age not listed)",
     desc: "Borrow a free kit and paint yellow fish beside storm drains in your neighbourhood. They remind people that drains flow straight into salmon streams.",
     when: "Go whenever it suits you. Dry weather works best.",
+    time: ["flex"],
     how: "Sign up on the City's Watercourse Protection page to borrow a marking kit.",
     status: "open", url: "https://www.coquitlam.ca/404/Watercourse-Protection", checked: "2026-12-27" },
   // ---------- More listings ----------
@@ -1288,6 +1458,7 @@ const LISTINGS = [
     category: "Environment", also: ["Animals"], minAge: null, who: "Students welcome (age not listed)",
     desc: "Help run the Hoy Creek Hatchery: catch salmon for broodstock, feed fish, repair nets, clean the rearing pond and help with trail clean-ups. They give school volunteer hours and reference letters.",
     when: "Saturday work sessions, 8:30–10:30 am. Open house the first Saturday of each month (not July–September).",
+    time: ["regular"],
     how: "Fill in the registration form on their Get Involved page and pay the $5 student membership, which covers insurance. Questions: hoyscottwatershed@gmail.com.",
     status: "open", url: "https://www.hoyscottcreeks.org/get-involved", checked: "2026-12-27" },
   { title: "Citizen science: toad & bat counts", org: "Minnekhada Park Association", city: "Coquitlam",
@@ -1309,6 +1480,7 @@ const LISTINGS = [
     category: "Arts & culture", also: ["Recreation & events"], minAge: null, who: "Age not listed",
     desc: "Help at one of BC's biggest cultural festivals in Town Centre Park. Shifts are 4 or 8 hours. You get a festival T-shirt and a snack or meal, and high school students can get a letter for grad credit.",
     when: "Last weekend of July (July 25–26 in 2026). Sign-up opens in early summer.",
+    time: ["once"],
     how: "Sign up on the festival website.",
     status: "seasonal", url: "https://www.caribbeandays.ca/volunteering/", checked: "2026-12-27" },
   { title: "Festival volunteer", org: "BC Dumpling Festival", city: "Coquitlam",
@@ -1316,6 +1488,7 @@ const LISTINGS = [
     category: "Arts & culture", also: ["Recreation & events"], minAge: null, who: "Age not listed",
     desc: "Help run a free multicultural food festival at Town Centre Park run by the Asian Arts & Culture Society. It draws over 40,000 people.",
     when: "Mid-August (August 15 in 2026). The volunteer form filled up early in 2025, so apply as soon as it opens.",
+    time: ["once"],
     how: "Watch their website for the volunteer sign-up form.",
     status: "seasonal", url: "https://bcdumplingfest.com/", checked: "2026-12-26" },
   { title: "Festival volunteer", org: "Golden Spike Days", city: "Port Moody",
@@ -1323,6 +1496,7 @@ const LISTINGS = [
     category: "Recreation & events", minAge: null, who: "Age not listed",
     desc: "Help at Port Moody's long-running summer festival at Rocky Point Park: set-up and tear-down, bike valet, gate greeter, activity assistant or stage hand.",
     when: "Around the end of June (June 27–28 in 2026). Sign-up opens in spring.",
+    time: ["once"],
     how: "Sign up through the festival website.",
     status: "seasonal", url: "https://goldenspike.ca/", checked: "2026-12-26" },
   { title: "Volunteer Youth Program", org: "Fraser River Discovery Centre", city: "New Westminster",
@@ -1330,6 +1504,7 @@ const LISTINGS = [
     category: "Science & tech", also: ["Environment"], minAge: 15, who: "15+",
     desc: "Be a summer camp assistant or public programs assistant at the river science centre in New Westminster, running hands-on activities about the Fraser River.",
     when: "Youth positions are posted in spring for the summer.",
+    time: ["breaks"],
     how: "Apply through their Become a Volunteer page. Includes an orientation and a criminal record check.",
     status: "seasonal", url: "https://fraserriverdiscovery.org/becomeavolunteer/", checked: "2026-12-27" },
   { title: "Volunteer (sports, social & events)", org: "Canucks Autism Network", city: "Tri-Cities wide",
@@ -1339,6 +1514,7 @@ const LISTINGS = [
     minAge: 15,
     who: "15+ (16+ to support programs directly)",
     desc: "Support kids, teens and adults on the autism spectrum in sports, swim, social and music programs, or help at events and family days. CAN runs programs across Metro Vancouver, including in Coquitlam and Port Coquitlam.",
+    time: ["regular", "once"],
     how: "Apply through the volunteer page on CAN's website. Training is provided.",
     status: "open",
     url: "https://www.canucksautism.ca/?p=147",
@@ -1351,6 +1527,8 @@ const LISTINGS = [
     who: "14+ (usual City minimum for events)",
     desc: "Help run the Terry Fox Run in Terry's hometown: it starts and ends at Hyde Creek Recreation Centre and passes the Terry Fox Hometown Square. Money raised goes to cancer research.",
     when: "Sunday, September 19, 2027. Sign-ups open in late summer.",
+    time: ["once"],
+    dates: { event: "2027-09-19" },
     how: "Sign up through Port Coquitlam's volunteer page.",
     status: "seasonal",
     url: "https://www.portcoquitlam.ca/node/6132",
@@ -1362,6 +1540,7 @@ const LISTINGS = [
     minAge: 13,
     who: "13+ (City of Coquitlam minimum age)",
     desc: "Help older adults at Coquitlam's 50+ centre: assist in computer classes, greet people at special events and help with crafts and games. Dogwood Pavilion has similar roles.",
+    time: ["regular", "once"],
     how: "Sign up through the Glen Pine Pavilion volunteer page and create a City of Coquitlam volunteer profile.",
     status: "open",
     url: "https://coquitlam.ca/429/Glen-Pine-Pavilion-Volunteer-Opportuniti",
@@ -1374,6 +1553,8 @@ const LISTINGS = [
     who: "Age not listed (families volunteer together)",
     desc: "Help run KidSport's big used sports equipment sales, which raise money so kids from families who can't afford it can play a season of sport.",
     when: "Next sale: March 6, 2027 at Riverside Secondary. There's also a fall sale in September.",
+    time: ["once"],
+    dates: { event: "2027-03-06" },
     how: "Email cwilson630@gmail.com, or fill in the volunteer form on their page and email it in.",
     status: "seasonal",
     url: "https://kidsportcanada.ca/british-columbia/tri-cities-port-moody-port-coquitlam-coquitlam/",
@@ -1385,6 +1566,7 @@ const LISTINGS = [
     who: "Grades 9–12 at a partner high school",
     desc: "Get matched with an elementary school student and be a mentor and role model. Big Brothers runs mentoring programs across the Tri-Cities.",
     when: "One hour a week after school, for the school year.",
+    time: ["regular"],
     how: "Ask your school's career centre if it's a partner school, or use the inquiry form on their website.",
     status: "open",
     url: "https://www.bigbrothersvancouver.com/our-programs/teen-mentor/",
@@ -1397,6 +1579,7 @@ const LISTINGS = [
     who: "Age not listed",
     desc: "Help at a two-day multicultural festival: one day at Rocky Point Park in Port Moody and one at Town Centre Park in Coquitlam.",
     when: "Early August (Aug 1 and 3 in 2026). Recruiting starts in early summer.",
+    time: ["once"],
     how: "Apply through the festival's volunteer posting.",
     status: "seasonal",
     url: "https://app.betterimpact.com/PublicOrganization/ddf82d85-bebb-42fc-91f5-d3ff2077af9e/Activity/1c1d0e39-ebd5-40df-afa8-fde226d68529/1",
@@ -1409,6 +1592,7 @@ const LISTINGS = [
     who: "Any age (under 18 needs an adult nearby)",
     desc: "Help run the free weekly 5 km run, jog or walk in Mundy Park: timekeeping, scanning, marshalling the course and cheering people on.",
     when: "Every Saturday at 9 am at Mundy Park (Hillcrest Middle School corner).",
+    time: ["once", "flex"],
     how: "Register once for free on parkrun's website, then volunteer on any Saturday.",
     status: "open",
     url: "https://www.parkrun.ca/mundy/",
@@ -1420,6 +1604,7 @@ const LISTINGS = [
     minAge: null,
     who: "Age not listed",
     desc: "Help protect wild salmon in the Coquitlam River watershed, where the group started: garbage clean-ups, storm drain marking and outreach booths at Tri-Cities events like Salmon Day and Canada Day.",
+    time: ["once", "flex"],
     how: "Join their volunteer Meetup group and RSVP to upcoming events.",
     status: "open",
     url: "https://www.meetup.com/wwss-volunteers/",
@@ -1431,6 +1616,7 @@ const LISTINGS = [
     who: "High school students",
     desc: "Help at big track meets at Percy Perry Stadium: measure jumps and throws, rake the sand pit and set the high-jump bar. No experience needed, and each day counts as 8 hours. Food is provided.",
     when: "The home meet is around the end of May (May 30–31 in 2026). The club also hosted the BC Championships on July 3–5, 2026.",
+    time: ["once"],
     how: "Email coquitlamcheetahs.secretary@gmail.com.",
     status: "seasonal",
     url: "https://coquitlamcheetahs.org",
@@ -1442,6 +1628,8 @@ const LISTINGS = [
     who: "SD43 secondary students",
     desc: "Help younger students in SD43's summer school classes and earn volunteer hours.",
     when: "Applications are due in early June (June 5 in 2026).",
+    time: ["breaks"],
+    dates: { apply: ["2027-05"] },
     how: "Fill in the secondary student volunteer application through your school's career centre or the Summer Learning page.",
     status: "seasonal",
     url: "https://ce43.augusoft.net//info/landing/summer-learning",
@@ -1454,6 +1642,7 @@ const LISTINGS = [
     who: "Age not listed",
     desc: "Teach visitors at Belcarra Regional Park about marine life, harvesting rules and beach-friendly behaviour. Run with Fisheries and Oceans Canada.",
     when: "Applications for summer 2027 open in spring 2027.",
+    time: ["breaks"],
     how: "Apply through Metro Vancouver Regional Parks' volunteer page.",
     status: "seasonal",
     url: "https://app.betterimpact.com/PublicOrganization/46f4140f-db5f-42be-ac8a-b0e65c38c382/1",
@@ -1463,6 +1652,7 @@ const LISTINGS = [
     category: "Science & tech", also: ["Kids & tutoring", "Arts & culture"], minAge: null, who: "Age not listed (posting says good for youth)",
     desc: "Lead arts and STEM activities for kids in an after-school program in Coquitlam: run hands-on projects, help manage the group and get kids excited to learn.",
     when: "About 1–3 hours a week for 2.5 months.",
+    time: ["regular"],
     how: "Click Apply Now on the Volunteer Connector posting (you'll need a free account). A background check may be needed.",
     status: "open", url: "https://www.volunteerconnector.org/tri-cities/hill/arts-stem-activity-leader-after-school-program-coquitlam", checked: "2026-12-27" },
   { title: "May Days festival volunteer", org: "City of Port Coquitlam", city: "Port Coquitlam",
@@ -1470,6 +1660,8 @@ const LISTINGS = [
     category: "Recreation & events", minAge: 14, who: "14+ (16+ for some roles)",
     desc: "Help at Port Coquitlam's May Days: face painting and art activities, the Little Sprockets bike track, the kids' bike race, greeting guests and event information. The 2026 festival drew about 22,000 people.",
     when: "May 8, 2027. Roles are posted in the spring.",
+    time: ["once"],
+    dates: { event: "2027-05-08" },
     how: "Create a profile on the city's volunteer portal when roles open and sign up for the shifts you want.",
     status: "seasonal", url: "https://www.portcoquitlam.ca/maydays", checked: "2026-12-26" },
   { title: "International Education Summer School volunteer", org: "Coquitlam School District (SD43)", city: "Tri-Cities wide",
@@ -1477,6 +1669,7 @@ const LISTINGS = [
     category: "Kids & tutoring", minAge: null, who: "SD43 secondary students",
     desc: "Help out in the district's International Education summer school, where international students study and practise English. A good fit if you speak more than one language.",
     when: "Posted on school career centre pages for summer. Watch for the next call in spring.",
+    time: ["breaks"],
     how: "Fill in the student volunteer form linked on your school's career centre page, or ask your career teacher.",
     status: "seasonal", url: "https://www.sd43.bc.ca/school/riverside/programsservices/careercentre/lists/volunteering%20annoucements/homepage.aspx", checked: "2026-12-26" },
   { title: "Food rescue volunteer", org: "Food Link Society (was Immigrant Link Centre)", city: "Coquitlam",
@@ -1492,12 +1685,14 @@ const LISTINGS = [
     category: "Arts & culture", minAge: 14, who: "14+ (parent consent under 18)",
     desc: "Help at a 10-acre heritage village: work in the exhibits, collections or library, and help at events. Volunteers range from age 14 to over 70.",
     when: "Asks for a one-year commitment and at least 35 hours a year.",
+    time: ["regular"],
     how: "Apply on the museum's volunteer page. You need two references and valid medical coverage.",
     status: "open", url: "https://burnabyvillagemuseum.ca/EN/main/support/volunteers.html", checked: "2026-12-26" },
   { title: "Youth centre volunteer", org: "City of Burnaby Youth Services", city: "Burnaby",
     paths: ["edu", "sport"],
     category: "Kids & tutoring", also: ["Leadership & councils"], minAge: 14, who: "Ages 14–18",
     desc: "Help run preteen drop-ins, Pro-D Day camps and special events at Burnaby's youth centres (Creekside, Edmonds, South Central and Summit). Some centres also have youth planning committees.",
+    time: ["regular", "breaks", "once"],
     how: "Fill in an application on their volunteer page, then contact the youth centre you're interested in.",
     status: "open", url: "https://app.betterimpact.com/PublicOrganization/1be816d4-d817-4b59-bbdb-aba2e978c186/1", checked: "2026-12-26" },
   { title: "Summer camp volunteer", org: "SFU Camps", city: "Burnaby",
@@ -1505,6 +1700,7 @@ const LISTINGS = [
     category: "Kids & tutoring", also: ["Recreation & events"], minAge: 14, who: "14+ by the start of camp (2026 rule)",
     desc: "Help run SFU's summer day camps: educational, outdoor, sports and leadership programs for kids. Counts for service hours and Work Experience, and you can ask for a reference.",
     when: "Applications open in spring and closed April 20 in 2026. Camps start late June.",
+    time: ["breaks"],
     how: "Apply online, then do one interview and one training session.",
     status: "seasonal", url: "https://www.sfu.ca/camps/opportunities/volunteer-opportunities.html", checked: "2026-12-26" },
   { title: "Warehouse & program pack volunteer", org: "Greater Vancouver Food Bank", city: "Burnaby",
@@ -1512,6 +1708,7 @@ const LISTINGS = [
     category: "Community & food", minAge: 15, who: "15+ for warehouse and program pack (other roles 16+ or 18+)",
     desc: "Sort and pack food at the food bank's Burnaby warehouse for families across Vancouver, Burnaby, New Westminster and the North Shore.",
     when: "Applications are closed right now and reopen January 4, 2027.",
+    dates: { opens: "2027-01-04" },
     how: "Apply on their Individual Volunteer page while a round is open. Needs a criminal record check. If a round closes, the page says when the next one opens.",
     status: "seasonal", url: "https://foodbank.bc.ca/volunteer/individual-volunteers/", checked: "2026-12-26" },
   { title: "Reading Buddies", org: "New Westminster Public Library", city: "New Westminster",
@@ -1519,18 +1716,22 @@ const LISTINGS = [
     category: "Kids & tutoring", minAge: 14, who: "14+",
     desc: "Get paired with a younger child and help them practise reading. It's the library's most popular teen volunteer program.",
     when: "Sign-up happens twice a year, in September and January.",
+    time: ["regular"],
+    dates: { apply: ["2027-01"] },
     how: "Apply to volunteer through the City of New Westminster website first, then sign up for Reading Buddies.",
     status: "seasonal", url: "https://nwpl.ca/teens", checked: "2026-12-26" },
   { title: "Parks & recreation volunteer", org: "City of New Westminster", city: "New Westminster",
     paths: ["sport", "edu"],
     category: "Recreation & events", minAge: 14, who: "14+",
     desc: "Help with recreation programs, community centres and events around New Westminster.",
+    time: ["regular", "once"],
     how: "Apply online, then go to an information session and interview. Questions: jhowey@newwestcity.ca.",
     status: "open", url: "https://newwestcity.ca/parks-and-recreation/volunteering", checked: "2026-12-26" },
   { title: "Patient & family volunteer", org: "BC Children's Hospital", city: "Vancouver",
     paths: ["health"],
     category: "Health & care", minAge: 16, who: "16+, one-year commitment",
     desc: "Give kids, siblings and families a break at BC Children's and BC Women's Hospital with safe play and distraction activities. Training covers infection control and patient privacy.",
+    time: ["regular"],
     how: "Apply through their volunteer page and attend an information session. Must be 16 before you apply.",
     status: "open", url: "https://app.betterimpact.com/PublicOrganization/77a715dc-d284-4b7b-8590-6782245d8250/1", checked: "2026-12-26" },
   { title: "EcoSteward & Nature House volunteer", org: "Stanley Park Ecology", city: "Vancouver",
@@ -1538,6 +1739,7 @@ const LISTINGS = [
     category: "Environment", also: ["Animals"], minAge: 12, who: "16–17 for most roles; 12–16 for EcoStewards with an adult",
     desc: "Restore habitat in Stanley Park, host visitors at the Nature House, help with bird counts, or be an EcoRanger or EcoCamp Assistant in summer.",
     when: "Nature House hosts are needed year-round, with summer applications opening in April. Camp applications open in February and May. Bird counts run monthly.",
+    time: ["flex", "breaks"],
     how: "Register as a volunteer on their site and pick the programs you want. A parent signs a youth consent form.",
     status: "open", url: "https://stanleyparkecology.ca/?p=58040", checked: "2026-12-26" },
   { title: "Summer camp assistant", org: "VanDusen Botanical Garden", city: "Vancouver",
@@ -1545,6 +1747,8 @@ const LISTINGS = [
     category: "Kids & tutoring", also: ["Environment"], minAge: 15, who: "15+",
     desc: "Help camp leaders run outdoor nature games, crafts and experiments for kids at VanDusen Botanical Garden.",
     when: "Summer camp roles are posted in spring. For spring break camps, apply by early February.",
+    time: ["breaks"],
+    dates: { apply: ["2027-01"] },
     how: "Apply through the garden's volunteer application page.",
     status: "seasonal", url: "https://app.betterimpact.com/PublicOrganization/5757625f-27eb-4d6c-9df5-ff3182c978da/Activity/d3cfedc9-1393-4cbd-a7bf-04a793bc0ab8/1", checked: "2026-12-27" },
   { title: "YouthToSea leadership program", org: "Ocean Wise", city: "Vancouver",
@@ -1552,6 +1756,7 @@ const LISTINGS = [
     category: "Environment", also: ["Science & tech"], minAge: 15, who: "Ages 15–18",
     desc: "A free ocean conservation leadership program: learning trips around Metro Vancouver, coaching, and your own Ocean Service Project with grant funding. It can count toward BC Work Experience.",
     when: "120 service hours over the program. Applications open once a year.",
+    time: ["regular"],
     how: "Apply on Ocean Wise's YouthToSea page. Staff select students from the applications. Check the eligibility rules on the page first.",
     status: "seasonal", url: "https://ocean.org/action/youthtosea-be-a-leader", checked: "2026-12-27" },
   { title: "Reading Buddies", org: "Vancouver Public Library", city: "Vancouver",
@@ -1559,6 +1764,8 @@ const LISTINGS = [
     category: "Kids & tutoring", minAge: 13, who: "Ages 13–18, Vancouver residents only",
     desc: "Get paired with a young child at a VPL branch and help them build reading confidence. Training happens at the first session.",
     when: "Winter 2027 sessions start in late January, with teen training from January 13.",
+    time: ["regular"],
+    dates: { starts: "2027-01-13" },
     how: "Fill in the Reading Buddies teen application for the next session. You need a reference.",
     status: "seasonal", url: "https://www.vpl.ca/programs/reading-buddies-teens", checked: "2026-12-26" },
   { title: "Teen library volunteer", org: "North Vancouver City Library", city: "North Vancouver",
@@ -1573,6 +1780,7 @@ const LISTINGS = [
     category: "Leadership & councils", minAge: 13, who: "Grades 8–12",
     desc: "Plan teen programs and help choose the teen book collection with library staff. You earn service hours.",
     pause: "Registration is full right now. The group meets the first Tuesday of every month.",
+    time: ["regular"],
     how: "Join the library's volunteer team, then sign up for Teen Ambassadors. It can fill up, so ask about other teen roles if it's full.",
     status: "paused", url: "https://www.yourlibrary.ca/teens/teen-ambassadors/", checked: "2026-12-26" },
   { title: "Raptor rehab volunteer", org: "OWL Rehabilitation Society", city: "Delta",
@@ -1588,6 +1796,7 @@ const LISTINGS = [
     who: "Ages 14–18",
     desc: "Mentor a younger child as they practise reading. Surrey Libraries has run the program since 2004.",
     when: "Runs for six weeks in spring and fall. Spring 2027 dates aren't set yet.",
+    time: ["regular"],
     how: "Apply on the Reading Buddies page. Volunteers need a police information check.",
     status: "seasonal",
     url: "https://surreylibraries.ca/reading-buddies",
@@ -1599,6 +1808,7 @@ const LISTINGS = [
     who: "16+ (Family Volunteers 18+)",
     desc: "Support families and the care team at BC's children's hospice: Peer Volunteers run errands for clinical staff, and Special Events volunteers help at galas and fundraisers.",
     when: "Peer roles need a 4-hour training and a one-year commitment of weekly or bi-weekly shifts. Recruitment happens in quarterly rounds.",
+    time: ["regular"],
     how: "Fill in the form on their website to get an email when volunteer spots open at your location. Needs a criminal record check.",
     status: "seasonal",
     url: "https://www.canuckplace.org/resource-hub/interested-in-volunteering-at-canuck-place/",
@@ -1610,6 +1820,7 @@ const LISTINGS = [
     minAge: null,
     who: "High school students (age not listed)",
     desc: "Help with kids' art classes, summer art camps, gallery tours and community art events at the gallery in Deer Lake Park.",
+    time: ["breaks"],
     how: "Apply through the gallery's volunteer page.",
     status: "open",
     url: "https://app.betterimpact.com/PublicOrganization/3d127d9a-738d-413f-9ae1-37b7f9f2ce4c/1",
@@ -1633,6 +1844,7 @@ const LISTINGS = [
     who: "15+ on your own; 10–14 with an adult",
     desc: "Keep Lynn Canyon Park clean, or help run the nature centre's mini-camps for kids over spring and summer break and some Pro-D days.",
     when: "Park clean-ups any time; camp helpers commit to at least one full camp.",
+    time: ["flex", "breaks"],
     how: "Fill in the application on their volunteer page.",
     status: "open",
     url: "https://ecologycentre.ca/volunteer/",
@@ -1645,6 +1857,7 @@ const LISTINGS = [
     who: "14+ by your volunteer week",
     desc: "Help coach and supervise kids aged 5–13 at summer soccer day camps, look after equipment and help set up. 16+ can apply to be a Counsellor-in-Training.",
     when: "Camps run late June to early September. Check which BC locations are near you.",
+    time: ["breaks"],
     how: "Apply through their online volunteer portal.",
     status: "seasonal",
     url: "https://royalsoccer.com",
@@ -1657,6 +1870,7 @@ const LISTINGS = [
     who: "Ages 15–18",
     desc: "Get trained in leadership and outdoor safety, then plan and lead free outdoor camp trips for youth in Metro Vancouver's regional parks.",
     when: "Applications open in spring. Training runs April to June, and camps are in the summer.",
+    time: ["breaks"],
     how: "Apply through CTS Youth Society's website.",
     status: "seasonal",
     url: "https://www.ctsyouthsociety.com/",
@@ -1668,6 +1882,7 @@ const LISTINGS = [
     who: "16+",
     desc: "Welcome blood donors, run the refreshment area and watch for anyone feeling unwell after donating, at donor centres and mobile clinics.",
     when: "Many centres ask for about 12 hours a month for at least 4 months.",
+    time: ["regular"],
     how: "Apply through blood.ca and find the donor centre or clinic closest to you.",
     status: "open",
     url: "https://www.blood.ca",
@@ -1677,6 +1892,7 @@ const LISTINGS = [
     category: "Environment", minAge: null, who: "Open to youth and families",
     desc: "Pull invasive plants and plant native trees in Burnaby Mountain, Central, Deer Lake and Robert Burnaby parks. Events are free, short (about two hours) and no experience is needed.",
     when: "Runs April to November. The 2026 events are done, so check for 2027 dates in spring.",
+    time: ["once"],
     how: "Check the Burnaby Stewardship events table, then email info@iscmv.ca to join an event.",
     status: "seasonal", url: "https://iscmv.ca/about-us/our-work/burnaby-stewardship/", checked: "2026-12-27" },
   { title: "Festival volunteer", org: "Vancouver International Children's Festival", city: "Vancouver",
@@ -1684,6 +1900,8 @@ const LISTINGS = [
     category: "Arts & culture", also: ["Recreation & events"], minAge: 15, who: "15+ at your first shift",
     desc: "Help run a week-long performing arts festival for kids on Granville Island, with roles from site crew to activity areas.",
     when: "May 31 – June 6, 2027. Sign up for at least 2 shifts (about 14 hours).",
+    time: ["once"],
+    dates: { event: "2027-05-31" },
     how: "Apply on the festival's BetterImpact volunteer form.",
     status: "open", url: "https://app.betterimpact.com/Application?OrganizationGuid=fc7ac456-0bb1-42b0-9869-194498a46166&ApplicationFormNumber=1", checked: "2026-12-20" },
   { title: "Online or in-person mentor", org: "Learning Buddies Network", city: "Around Metro Vancouver",
@@ -1691,6 +1909,7 @@ const LISTINGS = [
     category: "Kids & tutoring", minAge: null, who: "Age not listed",
     desc: "Mentor a child one-on-one in reading or math, online or at sites in Burnaby, Vancouver, Richmond and Surrey.",
     when: "Winter/spring term, February – May 2027. Applications are open now.",
+    time: ["regular"],
     how: "Fill in the mentor application form. You'll do required training and a criminal record check.",
     status: "open", url: "https://www.learningbuddiesnetwork.com/mentor-application-form", checked: "2026-12-20" },
 ];
@@ -1737,7 +1956,7 @@ const BEYOND = LISTINGS.filter(l => !isTri(l));
 const BEYOND_CITIES = ["Burnaby", "New Westminster", "Vancouver", "North Vancouver", "Richmond", "Surrey", "Delta", "Around Metro Vancouver"];
 const inCat = (l, c) => l.category === c || (l.also || []).includes(c);
 const CAT_NAMES = Object.keys(CATS);
-const state = { q: "", age: null, city: "All", cat: "All", path: null, openOnly: false, savedOnly: false, sort: "open", focus: false, tile: false };
+const state = { q: "", age: null, city: "All", cat: "All", time: "All", path: null, openOnly: false, savedOnly: false, sort: "open", focus: false, tile: false };
 const FIRST = 24;   // how many cards show before "Show more"
 let showAll = false, lastFilter = "";
 let fromTile = false, backToTiles = false;
@@ -1751,6 +1970,7 @@ const PAGE_TITLES = {
   beyond: "Teen Volunteer Opportunities Near the Tri-Cities: Burnaby, Vancouver & More",
   future: "Volunteering for Your Future Career: Engineering, Health, Law & More | Tri-Cities",
   guide: "How to Start Volunteering as a Teen in the Tri-Cities: A Step-by-Step Guide",
+  hours: "Volunteer Hours Log for High School Students: Track and Print Your Hours",
   city: c => `Teen Volunteer Opportunities in ${c}, BC | Tri-Cities Volunteer Finder`,
   age: a => `Volunteer Opportunities for ${a}-Year-Olds in the Tri-Cities, BC`
 };
@@ -1799,7 +2019,7 @@ function pickLang() {
 }
 function setLang(code, remember = true) {
   if (!I18N[code]) code = "en";
-  LANG = code;
+  LANG = code; requestAnimationFrame(() => navPill());
   const L = LANGS.find(x => x[0] === code);
   LOCALE = L[2]; document.documentElement.lang = L[3];
   document.documentElement.dir = code === "fa" ? "rtl" : "ltr";
@@ -1812,7 +2032,7 @@ function setLang(code, remember = true) {
   if (remember) { try { localStorage.setItem("tcvf-lang", code); } catch (e) {} }
   langMark(code);
   applyStatic(); heroText();
-  stats(); tiles(); paths(); timeline(); syncChips(); render(); renderBeyond();
+  stats(); tiles(); paths(); timeline(); syncChips(); render(); hours();
 }
 
 // Saved listings (kept in this browser only)
@@ -1850,14 +2070,15 @@ function routeStops() {
 }
 
 function tiles() {
-  $("tiles").innerHTML = CAT_NAMES.map(n => {
+  $("tiles").innerHTML = CAT_NAMES.map((n, i) => {
     const k = CATS[n], count = TRI_LIST.filter(l => inCat(l, n)).length, near = BEYOND.filter(l => inCat(l, n)).length;
-    return `<button class="tile" type="button" data-cat="${esc(n)}" style="--c:${k.c};--cs:${k.cs}">
+    return `<button class="tile" type="button" data-cat="${esc(n)}" style="--c:${k.c};--cs:${k.cs};--i:${i}">
       <span class="ico">${icon(n)}</span><span class="tname"><b>${esc(catName(n))}</b><small>${count} ${tr(count === 1 ? "tile.one" : "tile.many")}${near ? ` ${tr("tile.near", { n: near })}` : ""}</small></span><span class="tarrow" aria-hidden="true">→</span></button>`;
   }).join("");
   $("tiles").querySelectorAll(".tile").forEach(b => b.onclick = () => {
     state.cat = b.dataset.cat; state.path = null; state.focus = true; state.tile = true; fromTile = true; paths();
     syncChips(); render();
+    morph(b.querySelector("b"));
     goView("find");
   });
 }
@@ -1893,8 +2114,8 @@ function timeline() {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const items = TIMELINE.filter(t => new Date(t.date + "T23:59:59") >= today);
   if (!items.length) { $("soonWrap").style.display = "none"; return; }
-  $("timeline").innerHTML = items.map(t =>
-    `<a class="tl" href="${esc(t.url)}" target="_blank" rel="noopener"><span class="d">${esc(tr("tl." + t.id + ".l"))}</span><b>${esc(tr("tl." + t.id + ".t"))} <i aria-hidden="true">↗</i></b><span class="n">${esc(tr("tl." + t.id + ".n"))}</span></a>`).join("");
+  $("timeline").innerHTML = items.map((t, i) =>
+    `<a class="tl" style="--i:${i}" href="${esc(t.url)}" target="_blank" rel="noopener"><span class="d">${esc(tr("tl." + t.id + ".l"))}</span><b>${esc(tr("tl." + t.id + ".t"))} <i aria-hidden="true">↗</i></b><span class="n">${esc(tr("tl." + t.id + ".n"))}</span></a>`).join("");
   const tl = $("timeline"), prev = $("tlPrev"), next = $("tlNext");
   const edges = () => {
     const max = tl.scrollWidth - tl.clientWidth;
@@ -1931,13 +2152,17 @@ function chipRow(el, items, key, label) {
     el.appendChild(b);
   });
 }
-function syncChips() { chipRow($("cities"), CITIES, "city", v => v === "All" ? tr("city.All") : cityName(v)); chipRow($("cats"), ["All", ...CAT_NAMES], "cat", catName); }
+function syncChips() { chipRow($("cities"), CITIES, "city", v => v === "All" ? tr("city.All") : cityName(v)); chipRow($("cats"), ["All", ...CAT_NAMES], "cat", catName); chipRow($("times"), ["All", ...TIMES], "time", timeName); }
+const TIMES = ["once", "regular", "breaks", "flex"];
+const timeName = t => t === "All" ? tr("city.All") : tr("time." + t);
+const inTime = l => state.time === "All" || (l.time || []).includes(state.time);
 
 function matches(l) {
   if (!isTri(l) && !state.savedOnly) return false;   // nearby-city listings live on their own page
   if (state.city !== "All" && l.city !== state.city && l.city !== "Tri-Cities wide") return false;
   if (state.cat !== "All" && !inCat(l, state.cat)) return false;
   if (state.path && !(l.paths || []).includes(state.path)) return false;
+  if (!inTime(l)) return false;
   if (state.age && l.minAge && state.age < l.minAge) return false;
   if (state.openOnly && l.status !== "open") return false;
   if (state.savedOnly && !saved.has(idOf(l))) return false;
@@ -1969,7 +2194,8 @@ function textMatch(l) {
 function sorted(arr) {
   const a = arr.slice();
   const p = x => x.status === "paused" ? 2 : state.sort === "open" && x.status !== "open" ? 1 : 0;   // paused always goes last
-  if (state.sort === "age") a.sort((x, y) => (x.minAge ?? 99) - (y.minAge ?? 99) || x.title.localeCompare(y.title));
+  if (state.sort === "soon") { const k = l => (nextDate(l, true) || { t: 9e15 }).t; a.sort((x, y) => k(x) - k(y) || x.org.localeCompare(y.org)); }
+  else if (state.sort === "age") a.sort((x, y) => (x.minAge ?? 99) - (y.minAge ?? 99) || x.title.localeCompare(y.title));
   else if (state.sort === "city") a.sort((x, y) => x.city.localeCompare(y.city) || x.org.localeCompare(y.org));
   else a.sort((x, y) => x.org.localeCompare(y.org) || x.title.localeCompare(y.title));
   return a.sort((x, y) => p(x) - p(y));
@@ -1977,9 +2203,28 @@ function sorted(arr) {
 
 const STAR = '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.9 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>';
 const PIN = '<svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>';
+const CLOCK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
 const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>';
 const ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+
+// Cards glide to their new place when the filters change
+const CALM = window.matchMedia("(prefers-reduced-motion: reduce)");
+function cardSpots(list) {
+  if (CALM.matches || !list.offsetParent) return null;
+  const m = new Map(); list.querySelectorAll(".card").forEach(c => { const r = c.getBoundingClientRect(); m.set(c.dataset.l, [r.left, r.top]); });
+  return m;
+}
+function glide(list, before) {
+  if (!before) return;
+  let k = 0;
+  list.querySelectorAll(".card").forEach(c => {
+    const r = c.getBoundingClientRect(); if (r.top > innerHeight + 200 || r.bottom < -200) return;
+    const was = before.get(c.dataset.l), dx = was ? was[0] - r.left : 0, dy = was ? was[1] - r.top : 0, ease = "cubic-bezier(.23,1,.32,1)";
+    if (was && Math.abs(dy) < 1400) { if (dx || dy) c.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 300, easing: ease }); }
+    else c.animate([{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 240, delay: Math.min(k++, 6) * 25, easing: ease, fill: "backwards" });
+  });
+}
 
 function render(still) {
   const list = $("list");
@@ -2011,9 +2256,9 @@ function render(still) {
   else pc.hidden = true;
   $("savedOnly").setAttribute("aria-pressed", state.savedOnly);
   $("openOnly").setAttribute("aria-pressed", state.openOnly);
-  $("clearAll").hidden = state.focus || !(state.q || state.age || state.city !== "All" || state.cat !== "All" || state.path || state.openOnly || state.savedOnly);
+  $("clearAll").hidden = state.focus || !(state.q || state.age || state.city !== "All" || state.cat !== "All" || state.time !== "All" || state.path || state.openOnly || state.savedOnly);
   savedNav(); renderBeyond();
-  const now = JSON.stringify([state.q, state.age, state.city, state.cat, state.path, state.openOnly, state.savedOnly, state.sort]);
+  const now = JSON.stringify([state.q, state.age, state.city, state.cat, state.time, state.path, state.openOnly, state.savedOnly, state.sort]);
   if (now !== lastFilter) { lastFilter = now; showAll = false; }   // new filters start from the top again
   const cut = !showAll && shown.length > FIRST + 6;
   $("moreWrap").hidden = !cut;
@@ -2025,11 +2270,21 @@ function render(still) {
     $("reset").onclick = reset;
     return;
   }
+  const before = cardSpots(list);
   list.innerHTML = (cut ? shown.slice(0, FIRST) : shown).map(cardHTML).join("");
-  bindStars(list);
+  bindStars(list); glide(list, before);
 }
 $("moreBtn").onclick = () => { showAll = true; render(true); const c = $("list").children[FIRST]; if (c) { c.tabIndex = -1; c.focus({ preventScroll: true }); } };
 // "Saved" in the menu, once something is saved
+function navPill() {
+  const box = $("navlinks"), a = box.querySelector("a.on"), p = $("navPill"), ok = a && a.offsetWidth && innerWidth > 960;
+  const fresh = !box.classList.contains("pilled"); box.classList.add("pilled");
+  p.style.opacity = ok ? 1 : 0; if (!ok) return;
+  if (fresh) p.style.transition = "none";
+  p.style.width = a.offsetWidth + "px"; p.style.transform = `translateX(${a.offsetLeft}px)`;
+  if (fresh) { void p.offsetWidth; p.style.transition = ""; }
+}
+addEventListener("resize", navPill); if (document.fonts) document.fonts.ready.then(navPill);
 function savedNav() { const a = $("navSaved"); a.hidden = !saved.size; a.setAttribute("aria-label", tr("f.saved", { n: saved.size }).replace("★ ", "")); a.innerHTML = `<span class="w">${esc(tr("f.saved", { n: saved.size }))}</span><span class="s">★ ${saved.size}</span>`; }
 $("navSaved").addEventListener("click", e => {
   e.preventDefault(); e.stopPropagation(); reset(); state.savedOnly = true; render(); closeMenu(); goView("find");
@@ -2054,10 +2309,27 @@ function openLinked() {   // someone opened a shared link: scroll to that card a
   setTimeout(show, 100); if (document.fonts) document.fonts.ready.then(() => setTimeout(show, 150));   // again once the fonts settle
 }
 
+// Date labels. A date shows from 45 days before (events: 75) until the day itself, then disappears on its own.
+function nextDate(l, any) {
+  const d = l.dates; if (!d) return null;
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (d.apply) {
+    const m = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
+    if (d.apply.includes(m)) return { k: "month", t: +today };
+    const nx = d.apply.find(x => x > m); return any && nx ? { k: "later", t: +new Date(nx + "-01T12:00:00") } : null;
+  }
+  const k = Object.keys(d)[0], t = new Date(d[k] + "T00:00:00"), days = Math.round((t - today) / 864e5);
+  return days < 0 || (!any && days > (k === "event" ? 75 : 45)) ? null : { k, t: +t };
+}
+function soonLabel(l) {
+  const n = nextDate(l); if (!n) return "";
+  return `<span class="soon">${CLOCK}${tr("dl." + n.k, { d: new Date(n.t).toLocaleDateString(LOCALE, { month: "short", day: "numeric" }) })}</span>`;
+}
+
 function cardHTML(l, i) {
   const id = idOf(l), on = saved.has(id), k = CATS[l.category];
   return `
-  <article data-l="${slugOf(l)}" class="card${l.status === "paused" ? " is-paused" : ""}" style="--c:${k.c};--cs:${k.cs};animation-delay:${Math.min(i, 12) * 25}ms">
+  <article data-l="${slugOf(l)}" class="card${l.status === "paused" ? " is-paused" : ""}" style="--c:${k.c};--cs:${k.cs}">
     <div class="card-top">
       <span class="ico">${icon(l.category)}</span>
       <span class="cat">${esc(catName(l.category))}</span>
@@ -2067,10 +2339,12 @@ function cardHTML(l, i) {
       <h3 lang="en">${esc(l.title)}</h3>
       <div class="org" lang="en">${esc(l.org)}</div>
       <p lang="en">${esc(l.desc)}</p>
+      ${soonLabel(l)}
       <div class="meta">
         <span class="pill age ${l.minAge ? "" : "unknown"}" lang="en">${esc(l.who)}</span>
         <span class="pill ${l.status}"><span class="dot"></span>${tr("status." + l.status)}</span>
         <span class="pill city">${PIN}${esc(cityName(l.city))}</span>
+        ${l.time ? `<span class="pill city">${CLOCK}${l.time.map(x => esc(tr("time." + x))).join(" · ")}</span>` : ""}
       </div>
       ${l.status === "paused" ? `<div class="pausemsg">${PAUSE}<span><b>${tr("card.paused")}</b> ${l.pause ? `<span lang="en">${esc(l.pause)}</span>` : tr("card.back")}</span></div>` : ""}
       ${l.when ? `<div class="when" lang="en">${esc(l.when)}</div>` : ""}
@@ -2089,7 +2363,7 @@ function bindStars(root) {
     b.onclick = () => {
       const id = b.dataset.id;
       const r = b.getBoundingClientRect(), adding = !saved.has(id);
-      if (adding) { saved.add(id); toast(tr("toast.saved")); burst(r.left + r.width / 2, r.top + r.height / 2); } else { saved.delete(id); toast(tr("toast.removed")); }
+      if (adding) { saved.add(id); requestAnimationFrame(() => { const n = $("navSaved"); n.classList.remove("bump"); void n.offsetWidth; n.classList.add("bump"); }); toast(tr("toast.saved")); burst(r.left + r.width / 2, r.top + r.height / 2); } else { saved.delete(id); toast(tr("toast.removed")); }
       persist();
       $("savedOnly").textContent = tr("f.saved", { n: saved.size }); savedNav();
       if (state.savedOnly && !adding) { render(true); return; }   // the card has to leave the list; don't replay the entrance
@@ -2107,11 +2381,12 @@ function bindStars(root) {
 }
 
 // "Nearby cities" page: same cards, grouped by city
-const farMatch = l => textMatch(l) && (state.cat === "All" || inCat(l, state.cat)) && (!state.path || (l.paths || []).includes(state.path)) && !(state.age && l.minAge && state.age < l.minAge);
+const farMatch = l => textMatch(l) && inTime(l) && (state.cat === "All" || inCat(l, state.cat)) && (!state.path || (l.paths || []).includes(state.path)) && !(state.age && l.minAge && state.age < l.minAge);
 function renderBeyond() {
   $("bCat").innerHTML = ["All", ...CAT_NAMES].map(c => `<option value="${esc(c)}"${c === state.cat ? " selected" : ""}>${esc(catName(c))}</option>`).join("");
+  $("bTime").innerHTML = ["All", ...TIMES].map(c => `<option value="${c}"${c === state.time ? " selected" : ""}>${esc(timeName(c))}</option>`).join("");
   if (document.activeElement !== $("bAge")) $("bAge").value = state.age || "";
-  $("bClear").hidden = !(state.q || state.path || state.age || state.cat !== "All");
+  $("bClear").hidden = !(state.q || state.path || state.age || state.cat !== "All" || state.time !== "All");
   $("bExtra").hidden = !(state.q || state.path);   // a search or career path carried over from the other pages
   $("bExtra").textContent = (state.q ? `“${state.q}”` : state.path ? tr("path.chip", { t: tr("path." + state.path + ".t") }) : "") + "  ✕";
   const groups = BEYOND_CITIES.map(c => [c, sorted(BEYOND.filter(l => l.city === c && farMatch(l)))]).filter(g => g[1].length);
@@ -2126,12 +2401,13 @@ function renderBeyond() {
 }
 const setAge = v => { const n = parseInt(v, 10); state.age = Number.isFinite(n) && n >= 5 && n <= 25 ? n : null; };
 $("bCat").onchange = e => { state.cat = e.target.value; state.tile = false; syncChips(); tiles(); render(true); };
+$("bTime").onchange = e => { state.time = e.target.value; syncChips(); render(true); };
 $("bAge").addEventListener("input", e => { setAge(e.target.value); $("age").value = state.age || ""; render(true); });
 $("bExtra").onclick = () => { if (state.q) { state.q = ""; $("q").value = ""; } else { state.path = null; paths(); } render(true); };
 const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, "-");
 
 function reset() {
-  Object.assign(state, { q: "", age: null, city: "All", cat: "All", path: null, openOnly: false, savedOnly: false, focus: false, tile: false });
+  Object.assign(state, { q: "", age: null, city: "All", cat: "All", time: "All", path: null, openOnly: false, savedOnly: false, focus: false, tile: false });
   paths();
   $("q").value = ""; $("age").value = "";
   $("openOnly").setAttribute("aria-pressed", "false");
@@ -2168,6 +2444,68 @@ $("sCopy").onclick = async () => {
   catch (err) { $("sNote").textContent = tr("sug.copyfail"); }
 };
 
+// ---------- Hours log (kept in this browser only) ----------
+const HKEY = "tcvf-hours";
+let hlog = { goal: "", name: "", rows: [] }, hEdit = null, hSaves = true;
+try { const v = JSON.parse(localStorage.getItem(HKEY)); if (v && Array.isArray(v.rows)) hlog = v; localStorage.setItem(HKEY + "-t", "1"); localStorage.removeItem(HKEY + "-t"); } catch (e) { hSaves = false; }
+const hStore = () => { try { localStorage.setItem(HKEY, JSON.stringify(hlog)); } catch (e) { hSaves = false; } };
+const hNum = n => (Math.round(n * 100) / 100).toLocaleString(LOCALE, { maximumFractionDigits: 2 });
+const hSum = () => hlog.rows.reduce((a, x) => a + x.n, 0);
+const isoToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+function hours() {
+  const sum = hSum(), goal = +hlog.goal || 0;
+  $("hTotal").textContent = tr("hours.total", { n: hNum(sum) });
+  $("hBar").hidden = !goal; $("hFill").style.transform = `scaleX(${goal ? Math.min(1, sum / goal) : 0})`;
+  $("hBar").classList.toggle("done", !!goal && sum >= goal);
+  if (document.activeElement !== $("hGoal")) $("hGoal").value = hlog.goal;
+  if (document.activeElement !== $("hName")) $("hName").value = hlog.name;
+  if (!$("hDate").value) $("hDate").value = isoToday();
+  $("hDate").max = isoToday();
+  $("hAdd").textContent = tr(hEdit ? "hours.save" : "hours.add");
+  $("hNote").textContent = tr(hSaves ? "hours.note" : "hours.fail");
+  $("hActions").hidden = !hlog.rows.length;
+  $("hOrgs").innerHTML = [...new Set([...hlog.rows.map(x => x.org), ...LISTINGS.map(l => l.org)])].map(o => `<option value="${esc(o)}">`).join("");
+  const rows = hlog.rows.slice().sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id);
+  $("hList").innerHTML = !rows.length ? `<div class="empty">${tr("hours.empty")}</div>` :
+    `<ul class="h-rows">${rows.map(x => `<li data-id="${x.id}"><b class="h-n">${hNum(x.n)}</b><div><b dir="auto">${esc(x.org)}</b><small>${fmtDate(x.d)}${x.sup ? ` · <span dir="auto">${esc(x.sup)}</span>` : ""}</small>${x.what ? `<p dir="auto">${esc(x.what)}</p>` : ""}</div>
+      <span class="h-btns"><button type="button" data-a="edit">${tr("hours.edit")}</button><button type="button" data-a="del">${tr("hours.del")}</button></span></li>`).join("")}</ul>`;
+}
+$("hForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const was = hSum(), goal = +hlog.goal || 0;
+  const row = { id: hEdit || Date.now(), d: $("hDate").value, n: Math.round(+$("hN").value * 100) / 100, org: $("hOrg").value.trim(), what: $("hWhat").value.trim(), sup: $("hSup").value.trim() };
+  if (!row.org || !(row.n > 0)) return;
+  if (hEdit) hlog.rows = hlog.rows.map(x => x.id === hEdit ? row : x); else hlog.rows.push(row);
+  hEdit = null; hStore();
+  $("hN").value = $("hWhat").value = "";   // keep the place and supervisor, since the next shift is often the same
+  hours();
+  const li = $("hList").querySelector(`[data-id="${row.id}"]`); if (li) li.classList.add("new");
+  if (goal && was < goal && hSum() >= goal) { const b = $("hTotal").getBoundingClientRect(); burst(b.left + b.width / 2, b.top + b.height / 2); toast(tr("hours.done")); }
+});
+$("hList").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const id = +b.closest("li").dataset.id, x = hlog.rows.find(y => y.id === id);
+  if (b.dataset.a === "del") { if (confirm(tr("hours.delq"))) { hlog.rows = hlog.rows.filter(y => y.id !== id); if (hEdit === id) hEdit = null; hStore(); hours(); } return; }
+  hEdit = id; $("hDate").value = x.d; $("hN").value = x.n; $("hOrg").value = x.org; $("hWhat").value = x.what; $("hSup").value = x.sup; hours();
+  $("hForm").scrollIntoView({ block: "center" }); $("hN").focus({ preventScroll: true });
+});
+$("hGoal").addEventListener("input", e => { hlog.goal = e.target.value; hStore(); hours(); });
+$("hName").addEventListener("input", e => { hlog.name = e.target.value; hStore(); });
+const hSorted = () => hlog.rows.slice().sort((a, b) => a.d.localeCompare(b.d) || a.id - b.id);
+$("hPrint").onclick = () => {
+  const c = x => `<td dir="auto">${esc(x)}</td>`;
+  $("sheet").innerHTML = `<h1>${tr("hours.h")}</h1><p class="who">${esc(hlog.name)}</p><table><thead><tr>${["date", "org", "what", "n", "sup", "sign"].map(k => `<th>${tr("hours." + k)}</th>`).join("")}</tr></thead>
+    <tbody>${hSorted().map(x => `<tr>${c(fmtDate(x.d))}${c(x.org)}${c(x.what)}${c(hNum(x.n))}${c(x.sup)}<td class="sig"></td></tr>`).join("")}</tbody></table><p class="sum">${tr("hours.total", { n: hNum(hSum()) })}</p>`;
+  window.print();
+};
+addEventListener("afterprint", () => { $("sheet").innerHTML = ""; });
+$("hCsv").onclick = () => {
+  const q = v => { v = String(v); if (/^[=+@-]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };   // the apostrophe stops a spreadsheet reading text as a formula
+  const head = ["date", "org", "what", "n", "sup"].map(k => q(tr("hours." + k))).join(",");
+  const csv = "\ufeff" + [head, ...hSorted().map(x => [q(x.d), q(x.org), q(x.what), x.n, q(x.sup)].join(","))].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "volunteer-hours.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+
 document.querySelectorAll(".beyondN").forEach(e => e.textContent = BEYOND.length);
 $("langMenu").innerHTML = LANGS.map(l => `<li><button type="button" role="option" data-l="${l[0]}" lang="${l[3]}">${l[1]}</button></li>`).join("");
 function langMark(code) {
@@ -2185,7 +2523,7 @@ $("pathChip").onclick = () => { state.path = null; paths(); render(); };
 // =====================================================================
 //  PAGES: the header switches between views using #home, #find, #future, #guide
 // =====================================================================
-const VIEW_OF = { "": "home", home: "home", "age-13": "find", "age-14": "find", "age-15": "find", "age-16": "find", "coquitlam": "find", "port-coquitlam": "find", "port-moody": "find", find: "find", future: "future", beyond: "beyond", guide: "guide", suggest: "guide" };
+const VIEW_OF = { "": "home", home: "home", "age-13": "find", "age-14": "find", "age-15": "find", "age-16": "find", "coquitlam": "find", "port-coquitlam": "find", "port-moody": "find", find: "find", future: "future", beyond: "beyond", guide: "guide", hours: "hours", suggest: "guide" };
 const viewHref = n => CLEAN ? (n === "home" ? "/" : "/" + n) : "#" + n;
 function currentKey() {
   const h = location.hash.replace("#", "");
@@ -2218,7 +2556,7 @@ if (CLEAN) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest("a[href]");
     if (!a) return;
-    const m = a.getAttribute("href").match(/^[\/#]([a-z-]*)$/);
+    const m = a.getAttribute("href").match(/^[\/#]([a-z0-9-]*)$/);
     if (!m || VIEW_OF[m[1]] === undefined) return;
     if (a.getAttribute("href")[0] === "#" && (m[1] === "" || m[1] === "suggest")) return;   // plain in-page anchors
     e.preventDefault();
@@ -2226,13 +2564,32 @@ if (CLEAN) {
   });
   window.addEventListener("popstate", () => route(true, true));
 }
+// Page changes slide in the direction you're going (menu order). Browsers without this feature just switch.
+const ORDER = ["home", "find", "future", "beyond", "guide", "hours"];
+let viewNow = null, morphing = null;
+const morph = el => { morphing = el; };
 function route(animate = true, back = false) {
+  const v = VIEW_OF[currentKey()] || "home", from = viewNow, el = morphing; viewNow = v; morphing = null;
+  if (!animate || !from || from === v || CALM.matches || !document.startViewTransition || document.hidden) { showPage(animate, back); return; }
+  const root = document.documentElement, fwd = ORDER.indexOf(v) >= ORDER.indexOf(from) ? 1 : -1;
+  root.classList.remove("first");
+  root.style.setProperty("--dir", root.dir === "rtl" ? -fwd : fwd);
+  if (el) el.style.viewTransitionName = "topic";
+  let to = null;
+  const vt = document.startViewTransition(() => {
+    if (el) el.style.viewTransitionName = "";
+    showPage(animate, back);
+    if (el) { to = v === "find" ? $("h-find") : [...document.querySelectorAll(".tile")].filter(t => t.dataset.cat === state.cat).map(t => t.querySelector("b"))[0]; if (to) to.style.viewTransitionName = "topic"; }
+  });
+  vt.ready.catch(() => {}); vt.finished.finally(() => { if (to) to.style.viewTransitionName = ""; });
+}
+function showPage(animate, back) {
   const h = currentKey();
   $("nf").hidden = VIEW_OF[h] !== undefined;
   const v = VIEW_OF[h] || "home";
   const cp = CITY_PAGE[h] || null, ap = AGE_PAGE[h] || null;
   if (cp || ap) {
-    Object.assign(state, { city: cp || "All", age: ap, cat: "All", path: null, q: "", focus: false, openOnly: false, savedOnly: false });
+    Object.assign(state, { city: cp || "All", age: ap, cat: "All", time: "All", path: null, q: "", focus: false, openOnly: false, savedOnly: false });
     $("q").value = ""; $("age").value = ap || ""; paths(); syncChips();
     cityPage = cp; agePage = ap; render();
   } else if ((cityPage || agePage) && v === "find" && !fromTile) {   // left a city or age page for "Opportunities": show everything again
@@ -2246,17 +2603,16 @@ function route(animate = true, back = false) {
   document.querySelectorAll("[data-view]").forEach(el => {
     const show = el.dataset.view === v;
     el.hidden = !show;
-    el.classList.remove("view-in");
-    if (show && animate) { void el.offsetWidth; el.classList.add("view-in"); }
   });
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === v));
+  navPill();
   $("navlinks").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded", "false");
   document.querySelector("main").classList.toggle("view-top", v !== "home");
   const tilesTarget = backToTiles && v === "home"; backToTiles = false;
   const go = () => {
-    if (h === "suggest") $("suggest").scrollIntoView();
-    else if (tilesTarget) $("tiles").scrollIntoView({ block: "center" });
-    else window.scrollTo(0, 0);
+    if (h === "suggest") $("suggest").scrollIntoView({ behavior: "instant" });
+    else if (tilesTarget) $("tiles").scrollIntoView({ block: "center", behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
   };
   go(); setTimeout(go, 0); requestAnimationFrame(go);
   track(cp ? CITY_SLUG[cp] : ap ? "age-" + ap : v);
@@ -2277,7 +2633,7 @@ function track(v) {
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 window.addEventListener("hashchange", () => route());
 window.addEventListener("load", () => { if (!fromTile && !state.tile) route(false, true); openLinked(); });
-$("backHome").onclick = () => { backToTiles = true; goView("home"); };
+$("backHome").onclick = () => { backToTiles = true; morph($("h-find")); goView("home"); };
 $("allOpps").onclick = () => { state.cat = "All"; state.focus = false; syncChips(); tiles(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("moreFilters").onclick = () => {
   state.focus = false; render();

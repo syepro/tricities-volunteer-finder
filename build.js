@@ -105,6 +105,9 @@ built.push(page("future", {
 built.push(page("guide", {
   title: PAGE_TITLES.guide,
   desc: "First time volunteering? How to find a spot, apply, get a criminal record check and log your hours, for teens in Coquitlam, Port Coquitlam and Port Moody." }));
+built.push(page("hours", {
+  title: PAGE_TITLES.hours,
+  desc: "A free volunteer hours log for high school students. Add your shifts, see your total and print a sheet for your supervisor to sign. No account needed." }));
 built.push(page("404", {}));
 
 // Sitemap: every page the site has

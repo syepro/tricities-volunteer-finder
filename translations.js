@@ -54,7 +54,7 @@ I18N.en = {
 "faq.a5":"Tap a listing to see how. You apply with the organization, not through this site.",
 "faq.q6":"Is this an official site?",
 "faq.a6":"Nope, just a student project. Each listing links to the organization and shows when I last checked it.",
-"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">Nearby cities</a> · By age: <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
+"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">Nearby cities</a> · By age: <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a> · <a href=\"/hours\">Hours log</a>",
 "find.eyebrow":"Opportunities","find.h":"All opportunities","find.sub":"Filter by your age, city and interests.","find.topic":"{d} around Coquitlam, Port Coquitlam and Port Moody.",
 "find.back":"← Back","find.all":"See all","find.more":"More filters",
 "find.search":"Search","find.ph":"Try “library”","find.age":"My age","find.agePh":"e.g. 14","find.city":"City","find.interest":"Interest",
@@ -93,7 +93,8 @@ I18N.en = {
 "tl.july.l":"April","tl.july.t":"Apply for Evergreen July camps","tl.july.n":"Arts camp counsellors, 15+.",
 "tl.poco.l":"May","tl.poco.t":"PoCo skating & bike recruitment","tl.poco.n":"14+ and in Grade 9.",
 "tl.cyc.l":"July","tl.cyc.t":"Coquitlam Youth Council intake","tl.cyc.n":"Going into Grades 10–12.",
-"card.share":"Share","card.report":"Report a problem","toast.link":"Link copied!","more":"Show {n} more","sort.open":"Sort: accepting now first","nf":"That page doesn't exist, so here's the home page instead.","sug.mail":"Open in email"
+"card.share":"Share","card.report":"Report a problem","toast.link":"Link copied!","more":"Show {n} more","sort.open":"Sort: accepting now first","nf":"That page doesn't exist, so here's the home page instead.","sug.mail":"Open in email",
+"find.time":"Time","time.once":"One-time","time.regular":"Regular shifts","time.breaks":"Summer & breaks","time.flex":"Pick your own times","dl.opens":"Opens {d}","dl.starts":"Starts {d}","dl.event":"Coming up {d}","dl.month":"Apply this month","sort.soon":"Sort: coming up soonest","nav.hours":"Hours log","next.hours.b":"Already volunteering?","next.hours.s":"Log your hours and print them for school →","step.4.a":"Open the hours log →","hours.h":"Your volunteer hours","hours.p":"Add each shift, then print the list and get it signed for school.","hours.date":"Date","hours.org":"Where","hours.what":"What you did","hours.n":"Hours","hours.sup":"Supervisor","hours.add":"Add shift","hours.save":"Save changes","hours.edit":"Edit","hours.del":"Delete","hours.delq":"Delete this shift?","hours.total":"{n} hours","hours.goal":"My goal","hours.done":"Goal reached!","hours.empty":"No shifts yet. Add your first one above.","hours.print":"Print","hours.csv":"Download spreadsheet","hours.name":"Your name (for the printout)","hours.sign":"Signature","hours.note":"This is saved only in this browser, on this device. Download a copy so you don't lose it.","hours.fail":"This browser won't save your log, so print or download it before you leave."
 };
 
 I18N.zh = {
@@ -145,7 +146,7 @@ I18N.zh = {
 "faq.a5":"点开一条信息就能看到怎么申请。你是直接向机构申请，不是通过这个网站。",
 "faq.q6":"这是官方网站吗？",
 "faq.a6":"不是，只是一个学生做的项目。每条信息都有机构的链接，也写了我最后一次查看的日期。",
-"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">邻近城市</a> · 按年龄： <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
+"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">邻近城市</a> · 按年龄： <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a> · <a href=\"/hours\">时数记录</a>",
 "find.eyebrow":"志愿机会","find.h":"全部志愿机会","find.sub":"按年龄、城市和兴趣筛选。","find.topic":"{d}，位于 Coquitlam、Port Coquitlam 和 Port Moody 一带。",
 "find.back":"← 返回","find.all":"查看全部","find.more":"更多筛选",
 "find.search":"搜索","find.ph":"例如：camp","find.age":"我的年龄","find.agePh":"例如 14","find.city":"城市","find.interest":"兴趣",
@@ -184,7 +185,8 @@ I18N.zh = {
 "tl.july.l":"4月","tl.july.t":"申请 Evergreen 七月营地","tl.july.n":"艺术营地辅导员，15 岁以上。",
 "tl.poco.l":"5月","tl.poco.t":"PoCo 滑冰与自行车项目招募","tl.poco.n":"14 岁以上且在 9 年级。",
 "tl.cyc.l":"7月","tl.cyc.t":"Coquitlam 青年理事会招募","tl.cyc.n":"适合即将升入 10–12 年级的学生。",
-"card.share":"分享","card.report":"报告问题","toast.link":"链接已复制！","more":"再显示 {n} 个","sort.open":"排序：正在招募的优先","nf":"找不到那个页面，所以带你回到了首页。","sug.mail":"用邮件发送"
+"card.share":"分享","card.report":"报告问题","toast.link":"链接已复制！","more":"再显示 {n} 个","sort.open":"排序：正在招募的优先","nf":"找不到那个页面，所以带你回到了首页。","sug.mail":"用邮件发送",
+"find.time":"时间","time.once":"一次性","time.regular":"定期","time.breaks":"暑假和假期","time.flex":"时间自选","dl.opens":"{d}开放申请","dl.starts":"{d}开始","dl.event":"即将举行：{d}","dl.month":"本月申请","sort.soon":"排序：日期最近的优先","nav.hours":"时数记录","next.hours.b":"已经在做志愿者？","next.hours.s":"记录时数，打印给学校 →","step.4.a":"打开时数记录 →","hours.h":"你的志愿时数","hours.p":"记下每次服务，然后打印出来，请负责人签名交给学校。","hours.date":"日期","hours.org":"地点或机构","hours.what":"做了什么","hours.n":"小时","hours.sup":"负责人","hours.add":"添加","hours.save":"保存修改","hours.edit":"修改","hours.del":"删除","hours.delq":"要删除这条记录吗？","hours.total":"{n} 小时","hours.goal":"我的目标","hours.done":"目标达成！","hours.empty":"还没有记录。在上面添加第一条吧。","hours.print":"打印","hours.csv":"下载表格","hours.name":"你的姓名（打印用）","hours.sign":"签名","hours.note":"记录只保存在这台设备的这个浏览器里。请下载一份，以免丢失。","hours.fail":"这个浏览器无法保存记录，离开前请先打印或下载。"
 };
 
 I18N["zh-hant"] = {
@@ -236,7 +238,7 @@ I18N["zh-hant"] = {
 "faq.a5":"點開一則資料就能看到怎麼申請。你是直接向機構申請，不是透過這個網站。",
 "faq.q6":"這是官方網站嗎？",
 "faq.a6":"不是，只是一個學生做的小網站。每則資料都有機構的連結，也寫了我最後一次查看的日期。",
-"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">鄰近城市</a> · 按年齡： <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
+"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">鄰近城市</a> · 按年齡： <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a> · <a href=\"/hours\">時數記錄</a>",
 "find.eyebrow":"義工機會","find.h":"全部義工機會","find.sub":"按年齡、城市和興趣篩選。","find.topic":"{d}，位於 Coquitlam、Port Coquitlam 和 Port Moody 一帶。",
 "find.back":"← 返回","find.all":"查看全部","find.more":"更多篩選",
 "find.search":"搜尋","find.ph":"例如：camp","find.age":"我的年齡","find.agePh":"例如 14","find.city":"城市","find.interest":"興趣",
@@ -275,7 +277,8 @@ I18N["zh-hant"] = {
 "tl.july.l":"4月","tl.july.t":"申請 Evergreen 七月營","tl.july.n":"藝術營輔導員，15 歲以上。",
 "tl.poco.l":"5月","tl.poco.t":"PoCo 滑冰與單車計劃招募","tl.poco.n":"14 歲以上且在 9 年級。",
 "tl.cyc.l":"7月","tl.cyc.t":"Coquitlam 青年理事會招募","tl.cyc.n":"適合即將升上 10–12 年級的學生。",
-"card.share":"分享","card.report":"回報問題","toast.link":"已複製連結！","more":"再顯示 {n} 個","sort.open":"排序：正在招募的優先","nf":"找不到那個頁面，所以帶你回到了首頁。","sug.mail":"用電郵寄出"
+"card.share":"分享","card.report":"回報問題","toast.link":"已複製連結！","more":"再顯示 {n} 個","sort.open":"排序：正在招募的優先","nf":"找不到那個頁面，所以帶你回到了首頁。","sug.mail":"用電郵寄出",
+"find.time":"時間","time.once":"一次性","time.regular":"定期","time.breaks":"暑假和假期","time.flex":"時間自選","dl.opens":"{d}開放申請","dl.starts":"{d}開始","dl.event":"即將舉行：{d}","dl.month":"本月申請","sort.soon":"排序：日期最近的優先","nav.hours":"時數記錄","next.hours.b":"已經在做義工？","next.hours.s":"記錄時數，列印給學校 →","step.4.a":"打開時數記錄 →","hours.h":"你的義工時數","hours.p":"記下每次服務，然後列印出來，請負責人簽名交給學校。","hours.date":"日期","hours.org":"地點或機構","hours.what":"做了什麼","hours.n":"小時","hours.sup":"負責人","hours.add":"新增","hours.save":"儲存修改","hours.edit":"修改","hours.del":"刪除","hours.delq":"要刪除這筆記錄嗎？","hours.total":"{n} 小時","hours.goal":"我的目標","hours.done":"目標達成！","hours.empty":"還沒有記錄。在上面新增第一筆吧。","hours.print":"列印","hours.csv":"下載試算表","hours.name":"你的姓名（列印用）","hours.sign":"簽名","hours.note":"記錄只儲存在這台裝置的這個瀏覽器裡。請下載一份，以免遺失。","hours.fail":"這個瀏覽器無法儲存記錄，離開前請先列印或下載。"
 };
 
 I18N.ko = {
@@ -327,7 +330,7 @@ I18N.ko = {
 "faq.a5":"목록을 누르면 방법이 나와요. 이 사이트가 아니라 기관에 직접 지원해요.",
 "faq.q6":"공식 사이트인가요?",
 "faq.a6":"아니요, 학생이 만든 프로젝트예요. 목록마다 기관 링크와 제가 마지막으로 확인한 날짜가 있어요.",
-"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">인근 도시</a> · 나이별: <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
+"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">인근 도시</a> · 나이별: <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a> · <a href=\"/hours\">봉사 시간 기록</a>",
 "find.eyebrow":"봉사 기회","find.h":"모든 봉사 기회","find.sub":"나이, 도시, 관심사로 걸러 보세요.","find.topic":"{d} — Coquitlam, Port Coquitlam, Port Moody 일대.",
 "find.back":"← 뒤로","find.all":"전체 보기","find.more":"필터 더 보기",
 "find.search":"검색","find.ph":"예: camp","find.age":"내 나이","find.agePh":"예: 14","find.city":"도시","find.interest":"관심 분야",
@@ -366,7 +369,8 @@ I18N.ko = {
 "tl.july.l":"4월","tl.july.t":"Evergreen 7월 캠프 지원","tl.july.n":"예술 캠프 카운슬러, 15세 이상.",
 "tl.poco.l":"5월","tl.poco.t":"PoCo 스케이트·자전거 봉사자 모집","tl.poco.n":"14세 이상, 9학년.",
 "tl.cyc.l":"7월","tl.cyc.t":"Coquitlam 청소년 위원회 모집","tl.cyc.n":"10~12학년이 되는 학생.",
-"card.share":"공유","card.report":"문제 알리기","toast.link":"링크를 복사했어요!","more":"{n}개 더 보기","sort.open":"정렬: 모집 중 먼저","nf":"그 페이지는 없어서 홈으로 왔어요.","sug.mail":"이메일로 보내기"
+"card.share":"공유","card.report":"문제 알리기","toast.link":"링크를 복사했어요!","more":"{n}개 더 보기","sort.open":"정렬: 모집 중 먼저","nf":"그 페이지는 없어서 홈으로 왔어요.","sug.mail":"이메일로 보내기",
+"find.time":"시간","time.once":"하루·단기","time.regular":"정기적","time.breaks":"여름·방학","time.flex":"시간 자유","dl.opens":"{d} 모집 시작","dl.starts":"{d} 시작","dl.event":"{d} 예정","dl.month":"이번 달에 지원하세요","sort.soon":"정렬: 날짜 빠른 순","nav.hours":"봉사 시간 기록","next.hours.b":"이미 봉사하고 있나요?","next.hours.s":"시간을 기록하고 학교용으로 인쇄하기 →","step.4.a":"시간 기록 열기 →","hours.h":"내 봉사 시간","hours.p":"봉사할 때마다 적어 두고, 인쇄해서 서명을 받아 학교에 내세요.","hours.date":"날짜","hours.org":"장소·기관","hours.what":"한 일","hours.n":"시간","hours.sup":"담당자","hours.add":"추가하기","hours.save":"수정 저장","hours.edit":"수정","hours.del":"삭제","hours.delq":"이 기록을 삭제할까요?","hours.total":"{n}시간","hours.goal":"목표","hours.done":"목표 달성!","hours.empty":"아직 기록이 없어요. 위에서 첫 기록을 추가하세요.","hours.print":"인쇄","hours.csv":"스프레드시트 받기","hours.name":"이름 (인쇄용)","hours.sign":"서명","hours.note":"이 기록은 이 기기의 이 브라우저에만 저장돼요. 잃어버리지 않게 사본을 받아 두세요.","hours.fail":"이 브라우저에서는 저장되지 않으니, 나가기 전에 인쇄하거나 받아 두세요."
 };
 
 I18N.ja = {
@@ -418,7 +422,7 @@ I18N.ja = {
 "faq.a5":"情報をタップすると方法が出ます。応募先はこのサイトではなく、それぞれの団体です。",
 "faq.q6":"公式サイトですか？",
 "faq.a6":"いいえ、学生が作ったプロジェクトです。それぞれに団体へのリンクと、私が最後に確認した日付があります。",
-"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">近隣の都市</a> · 年齢別： <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
+"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">近隣の都市</a> · 年齢別： <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a> · <a href=\"/hours\">活動時間の記録</a>",
 "find.eyebrow":"ボランティア","find.h":"すべてのボランティア","find.sub":"年齢・都市・興味で絞り込めます。","find.topic":"{d}。Coquitlam、Port Coquitlam、Port Moody周辺。",
 "find.back":"← 戻る","find.all":"すべて見る","find.more":"絞り込みを増やす",
 "find.search":"検索","find.ph":"例：camp","find.age":"自分の年齢","find.agePh":"例：14","find.city":"都市","find.interest":"興味",
@@ -457,7 +461,8 @@ I18N.ja = {
 "tl.july.l":"4月","tl.july.t":"Evergreen 7月キャンプの応募","tl.july.n":"アートキャンプのカウンセラー、15歳以上。",
 "tl.poco.l":"5月","tl.poco.t":"PoCoスケート・自転車のボランティア募集","tl.poco.n":"14歳以上で9年生。",
 "tl.cyc.l":"7月","tl.cyc.t":"Coquitlamユース評議会の募集","tl.cyc.n":"10〜12年生になる人が対象。",
-"card.share":"共有","card.report":"問題を報告","toast.link":"リンクをコピーしました","more":"あと{n}件を表示","sort.open":"並べ替え：募集中を先に","nf":"そのページは見つからなかったので、ホームを表示しています。","sug.mail":"メールで送る"
+"card.share":"共有","card.report":"問題を報告","toast.link":"リンクをコピーしました","more":"あと{n}件を表示","sort.open":"並べ替え：募集中を先に","nf":"そのページは見つからなかったので、ホームを表示しています。","sug.mail":"メールで送る",
+"find.time":"時間","time.once":"単発","time.regular":"定期的","time.breaks":"夏休みなど","time.flex":"時間は自由","dl.opens":"{d} 受付開始","dl.starts":"{d} 開始","dl.event":"{d} 開催予定","dl.month":"今月応募","sort.soon":"並べ替え：日付が近い順","nav.hours":"活動時間の記録","next.hours.b":"もう活動中ですか？","next.hours.s":"時間を記録して学校用に印刷 →","step.4.a":"記録ページを開く →","hours.h":"あなたの活動時間","hours.p":"活動のたびに記録し、印刷してサインをもらい、学校に出しましょう。","hours.date":"日付","hours.org":"場所・団体","hours.what":"したこと","hours.n":"時間","hours.sup":"担当者","hours.add":"追加","hours.save":"変更を保存","hours.edit":"編集","hours.del":"削除","hours.delq":"この記録を削除しますか？","hours.total":"{n}時間","hours.goal":"目標","hours.done":"目標達成！","hours.empty":"まだ記録がありません。上から追加してください。","hours.print":"印刷","hours.csv":"表をダウンロード","hours.name":"名前（印刷用）","hours.sign":"署名","hours.note":"記録はこの端末のこのブラウザーにだけ保存されます。なくさないように、コピーをダウンロードしておきましょう。","hours.fail":"このブラウザーでは保存できません。閉じる前に印刷かダウンロードをしてください。"
 };
 
 I18N.es = {
@@ -509,7 +514,7 @@ I18N.es = {
 "faq.a5":"Toca un anuncio para ver cómo. Te postulas con la organización, no en este sitio.",
 "faq.q6":"¿Es un sitio oficial?",
 "faq.a6":"No, es solo un proyecto estudiantil. Cada anuncio enlaza a la organización y muestra cuándo lo revisé por última vez.",
-"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">Ciudades cercanas</a> · Por edad: <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
+"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">Ciudades cercanas</a> · Por edad: <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a> · <a href=\"/hours\">Registro de horas</a>",
 "find.eyebrow":"Oportunidades","find.h":"Todas las oportunidades","find.sub":"Filtra por tu edad, ciudad e intereses.","find.topic":"{d} por Coquitlam, Port Coquitlam y Port Moody.",
 "find.back":"← Volver","find.all":"Ver todas","find.more":"Más filtros",
 "find.search":"Buscar","find.ph":"Ej.: camp","find.age":"Mi edad","find.agePh":"p. ej. 14","find.city":"Ciudad","find.interest":"Interés",
@@ -548,7 +553,8 @@ I18N.es = {
 "tl.july.l":"Abril","tl.july.t":"Solicitudes para campamentos de julio de Evergreen","tl.july.n":"Monitores de campamentos de arte, desde 15 años.",
 "tl.poco.l":"Mayo","tl.poco.t":"Voluntarios de patinaje y bicicleta de PoCo","tl.poco.n":"14 años o más y en 9.º grado.",
 "tl.cyc.l":"Julio","tl.cyc.t":"Convocatoria del Consejo Juvenil de Coquitlam","tl.cyc.n":"Para quienes pasan a 10.º–12.º grado.",
-"card.share":"Compartir","card.report":"Avisar de un error","toast.link":"¡Enlace copiado!","more":"Mostrar {n} más","sort.open":"Ordenar: los que aceptan ahora","nf":"Esa página no existe, así que aquí tienes la de inicio.","sug.mail":"Abrir en el correo"
+"card.share":"Compartir","card.report":"Avisar de un error","toast.link":"¡Enlace copiado!","more":"Mostrar {n} más","sort.open":"Ordenar: los que aceptan ahora","nf":"Esa página no existe, así que aquí tienes la de inicio.","sug.mail":"Abrir en el correo",
+"find.time":"Tiempo","time.once":"Una sola vez","time.regular":"Regular","time.breaks":"Verano y vacaciones","time.flex":"Horario libre","dl.opens":"Abre el {d}","dl.starts":"Empieza el {d}","dl.event":"Próximamente: {d}","dl.month":"Postula este mes","sort.soon":"Ordenar: fechas más próximas","nav.hours":"Registro de horas","next.hours.b":"¿Ya eres voluntario?","next.hours.s":"Anota tus horas e imprímelas para la escuela →","step.4.a":"Abrir el registro de horas →","hours.h":"Tus horas de voluntariado","hours.p":"Añade cada turno, luego imprime la lista y pide que la firmen para la escuela.","hours.date":"Fecha","hours.org":"Dónde","hours.what":"Qué hiciste","hours.n":"Horas","hours.sup":"Responsable","hours.add":"Añadir turno","hours.save":"Guardar cambios","hours.edit":"Editar","hours.del":"Borrar","hours.delq":"¿Borrar este turno?","hours.total":"{n} horas","hours.goal":"Mi meta","hours.done":"¡Meta cumplida!","hours.empty":"Aún no hay turnos. Añade el primero arriba.","hours.print":"Imprimir","hours.csv":"Descargar hoja de cálculo","hours.name":"Tu nombre (para imprimir)","hours.sign":"Firma","hours.note":"Esto se guarda solo en este navegador y dispositivo. Descarga una copia para no perderlo.","hours.fail":"Este navegador no guardará tu registro, así que imprímelo o descárgalo antes de salir."
 };
 
 I18N.fr = {
@@ -600,7 +606,7 @@ I18N.fr = {
 "faq.a5":"Touche une fiche pour voir comment. Tu postules auprès de l'organisme, pas sur ce site.",
 "faq.q6":"Est-ce un site officiel?",
 "faq.a6":"Non, c'est juste un projet d'élève. Chaque fiche mène à l'organisme et montre quand je l'ai vérifiée pour la dernière fois.",
-"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">Villes voisines</a> · Par âge : <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
+"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">Villes voisines</a> · Par âge : <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a> · <a href=\"/hours\">Journal d'heures</a>",
 "find.eyebrow":"Occasions","find.h":"Toutes les occasions","find.sub":"Filtre selon ton âge, ta ville et tes intérêts.","find.topic":"{d} autour de Coquitlam, de Port Coquitlam et de Port Moody.",
 "find.back":"← Retour","find.all":"Tout voir","find.more":"Plus de filtres",
 "find.search":"Rechercher","find.ph":"Ex. : camp","find.age":"Mon âge","find.agePh":"p. ex. 14","find.city":"Ville","find.interest":"Intérêt",
@@ -639,7 +645,8 @@ I18N.fr = {
 "tl.july.l":"Avril","tl.july.t":"Postuler aux camps de juillet d'Evergreen","tl.july.n":"Moniteurs de camps d'arts, 15 ans et plus.",
 "tl.poco.l":"Mai","tl.poco.t":"Recrutement patin et vélo de PoCo","tl.poco.n":"14 ans et plus, en 9e année.",
 "tl.cyc.l":"Juillet","tl.cyc.t":"Recrutement du Conseil jeunesse de Coquitlam","tl.cyc.n":"Pour les élèves qui entrent en 10e–12e année.",
-"card.share":"Partager","card.report":"Signaler un problème","toast.link":"Lien copié!","more":"Afficher {n} de plus","sort.open":"Trier : ceux qui recrutent d'abord","nf":"Cette page n'existe pas, alors voici la page d'accueil.","sug.mail":"Ouvrir dans le courriel"
+"card.share":"Partager","card.report":"Signaler un problème","toast.link":"Lien copié!","more":"Afficher {n} de plus","sort.open":"Trier : ceux qui recrutent d'abord","nf":"Cette page n'existe pas, alors voici la page d'accueil.","sug.mail":"Ouvrir dans le courriel",
+"find.time":"Temps","time.once":"Ponctuel","time.regular":"Régulier","time.breaks":"Été et congés","time.flex":"Horaire libre","dl.opens":"Ouvre le {d}","dl.starts":"Commence le {d}","dl.event":"Bientôt : {d}","dl.month":"Postule ce mois-ci","sort.soon":"Trier : dates les plus proches","nav.hours":"Journal d'heures","next.hours.b":"Tu fais déjà du bénévolat?","next.hours.s":"Note tes heures et imprime-les pour l'école →","step.4.a":"Ouvrir le journal d'heures →","hours.h":"Tes heures de bénévolat","hours.p":"Ajoute chaque quart, puis imprime la liste et fais-la signer pour l'école.","hours.date":"Date","hours.org":"Où","hours.what":"Ce que tu as fait","hours.n":"Heures","hours.sup":"Responsable","hours.add":"Ajouter","hours.save":"Enregistrer","hours.edit":"Modifier","hours.del":"Supprimer","hours.delq":"Supprimer ce quart?","hours.total":"{n} heures","hours.goal":"Mon objectif","hours.done":"Objectif atteint!","hours.empty":"Rien pour l'instant. Ajoute ton premier quart ci-dessus.","hours.print":"Imprimer","hours.csv":"Télécharger le tableau","hours.name":"Ton nom (pour l'impression)","hours.sign":"Signature","hours.note":"C'est enregistré seulement dans ce navigateur, sur cet appareil. Télécharge une copie pour ne pas la perdre.","hours.fail":"Ce navigateur ne gardera pas ton journal, alors imprime-le ou télécharge-le avant de partir."
 };
 
 I18N.de = {
@@ -691,7 +698,7 @@ I18N.de = {
 "faq.a5":"Tippe auf einen Eintrag, dann siehst du es. Du bewirbst dich direkt bei der Organisation, nicht über diese Seite.",
 "faq.q6":"Ist das eine offizielle Seite?",
 "faq.a6":"Nein, nur ein Schülerprojekt. Jeder Eintrag verlinkt die Organisation und zeigt, wann ich ihn zuletzt geprüft habe.",
-"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">Städte in der Nähe</a> · Nach Alter: <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
+"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">Städte in der Nähe</a> · Nach Alter: <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a> · <a href=\"/hours\">Stundenliste</a>",
 "find.eyebrow":"Angebote","find.h":"Alle Angebote","find.sub":"Filtere nach Alter, Stadt und Interessen.","find.topic":"{d} rund um Coquitlam, Port Coquitlam und Port Moody.",
 "find.back":"← Zurück","find.all":"Alle ansehen","find.more":"Mehr Filter",
 "find.search":"Suche","find.ph":"z. B. „camp“","find.age":"Mein Alter","find.agePh":"z. B. 14","find.city":"Stadt","find.interest":"Interesse",
@@ -730,7 +737,8 @@ I18N.de = {
 "tl.july.l":"April","tl.july.t":"Bewerbung für Evergreen-Camps im Juli","tl.july.n":"Betreuung in Kunstcamps, ab 15.",
 "tl.poco.l":"Mai","tl.poco.t":"PoCo sucht Hilfe für Eislauf- und Radkurse","tl.poco.n":"Ab 14 und in Klasse 9.",
 "tl.cyc.l":"Juli","tl.cyc.t":"Coquitlam Youth Council nimmt Bewerbungen an","tl.cyc.n":"Für alle, die in Klasse 10–12 kommen.",
-"card.share":"Teilen","card.report":"Fehler melden","toast.link":"Link kopiert!","more":"{n} weitere anzeigen","sort.open":"Sortieren: sucht gerade zuerst","nf":"Diese Seite gibt es nicht, deshalb bist du jetzt auf der Startseite.","sug.mail":"Als E-Mail öffnen"
+"card.share":"Teilen","card.report":"Fehler melden","toast.link":"Link kopiert!","more":"{n} weitere anzeigen","sort.open":"Sortieren: sucht gerade zuerst","nf":"Diese Seite gibt es nicht, deshalb bist du jetzt auf der Startseite.","sug.mail":"Als E-Mail öffnen",
+"find.time":"Zeit","time.once":"Einmalig","time.regular":"Regelmäßig","time.breaks":"Ferien","time.flex":"Zeit frei wählbar","dl.opens":"Öffnet am {d}","dl.starts":"Beginnt am {d}","dl.event":"Demnächst: {d}","dl.month":"Diesen Monat bewerben","sort.soon":"Sortieren: nächste Termine zuerst","nav.hours":"Stundenliste","next.hours.b":"Schon dabei?","next.hours.s":"Stunden eintragen und für die Schule drucken →","step.4.a":"Stundenliste öffnen →","hours.h":"Deine Stunden","hours.p":"Trag jeden Einsatz ein, druck die Liste aus und lass sie für die Schule unterschreiben.","hours.date":"Datum","hours.org":"Wo","hours.what":"Was du gemacht hast","hours.n":"Stunden","hours.sup":"Betreuungsperson","hours.add":"Eintragen","hours.save":"Änderung speichern","hours.edit":"Bearbeiten","hours.del":"Löschen","hours.delq":"Diesen Einsatz löschen?","hours.total":"{n} Stunden","hours.goal":"Mein Ziel","hours.done":"Ziel erreicht!","hours.empty":"Noch nichts eingetragen. Trag oben deinen ersten Einsatz ein.","hours.print":"Drucken","hours.csv":"Tabelle herunterladen","hours.name":"Dein Name (für den Ausdruck)","hours.sign":"Unterschrift","hours.note":"Das wird nur in diesem Browser auf diesem Gerät gespeichert. Lade dir eine Kopie herunter, damit nichts verloren geht.","hours.fail":"Dieser Browser speichert deine Liste nicht. Druck sie aus oder lade sie herunter, bevor du gehst."
 };
 
 I18N.fa = {
@@ -782,7 +790,7 @@ I18N.fa = {
 "faq.a5":"روی یک آگهی بزنید تا روشش را ببینید. درخواست را به خود سازمان می‌دهید، نه از طریق این سایت.",
 "faq.q6":"آیا این یک سایت رسمی است؟",
 "faq.a6":"نه، فقط یک پروژه دانش‌آموزی است. هر آگهی به سازمان لینک دارد و نشان می‌دهد آخرین بار کی بررسی‌اش کردم.",
-"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> ‏·‏ <a href=\"/port-coquitlam\">Port Coquitlam</a> ‏·‏ <a href=\"/port-moody\">Port Moody</a> ‏·‏ <a href=\"/beyond\">شهرهای نزدیک</a> ‏·‏ بر اساس سن: <a href=\"/age-13\">13</a> ‏·‏ <a href=\"/age-14\">14</a> ‏·‏ <a href=\"/age-15\">15</a> ‏·‏ <a href=\"/age-16\">16 به بالا</a>",
+"foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> ‏·‏ <a href=\"/port-coquitlam\">Port Coquitlam</a> ‏·‏ <a href=\"/port-moody\">Port Moody</a> ‏·‏ <a href=\"/beyond\">شهرهای نزدیک</a> ‏·‏ بر اساس سن: <a href=\"/age-13\">13</a> ‏·‏ <a href=\"/age-14\">14</a> ‏·‏ <a href=\"/age-15\">15</a> ‏·‏ <a href=\"/age-16\">16 به بالا</a> · <a href=\"/hours\">ثبت ساعت‌ها</a>",
 "find.eyebrow":"فرصت‌ها","find.h":"همه فرصت‌ها","find.sub":"بر اساس سن، شهر و علاقه‌تان فیلتر کنید.","find.topic":"{d} در اطراف Coquitlam،‏ Port Coquitlam و Port Moody.",
 "find.back":"→ بازگشت","find.all":"دیدن همه","find.more":"فیلترهای بیشتر",
 "find.search":"جستجو","find.ph":"مثلاً camp","find.age":"سن من","find.agePh":"مثلاً 14","find.city":"شهر","find.interest":"علاقه",
@@ -821,5 +829,6 @@ I18N.fa = {
 "tl.july.l":"آوریل","tl.july.t":"درخواست برای اردوهای ژوئیه Evergreen","tl.july.n":"مربی اردوی هنری، 15 سال به بالا.",
 "tl.poco.l":"مه","tl.poco.t":"جذب داوطلب اسکیت و دوچرخه در PoCo","tl.poco.n":"14 سال به بالا و در پایه 9.",
 "tl.cyc.l":"ژوئیه","tl.cyc.t":"پذیرش شورای جوانان Coquitlam","tl.cyc.n":"برای کسانی که وارد پایه 10 تا 12 می‌شوند.",
-"card.share":"اشتراک‌گذاری","card.report":"گزارش مشکل","toast.link":"لینک کپی شد!","more":"نمایش {n} مورد دیگر","sort.open":"ترتیب: اول در حال پذیرش","nf":"آن صفحه وجود ندارد، پس صفحه اصلی را می‌بینید.","sug.mail":"باز کردن در ایمیل"
+"card.share":"اشتراک‌گذاری","card.report":"گزارش مشکل","toast.link":"لینک کپی شد!","more":"نمایش {n} مورد دیگر","sort.open":"ترتیب: اول در حال پذیرش","nf":"آن صفحه وجود ندارد، پس صفحه اصلی را می‌بینید.","sug.mail":"باز کردن در ایمیل",
+"find.time":"زمان","time.once":"یک‌باره","time.regular":"منظم","time.breaks":"تابستان و تعطیلات","time.flex":"زمان دلخواه","dl.opens":"شروع پذیرش: {d}","dl.starts":"شروع: {d}","dl.event":"به‌زودی: {d}","dl.month":"این ماه درخواست بدهید","sort.soon":"ترتیب: نزدیک‌ترین تاریخ","nav.hours":"ثبت ساعت‌ها","next.hours.b":"همین حالا داوطلب هستید؟","next.hours.s":"ساعت‌ها را ثبت و برای مدرسه چاپ کنید ←","step.4.a":"باز کردن ثبت ساعت‌ها ←","hours.h":"ساعت‌های داوطلبی شما","hours.p":"هر نوبت را وارد کنید، بعد فهرست را چاپ کنید و برای مدرسه امضا بگیرید.","hours.date":"تاریخ","hours.org":"کجا","hours.what":"چه کار کردید","hours.n":"ساعت","hours.sup":"سرپرست","hours.add":"افزودن","hours.save":"ذخیره تغییرات","hours.edit":"ویرایش","hours.del":"حذف","hours.delq":"این نوبت حذف شود؟","hours.total":"{n} ساعت","hours.goal":"هدف من","hours.done":"به هدف رسیدید!","hours.empty":"هنوز چیزی ثبت نشده. اولین نوبت را بالا وارد کنید.","hours.print":"چاپ","hours.csv":"دانلود جدول","hours.name":"نام شما (برای چاپ)","hours.sign":"امضا","hours.note":"این‌ها فقط در همین مرورگر و همین دستگاه ذخیره می‌شود. یک نسخه دانلود کنید تا گم نشود.","hours.fail":"این مرورگر فهرست را ذخیره نمی‌کند، پس پیش از رفتن چاپ یا دانلودش کنید."
 };
