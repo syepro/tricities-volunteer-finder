@@ -59,7 +59,7 @@ function page(slug, o) {
     set(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`);
     set(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
   }
-  if (o.h) set(/<h2 id="h-find" data-i="find.h">[^<]*<\/h2>/, `<h2 id="h-find" data-i="find.h">${esc(o.h)}</h2>`);
+  if (o.h) set(/<h1 id="h-find" data-i="find.h">[^<]*<\/h1>/, `<h1 id="h-find" data-i="find.h">${esc(o.h)}</h1>`);
   if (o.sub) set(/<p id="findSub" data-i="find.sub">[^<]*<\/p>/, `<p id="findSub" data-i="find.sub">${esc(o.sub)}</p>`);
   if (o.list) set('<div class="grid" id="list"></div>', `<div class="grid" id="list">${cards(o.list)}</div>`);
   if (o.beyond) set('<div id="beyondList"></div>', `<div id="beyondList">${cards(o.beyond)}</div>`);

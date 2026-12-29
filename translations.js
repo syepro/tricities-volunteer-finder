@@ -57,7 +57,7 @@ I18N.en = {
 "foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">Nearby cities</a> · By age: <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
 "find.eyebrow":"Opportunities","find.h":"All opportunities","find.sub":"Filter by your age, city and interests.","find.topic":"{d} around Coquitlam, Port Coquitlam and Port Moody.",
 "find.back":"← Back","find.all":"See all","find.more":"More filters",
-"find.search":"Search","find.ph":"Try “animals”, “library” or “camp”","find.age":"My age","find.agePh":"e.g. 14","find.city":"City","find.interest":"Interest",
+"find.search":"Search","find.ph":"Try “library”","find.age":"My age","find.agePh":"e.g. 14","find.city":"City","find.interest":"Interest",
 "count.one":"{n} opportunity","count.many":"{n} opportunities","count.of":"of {total}",
 "f.open":"Accepting now","f.saved":"★ Saved ({n})","sort.aria":"Sort listings","sort.az":"Sort: organization A–Z","sort.age":"Sort: youngest age first","sort.city":"Sort: by city",
 "far.q1":"+ {n} match for “{q}” in nearby cities →","far.qn":"+ {n} matches for “{q}” in nearby cities →","far.c1":"+ {n} more {c} opportunity in nearby cities →","far.cn":"+ {n} more {c} opportunities in nearby cities →",
@@ -80,8 +80,8 @@ I18N.en = {
 "faq.2.q":"Who can I use as a reference?","faq.2.a":"A teacher, coach or old boss works. Just not family. Ask them first so the call isn't a surprise.",
 "faq.3.q":"Will these count for my school volunteer hours?","faq.3.a":"Often, but it's up to your school, so ask your career centre. Some places also give you a reference letter at the end.",
 "faq.4.q":"What if I'm too young for most of these?","faq.4.a":"Put your age in the filter. Some spots start at 12 or 13, like library teen councils, the BC SPCA (with a parent) and SHARE's holiday programs.",
-"sug.h":"Know one we're missing?","sug.p":"Students and organizations can suggest a listing. Fill this in, tap Create, then copy it and send it to us. We'll check it before it goes up.",
-"sug.org":"Organization","sug.role":"Volunteer role","sug.city":"City","sug.age":"Minimum age","sug.agePh":"e.g. 14+","sug.url":"Link to apply","sug.desc":"What do volunteers do?","sug.create":"Create suggestion","sug.copy":"Copy text","sug.note":"Copy this and email it to {email}.","sug.copyfail":"Couldn't copy automatically. Select the text above and copy it.",
+"sug.h":"Know one I'm missing?","sug.p":"Students and organizations can suggest a listing. Fill this in, tap Create, then email it to me. I'll check it before it goes up.",
+"sug.org":"Organization","sug.role":"Volunteer role","sug.city":"City","sug.age":"Minimum age","sug.agePh":"e.g. 14+","sug.url":"Link to apply","sug.desc":"What do volunteers do?","sug.create":"Create suggestion","sug.copy":"Copy text","sug.note":"Or copy it and send it to {email}.","sug.copyfail":"Couldn't copy automatically. Select the text above and copy it.",
 "foot.1":"<b>Tri-Cities Teen Volunteer Finder</b>, made by a student in the Tri-Cities.",
 "foot.2":"See something wrong, or know a spot I missed? Email <a href=\"mailto:{email}\">{email}</a>.",
 "foot.3":"The date on each listing is when I last looked it up. Some ages come from the SD43 volunteer directory, and those say so. Things change, so check the organization's page before you apply.",
@@ -92,7 +92,8 @@ I18N.en = {
 "tl.fest.l":"Early March","tl.fest.t":"Festival du Bois","tl.fest.n":"Francophone festival in Maillardville.",
 "tl.july.l":"April","tl.july.t":"Apply for Evergreen July camps","tl.july.n":"Arts camp counsellors, 15+.",
 "tl.poco.l":"May","tl.poco.t":"PoCo skating & bike recruitment","tl.poco.n":"14+ and in Grade 9.",
-"tl.cyc.l":"July","tl.cyc.t":"Coquitlam Youth Council intake","tl.cyc.n":"Going into Grades 10–12."
+"tl.cyc.l":"July","tl.cyc.t":"Coquitlam Youth Council intake","tl.cyc.n":"Going into Grades 10–12.",
+"card.share":"Share","card.report":"Report a problem","toast.link":"Link copied!","more":"Show {n} more","sort.open":"Sort: accepting now first","nf":"That page doesn't exist, so here's the home page instead.","sug.mail":"Open in email"
 };
 
 I18N.zh = {
@@ -147,7 +148,7 @@ I18N.zh = {
 "foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">邻近城市</a> · 按年龄： <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
 "find.eyebrow":"志愿机会","find.h":"全部志愿机会","find.sub":"按年龄、城市和兴趣筛选。","find.topic":"{d}，位于 Coquitlam、Port Coquitlam 和 Port Moody 一带。",
 "find.back":"← 返回","find.all":"查看全部","find.more":"更多筛选",
-"find.search":"搜索","find.ph":"试试“animals”、“library”或“camp”（英文）","find.age":"我的年龄","find.agePh":"例如 14","find.city":"城市","find.interest":"兴趣",
+"find.search":"搜索","find.ph":"例如：camp","find.age":"我的年龄","find.agePh":"例如 14","find.city":"城市","find.interest":"兴趣",
 "count.one":"{n} 个志愿机会","count.many":"{n} 个志愿机会","count.of":"共 {total} 个",
 "f.open":"正在招募","f.saved":"★ 已收藏（{n}）","sort.aria":"排序","sort.az":"排序：机构名称 A–Z","sort.age":"排序：最低年龄由小到大","sort.city":"排序：按城市",
 "far.q1":"+ 附近城市有 {n} 条与“{q}”匹配 →","far.qn":"+ 附近城市有 {n} 条与“{q}”匹配 →","far.c1":"+ 附近城市另有 {n} 个“{c}”志愿机会 →","far.cn":"+ 附近城市另有 {n} 个“{c}”志愿机会 →",
@@ -170,8 +171,8 @@ I18N.zh = {
 "faq.2.q":"谁可以做我的推荐人？","faq.2.a":"老师、教练或以前的老板都可以，只要不是家人。先跟他们说一声，免得接到电话时很意外。",
 "faq.3.q":"这些能算学校要求的志愿时长吗？","faq.3.a":"很多时候可以，但要看你的学校，去问问 career centre。有些地方结束时还会给你推荐信。",
 "faq.4.q":"如果我年龄太小，大多数都不能参加怎么办？","faq.4.a":"在筛选里填上你的年龄。有些机会 12 或 13 岁就可以，比如图书馆青少年理事会、BC SPCA（需家长陪同）和 SHARE 的节日项目。",
-"sug.h":"知道我们漏掉的机会吗？","sug.p":"学生和机构都可以推荐志愿机会。填写下面的表格，点“生成建议”，然后复制内容发给我们。我们会先核实再上线。",
-"sug.org":"机构名称","sug.role":"志愿岗位","sug.city":"城市","sug.age":"最低年龄","sug.agePh":"例如 14+","sug.url":"申请链接","sug.desc":"志愿者做什么？","sug.create":"生成建议","sug.copy":"复制文字","sug.note":"请复制这段内容，发邮件到 {email}。","sug.copyfail":"无法自动复制。请选中上面的文字后手动复制。",
+"sug.h":"知道我漏掉的机会吗？","sug.p":"学生和机构都可以推荐志愿机会。填写表格，点“生成建议”，然后发邮件给我。我会先核实再上线。",
+"sug.org":"机构名称","sug.role":"志愿岗位","sug.city":"城市","sug.age":"最低年龄","sug.agePh":"例如 14+","sug.url":"申请链接","sug.desc":"志愿者做什么？","sug.create":"生成建议","sug.copy":"复制文字","sug.note":"也可以复制内容，发到 {email}。","sug.copyfail":"无法自动复制。请选中上面的文字后手动复制。",
 "foot.1":"<b>Tri-Cities Teen Volunteer Finder</b>，由 Tri-Cities 的一名学生制作。",
 "foot.2":"发现哪里不对，或者知道我漏掉的机会？发邮件到 <a href=\"mailto:{email}\">{email}</a>。",
 "foot.3":"每条信息上的日期是我最后一次查询的时间。有些年龄要求来自 SD43 志愿者名录，都会注明。情况会变，申请前请看一下机构的网页。",
@@ -182,7 +183,8 @@ I18N.zh = {
 "tl.fest.l":"3月初","tl.fest.t":"Festival du Bois 木材节","tl.fest.n":"在 Maillardville 举行的法语区节日。",
 "tl.july.l":"4月","tl.july.t":"申请 Evergreen 七月营地","tl.july.n":"艺术营地辅导员，15 岁以上。",
 "tl.poco.l":"5月","tl.poco.t":"PoCo 滑冰与自行车项目招募","tl.poco.n":"14 岁以上且在 9 年级。",
-"tl.cyc.l":"7月","tl.cyc.t":"Coquitlam 青年理事会招募","tl.cyc.n":"适合即将升入 10–12 年级的学生。"
+"tl.cyc.l":"7月","tl.cyc.t":"Coquitlam 青年理事会招募","tl.cyc.n":"适合即将升入 10–12 年级的学生。",
+"card.share":"分享","card.report":"报告问题","toast.link":"链接已复制！","more":"再显示 {n} 个","sort.open":"排序：正在招募的优先","nf":"找不到那个页面，所以带你回到了首页。","sug.mail":"用邮件发送"
 };
 
 I18N["zh-hant"] = {
@@ -237,7 +239,7 @@ I18N["zh-hant"] = {
 "foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">鄰近城市</a> · 按年齡： <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
 "find.eyebrow":"義工機會","find.h":"全部義工機會","find.sub":"按年齡、城市和興趣篩選。","find.topic":"{d}，位於 Coquitlam、Port Coquitlam 和 Port Moody 一帶。",
 "find.back":"← 返回","find.all":"查看全部","find.more":"更多篩選",
-"find.search":"搜尋","find.ph":"試試「animals」、「library」或「camp」（英文）","find.age":"我的年齡","find.agePh":"例如 14","find.city":"城市","find.interest":"興趣",
+"find.search":"搜尋","find.ph":"例如：camp","find.age":"我的年齡","find.agePh":"例如 14","find.city":"城市","find.interest":"興趣",
 "count.one":"{n} 個義工機會","count.many":"{n} 個義工機會","count.of":"共 {total} 個",
 "f.open":"正在招募","f.saved":"★ 已收藏（{n}）","sort.aria":"排序","sort.az":"排序：機構名稱 A–Z","sort.age":"排序：最低年齡由小到大","sort.city":"排序：按城市",
 "far.q1":"+ 附近城市有 {n} 則符合「{q}」 →","far.qn":"+ 附近城市有 {n} 則符合「{q}」 →","far.c1":"+ 附近城市另有 {n} 個「{c}」義工機會 →","far.cn":"+ 附近城市另有 {n} 個「{c}」義工機會 →",
@@ -260,8 +262,8 @@ I18N["zh-hant"] = {
 "faq.2.q":"誰可以做我的推薦人？","faq.2.a":"老師、教練或以前的老闆都可以，只要不是家人。先跟他們說一聲，免得接到電話時很意外。",
 "faq.3.q":"這些能算學校要求的義工時數嗎？","faq.3.a":"很多時候可以，但要看你的學校，去問問 career centre。有些地方結束時還會給你推薦信。",
 "faq.4.q":"如果我年齡太小，大多數都不能參加怎麼辦？","faq.4.a":"在篩選裡填上你的年齡。有些機會 12 或 13 歲就可以，例如圖書館青少年理事會、BC SPCA（需家長陪同）和 SHARE 的節日計劃。",
-"sug.h":"知道我們漏掉的機會嗎？","sug.p":"學生和機構都可以推薦義工機會。填寫下面的表格，點「產生推薦內容」，然後複製內容寄給我們。我們會先核實再上線。",
-"sug.org":"機構名稱","sug.role":"義工職位","sug.city":"城市","sug.age":"最低年齡","sug.agePh":"例如 14+","sug.url":"申請連結","sug.desc":"義工做什麼？","sug.create":"產生推薦內容","sug.copy":"複製文字","sug.note":"請複製這段內容，寄電郵到 {email}。","sug.copyfail":"無法自動複製。請選取上面的文字後手動複製。",
+"sug.h":"知道我漏掉的機會嗎？","sug.p":"學生和機構都可以推薦義工機會。填寫表格，點「產生推薦內容」，然後寄電郵給我。我會先核實再上線。",
+"sug.org":"機構名稱","sug.role":"義工職位","sug.city":"城市","sug.age":"最低年齡","sug.agePh":"例如 14+","sug.url":"申請連結","sug.desc":"義工做什麼？","sug.create":"產生推薦內容","sug.copy":"複製文字","sug.note":"也可以複製內容，寄到 {email}。","sug.copyfail":"無法自動複製。請選取上面的文字後手動複製。",
 "foot.1":"<b>Tri-Cities Teen Volunteer Finder</b>，由 Tri-Cities 的一名學生製作。",
 "foot.2":"發現哪裡不對，或者知道我漏掉的機會？寄電郵到 <a href=\"mailto:{email}\">{email}</a>。",
 "foot.3":"每則資料上的日期是我最後一次查找的時間。有些年齡要求來自 SD43 義工名錄，都會註明。情況會變，申請前請看一下機構的網頁。",
@@ -272,7 +274,8 @@ I18N["zh-hant"] = {
 "tl.fest.l":"3月初","tl.fest.t":"Festival du Bois","tl.fest.n":"在 Maillardville 舉行的法語文化節。",
 "tl.july.l":"4月","tl.july.t":"申請 Evergreen 七月營","tl.july.n":"藝術營輔導員，15 歲以上。",
 "tl.poco.l":"5月","tl.poco.t":"PoCo 滑冰與單車計劃招募","tl.poco.n":"14 歲以上且在 9 年級。",
-"tl.cyc.l":"7月","tl.cyc.t":"Coquitlam 青年理事會招募","tl.cyc.n":"適合即將升上 10–12 年級的學生。"
+"tl.cyc.l":"7月","tl.cyc.t":"Coquitlam 青年理事會招募","tl.cyc.n":"適合即將升上 10–12 年級的學生。",
+"card.share":"分享","card.report":"回報問題","toast.link":"已複製連結！","more":"再顯示 {n} 個","sort.open":"排序：正在招募的優先","nf":"找不到那個頁面，所以帶你回到了首頁。","sug.mail":"用電郵寄出"
 };
 
 I18N.ko = {
@@ -327,7 +330,7 @@ I18N.ko = {
 "foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">인근 도시</a> · 나이별: <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
 "find.eyebrow":"봉사 기회","find.h":"모든 봉사 기회","find.sub":"나이, 도시, 관심사로 걸러 보세요.","find.topic":"{d} — Coquitlam, Port Coquitlam, Port Moody 일대.",
 "find.back":"← 뒤로","find.all":"전체 보기","find.more":"필터 더 보기",
-"find.search":"검색","find.ph":"“animals”, “library”, “camp”처럼 영어로 검색해 보세요","find.age":"내 나이","find.agePh":"예: 14","find.city":"도시","find.interest":"관심 분야",
+"find.search":"검색","find.ph":"예: camp","find.age":"내 나이","find.agePh":"예: 14","find.city":"도시","find.interest":"관심 분야",
 "count.one":"봉사 기회 {n}개","count.many":"봉사 기회 {n}개","count.of":"/ 전체 {total}개",
 "f.open":"모집 중","f.saved":"★ 저장함 ({n})","sort.aria":"정렬","sort.az":"정렬: 기관명 A–Z","sort.age":"정렬: 최소 연령 낮은 순","sort.city":"정렬: 도시별",
 "far.q1":"+ 인근 도시에서 “{q}” 검색 결과 {n}건 →","far.qn":"+ 인근 도시에서 “{q}” 검색 결과 {n}건 →","far.c1":"+ 인근 도시에 {c} 봉사 기회 {n}개 더 →","far.cn":"+ 인근 도시에 {c} 봉사 기회 {n}개 더 →",
@@ -350,8 +353,8 @@ I18N.ko = {
 "faq.2.q":"추천인은 누구에게 부탁하면 되나요?","faq.2.a":"선생님, 코치, 예전 상사면 돼요. 가족만 아니면 돼요. 연락이 가도 놀라지 않게 먼저 부탁하세요.",
 "faq.3.q":"학교 봉사 시간으로 인정되나요?","faq.3.a":"인정되는 경우가 많지만 학교마다 달라요. career centre에 물어보세요. 끝날 때 추천서를 주는 곳도 있어요.",
 "faq.4.q":"나이가 어려서 대부분 지원할 수 없다면요?","faq.4.a":"필터에 나이를 넣어 보세요. 도서관 청소년 위원회, BC SPCA(부모님과 함께), SHARE의 연말 프로그램처럼 12~13세부터 가능한 곳도 있어요.",
-"sug.h":"우리가 빠뜨린 곳을 아시나요?","sug.p":"학생과 기관 모두 항목을 제안할 수 있습니다. 아래를 작성하고 ‘제안 만들기’를 누른 뒤, 복사해서 보내 주세요. 확인한 후에 올리겠습니다.",
-"sug.org":"기관명","sug.role":"봉사 역할","sug.city":"도시","sug.age":"최소 연령","sug.agePh":"예: 14+","sug.url":"신청 링크","sug.desc":"봉사자는 무엇을 하나요?","sug.create":"제안 만들기","sug.copy":"텍스트 복사","sug.note":"이 내용을 복사해서 {email}(으)로 보내 주세요.","sug.copyfail":"자동으로 복사하지 못했습니다. 위의 글을 선택해서 직접 복사하세요.",
+"sug.h":"제가 빠뜨린 곳을 아시나요?","sug.p":"학생과 기관 모두 항목을 제안할 수 있어요. 작성하고 ‘제안 만들기’를 누른 뒤 저에게 메일로 보내 주세요. 확인한 후에 올릴게요.",
+"sug.org":"기관명","sug.role":"봉사 역할","sug.city":"도시","sug.age":"최소 연령","sug.agePh":"예: 14+","sug.url":"신청 링크","sug.desc":"봉사자는 무엇을 하나요?","sug.create":"제안 만들기","sug.copy":"텍스트 복사","sug.note":"또는 복사해서 {email}(으)로 보내 주세요.","sug.copyfail":"자동으로 복사하지 못했습니다. 위의 글을 선택해서 직접 복사하세요.",
 "foot.1":"<b>Tri-Cities Teen Volunteer Finder</b>, Tri-Cities의 한 학생이 만들었어요.",
 "foot.2":"틀린 내용이 있거나 제가 빠뜨린 곳을 아시나요? <a href=\"mailto:{email}\">{email}</a>(으)로 메일 주세요.",
 "foot.3":"각 항목의 날짜는 제가 마지막으로 찾아본 날이에요. 일부 나이는 SD43 봉사 안내서에서 가져왔고, 그런 곳은 따로 적어 두었어요. 내용이 바뀔 수 있으니 지원 전에 기관 페이지를 확인하세요.",
@@ -362,7 +365,8 @@ I18N.ko = {
 "tl.fest.l":"3월 초","tl.fest.t":"Festival du Bois","tl.fest.n":"Maillardville의 프랑스어권 축제.",
 "tl.july.l":"4월","tl.july.t":"Evergreen 7월 캠프 지원","tl.july.n":"예술 캠프 카운슬러, 15세 이상.",
 "tl.poco.l":"5월","tl.poco.t":"PoCo 스케이트·자전거 봉사자 모집","tl.poco.n":"14세 이상, 9학년.",
-"tl.cyc.l":"7월","tl.cyc.t":"Coquitlam 청소년 위원회 모집","tl.cyc.n":"10~12학년이 되는 학생."
+"tl.cyc.l":"7월","tl.cyc.t":"Coquitlam 청소년 위원회 모집","tl.cyc.n":"10~12학년이 되는 학생.",
+"card.share":"공유","card.report":"문제 알리기","toast.link":"링크를 복사했어요!","more":"{n}개 더 보기","sort.open":"정렬: 모집 중 먼저","nf":"그 페이지는 없어서 홈으로 왔어요.","sug.mail":"이메일로 보내기"
 };
 
 I18N.ja = {
@@ -417,7 +421,7 @@ I18N.ja = {
 "foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">近隣の都市</a> · 年齢別： <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
 "find.eyebrow":"ボランティア","find.h":"すべてのボランティア","find.sub":"年齢・都市・興味で絞り込めます。","find.topic":"{d}。Coquitlam、Port Coquitlam、Port Moody周辺。",
 "find.back":"← 戻る","find.all":"すべて見る","find.more":"絞り込みを増やす",
-"find.search":"検索","find.ph":"“animals”、“library”、“camp”など英語で検索","find.age":"自分の年齢","find.agePh":"例：14","find.city":"都市","find.interest":"興味",
+"find.search":"検索","find.ph":"例：camp","find.age":"自分の年齢","find.agePh":"例：14","find.city":"都市","find.interest":"興味",
 "count.one":"{n} 件","count.many":"{n} 件","count.of":"/ 全 {total} 件",
 "f.open":"募集中","f.saved":"★ 保存済み（{n}）","sort.aria":"並べ替え","sort.az":"並べ替え：団体名 A–Z","sort.age":"並べ替え：最低年齢が低い順","sort.city":"並べ替え：都市別",
 "far.q1":"+ 近隣の都市に「{q}」の該当が {n} 件 →","far.qn":"+ 近隣の都市に「{q}」の該当が {n} 件 →","far.c1":"+ 近隣の都市に{c}のボランティアがあと {n} 件 →","far.cn":"+ 近隣の都市に{c}のボランティアがあと {n} 件 →",
@@ -440,8 +444,8 @@ I18N.ja = {
 "faq.2.q":"推薦人は誰に頼めばいい？","faq.2.a":"先生、コーチ、前のバイト先の上司などで大丈夫です。家族はだめです。急に連絡がいって驚かせないように、先にお願いしておきましょう。",
 "faq.3.q":"学校のボランティア時間として認められる？","faq.3.a":"認められることは多いですが、学校によって違います。career centreに聞いてみてください。最後に推薦状をくれるところもあります。",
 "faq.4.q":"年齢が低くて、ほとんど応募できないときは？","faq.4.a":"フィルターに年齢を入れてみてください。図書館のティーン評議会、BC SPCA（保護者と一緒）、SHAREのホリデープログラムなど、12〜13歳からできるものもあります。",
-"sug.h":"掲載されていないボランティアをご存じですか？","sug.p":"学生も団体も、掲載を提案できます。下に記入して「提案を作成」を押し、コピーして送ってください。確認してから掲載します。",
-"sug.org":"団体名","sug.role":"ボランティアの役割","sug.city":"都市","sug.age":"最低年齢","sug.agePh":"例：14+","sug.url":"申し込みリンク","sug.desc":"ボランティアは何をしますか？","sug.create":"提案を作成","sug.copy":"テキストをコピー","sug.note":"この内容をコピーして {email} に送ってください。","sug.copyfail":"自動でコピーできませんでした。上の文章を選択してコピーしてください。",
+"sug.h":"掲載されていないボランティアをご存じですか？","sug.p":"学生も団体も、掲載を提案できます。記入して「提案を作成」を押し、メールで送ってください。私が確認してから掲載します。",
+"sug.org":"団体名","sug.role":"ボランティアの役割","sug.city":"都市","sug.age":"最低年齢","sug.agePh":"例：14+","sug.url":"申し込みリンク","sug.desc":"ボランティアは何をしますか？","sug.create":"提案を作成","sug.copy":"テキストをコピー","sug.note":"コピーして {email} に送ることもできます。","sug.copyfail":"自動でコピーできませんでした。上の文章を選択してコピーしてください。",
 "foot.1":"<b>Tri-Cities Teen Volunteer Finder</b>。Tri-Citiesの学生が作りました。",
 "foot.2":"間違いや、抜けているボランティアに気づいたら、<a href=\"mailto:{email}\">{email}</a> までメールしてください。",
 "foot.3":"それぞれの日付は、私が最後に調べた日です。年齢の一部はSD43のボランティア名簿からとったもので、その場合はそう書いてあります。内容は変わることがあるので、応募前に団体のページを見てください。",
@@ -452,7 +456,8 @@ I18N.ja = {
 "tl.fest.l":"3月上旬","tl.fest.t":"Festival du Bois","tl.fest.n":"Maillardvilleで開かれるフランス語圏のお祭り。",
 "tl.july.l":"4月","tl.july.t":"Evergreen 7月キャンプの応募","tl.july.n":"アートキャンプのカウンセラー、15歳以上。",
 "tl.poco.l":"5月","tl.poco.t":"PoCoスケート・自転車のボランティア募集","tl.poco.n":"14歳以上で9年生。",
-"tl.cyc.l":"7月","tl.cyc.t":"Coquitlamユース評議会の募集","tl.cyc.n":"10〜12年生になる人が対象。"
+"tl.cyc.l":"7月","tl.cyc.t":"Coquitlamユース評議会の募集","tl.cyc.n":"10〜12年生になる人が対象。",
+"card.share":"共有","card.report":"問題を報告","toast.link":"リンクをコピーしました","more":"あと{n}件を表示","sort.open":"並べ替え：募集中を先に","nf":"そのページは見つからなかったので、ホームを表示しています。","sug.mail":"メールで送る"
 };
 
 I18N.es = {
@@ -507,7 +512,7 @@ I18N.es = {
 "foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">Ciudades cercanas</a> · Por edad: <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
 "find.eyebrow":"Oportunidades","find.h":"Todas las oportunidades","find.sub":"Filtra por tu edad, ciudad e intereses.","find.topic":"{d} por Coquitlam, Port Coquitlam y Port Moody.",
 "find.back":"← Volver","find.all":"Ver todas","find.more":"Más filtros",
-"find.search":"Buscar","find.ph":"Prueba “animals”, “library” o “camp” (en inglés)","find.age":"Mi edad","find.agePh":"p. ej. 14","find.city":"Ciudad","find.interest":"Interés",
+"find.search":"Buscar","find.ph":"Ej.: camp","find.age":"Mi edad","find.agePh":"p. ej. 14","find.city":"Ciudad","find.interest":"Interés",
 "count.one":"{n} oportunidad","count.many":"{n} oportunidades","count.of":"de {total}",
 "f.open":"Aceptan ahora","f.saved":"★ Guardadas ({n})","sort.aria":"Ordenar","sort.az":"Orden: organización A–Z","sort.age":"Orden: menor edad primero","sort.city":"Orden: por ciudad",
 "far.q1":"+ {n} resultado para “{q}” en ciudades cercanas →","far.qn":"+ {n} resultados para “{q}” en ciudades cercanas →","far.c1":"+ {n} oportunidad más de {c} en ciudades cercanas →","far.cn":"+ {n} oportunidades más de {c} en ciudades cercanas →",
@@ -530,8 +535,8 @@ I18N.es = {
 "faq.2.q":"¿A quién puedo pedir una referencia?","faq.2.a":"Sirve un profesor, un entrenador o un antiguo jefe, pero no un familiar. Pídeselo antes para que la llamada no sea una sorpresa.",
 "faq.3.q":"¿Cuentan para las horas de voluntariado del colegio?","faq.3.a":"Muchas veces sí, pero depende de tu escuela, así que pregunta en el career centre. Algunos lugares también te dan una carta de recomendación al final.",
 "faq.4.q":"¿Y si soy demasiado joven para la mayoría?","faq.4.a":"Pon tu edad en el filtro. Algunos empiezan a los 12 o 13, como los consejos juveniles de las bibliotecas, la BC SPCA (con un padre o madre) y los programas navideños de SHARE.",
-"sug.h":"¿Conoces alguno que nos falte?","sug.p":"Estudiantes y organizaciones pueden sugerir un anuncio. Rellena esto, toca Crear, cópialo y envíanoslo. Lo comprobaremos antes de publicarlo.",
-"sug.org":"Organización","sug.role":"Puesto de voluntariado","sug.city":"Ciudad","sug.age":"Edad mínima","sug.agePh":"p. ej. 14+","sug.url":"Enlace para solicitar","sug.desc":"¿Qué hacen los voluntarios?","sug.create":"Crear sugerencia","sug.copy":"Copiar texto","sug.note":"Copia esto y envíalo por correo a {email}.","sug.copyfail":"No se pudo copiar automáticamente. Selecciona el texto de arriba y cópialo.",
+"sug.h":"¿Conoces alguno que me falte?","sug.p":"Estudiantes y organizaciones pueden sugerir un anuncio. Rellena esto, toca Crear y envíamelo por correo. Lo revisaré antes de publicarlo.",
+"sug.org":"Organización","sug.role":"Puesto de voluntariado","sug.city":"Ciudad","sug.age":"Edad mínima","sug.agePh":"p. ej. 14+","sug.url":"Enlace para solicitar","sug.desc":"¿Qué hacen los voluntarios?","sug.create":"Crear sugerencia","sug.copy":"Copiar texto","sug.note":"O cópialo y envíalo a {email}.","sug.copyfail":"No se pudo copiar automáticamente. Selecciona el texto de arriba y cópialo.",
 "foot.1":"<b>Tri-Cities Teen Volunteer Finder</b>, un proyecto estudiantil de Tri-Cities.",
 "foot.2":"¿Ves algo mal o conoces un lugar que me faltó? Escribe a <a href=\"mailto:{email}\">{email}</a>.",
 "foot.3":"La fecha de cada anuncio es la última vez que lo busqué. Algunas edades vienen del directorio de voluntariado de SD43, y ahí lo digo. Las cosas cambian, así que mira la página de la organización antes de postular.",
@@ -542,7 +547,8 @@ I18N.es = {
 "tl.fest.l":"Principios de marzo","tl.fest.t":"Festival du Bois","tl.fest.n":"Festival francófono en Maillardville.",
 "tl.july.l":"Abril","tl.july.t":"Solicitudes para campamentos de julio de Evergreen","tl.july.n":"Monitores de campamentos de arte, desde 15 años.",
 "tl.poco.l":"Mayo","tl.poco.t":"Voluntarios de patinaje y bicicleta de PoCo","tl.poco.n":"14 años o más y en 9.º grado.",
-"tl.cyc.l":"Julio","tl.cyc.t":"Convocatoria del Consejo Juvenil de Coquitlam","tl.cyc.n":"Para quienes pasan a 10.º–12.º grado."
+"tl.cyc.l":"Julio","tl.cyc.t":"Convocatoria del Consejo Juvenil de Coquitlam","tl.cyc.n":"Para quienes pasan a 10.º–12.º grado.",
+"card.share":"Compartir","card.report":"Avisar de un error","toast.link":"¡Enlace copiado!","more":"Mostrar {n} más","sort.open":"Ordenar: los que aceptan ahora","nf":"Esa página no existe, así que aquí tienes la de inicio.","sug.mail":"Abrir en el correo"
 };
 
 I18N.fr = {
@@ -597,7 +603,7 @@ I18N.fr = {
 "foot.browse":"<a href=\"/coquitlam\">Coquitlam</a> · <a href=\"/port-coquitlam\">Port Coquitlam</a> · <a href=\"/port-moody\">Port Moody</a> · <a href=\"/beyond\">Villes voisines</a> · Par âge : <a href=\"/age-13\">13</a> · <a href=\"/age-14\">14</a> · <a href=\"/age-15\">15</a> · <a href=\"/age-16\">16+</a>",
 "find.eyebrow":"Occasions","find.h":"Toutes les occasions","find.sub":"Filtre selon ton âge, ta ville et tes intérêts.","find.topic":"{d} autour de Coquitlam, de Port Coquitlam et de Port Moody.",
 "find.back":"← Retour","find.all":"Tout voir","find.more":"Plus de filtres",
-"find.search":"Rechercher","find.ph":"Essaie « animals », « library » ou « camp » (en anglais)","find.age":"Mon âge","find.agePh":"p. ex. 14","find.city":"Ville","find.interest":"Intérêt",
+"find.search":"Rechercher","find.ph":"Ex. : camp","find.age":"Mon âge","find.agePh":"p. ex. 14","find.city":"Ville","find.interest":"Intérêt",
 "count.one":"{n} occasion","count.many":"{n} occasions","count.of":"sur {total}",
 "f.open":"Acceptent maintenant","f.saved":"★ Enregistrées ({n})","sort.aria":"Trier","sort.az":"Tri : organisme A–Z","sort.age":"Tri : âge minimum croissant","sort.city":"Tri : par ville",
 "far.q1":"+ {n} résultat pour « {q} » dans les villes voisines →","far.qn":"+ {n} résultats pour « {q} » dans les villes voisines →","far.c1":"+ {n} autre occasion {c} dans les villes voisines →","far.cn":"+ {n} autres occasions {c} dans les villes voisines →",
@@ -620,8 +626,8 @@ I18N.fr = {
 "faq.2.q":"Qui peut me servir de référence?","faq.2.a":"Un prof, un entraîneur ou un ancien patron, ça marche. Juste pas la famille. Demande-leur d'abord pour que l'appel ne soit pas une surprise.",
 "faq.3.q":"Est-ce que ça compte pour mes heures de bénévolat à l'école?","faq.3.a":"Souvent, mais ça dépend de ton école, alors demande au career centre. Certains endroits te donnent aussi une lettre de recommandation à la fin.",
 "faq.4.q":"Et si je suis trop jeune pour la plupart?","faq.4.a":"Mets ton âge dans le filtre. Certaines occasions commencent à 12 ou 13 ans, comme les conseils d'ados des bibliothèques, la BC SPCA (avec un parent) et les programmes des Fêtes de SHARE.",
-"sug.h":"Tu en connais un qu'il nous manque?","sug.p":"Les élèves et les organismes peuvent proposer une fiche. Remplis ceci, touche Créer, puis copie le texte et envoie-le-nous. Nous le vérifierons avant de le publier.",
-"sug.org":"Organisme","sug.role":"Rôle de bénévole","sug.city":"Ville","sug.age":"Âge minimum","sug.agePh":"p. ex. 14+","sug.url":"Lien pour postuler","sug.desc":"Que font les bénévoles?","sug.create":"Créer la suggestion","sug.copy":"Copier le texte","sug.note":"Copie ceci et envoie-le par courriel à {email}.","sug.copyfail":"Impossible de copier automatiquement. Sélectionne le texte ci-dessus et copie-le.",
+"sug.h":"Tu en connais un que j'ai oublié?","sug.p":"Les élèves et les organismes peuvent proposer une fiche. Remplis ceci, touche Créer, puis envoie-moi le tout par courriel. Je la vérifierai avant de la publier.",
+"sug.org":"Organisme","sug.role":"Rôle de bénévole","sug.city":"Ville","sug.age":"Âge minimum","sug.agePh":"p. ex. 14+","sug.url":"Lien pour postuler","sug.desc":"Que font les bénévoles?","sug.create":"Créer la suggestion","sug.copy":"Copier le texte","sug.note":"Ou copie-le et envoie-le à {email}.","sug.copyfail":"Impossible de copier automatiquement. Sélectionne le texte ci-dessus et copie-le.",
 "foot.1":"<b>Tri-Cities Teen Volunteer Finder</b>, un projet d'élève des Tri-Cities.",
 "foot.2":"Tu vois une erreur ou tu connais un endroit que j'ai oublié? Écris à <a href=\"mailto:{email}\">{email}</a>.",
 "foot.3":"La date sur chaque fiche est la dernière fois que je l'ai cherchée. Certains âges viennent du répertoire de bénévolat de SD43, et c'est indiqué. Les choses changent, alors regarde la page de l'organisme avant de postuler.",
@@ -632,7 +638,8 @@ I18N.fr = {
 "tl.fest.l":"Début mars","tl.fest.t":"Festival du Bois","tl.fest.n":"Festival francophone à Maillardville.",
 "tl.july.l":"Avril","tl.july.t":"Postuler aux camps de juillet d'Evergreen","tl.july.n":"Moniteurs de camps d'arts, 15 ans et plus.",
 "tl.poco.l":"Mai","tl.poco.t":"Recrutement patin et vélo de PoCo","tl.poco.n":"14 ans et plus, en 9e année.",
-"tl.cyc.l":"Juillet","tl.cyc.t":"Recrutement du Conseil jeunesse de Coquitlam","tl.cyc.n":"Pour les élèves qui entrent en 10e–12e année."
+"tl.cyc.l":"Juillet","tl.cyc.t":"Recrutement du Conseil jeunesse de Coquitlam","tl.cyc.n":"Pour les élèves qui entrent en 10e–12e année.",
+"card.share":"Partager","card.report":"Signaler un problème","toast.link":"Lien copié!","more":"Afficher {n} de plus","sort.open":"Trier : ceux qui recrutent d'abord","nf":"Cette page n'existe pas, alors voici la page d'accueil.","sug.mail":"Ouvrir dans le courriel"
 };
 
 I18N.de = {
@@ -710,8 +717,8 @@ I18N.de = {
 "faq.2.q":"Wen kann ich als Referenz angeben?","faq.2.a":"Eine Lehrkraft, ein Trainer oder eine frühere Chefin passt. Nur niemand aus der Familie. Frag vorher, damit der Anruf keine Überraschung ist.",
 "faq.3.q":"Zählt das für meine Freiwilligenstunden in der Schule?","faq.3.a":"Oft ja, aber das entscheidet deine Schule. Frag im Career Centre nach. Manche Stellen geben dir am Ende auch ein Empfehlungsschreiben.",
 "faq.4.q":"Was, wenn ich für die meisten zu jung bin?","faq.4.a":"Gib dein Alter im Filter ein. Manche Angebote gibt es ab 12 oder 13, zum Beispiel Jugendräte der Bibliotheken, die BC SPCA (mit einem Elternteil) und die Weihnachtsprogramme von SHARE.",
-"sug.h":"Fehlt etwas?","sug.p":"Jugendliche und Organisationen können ein Angebot vorschlagen. Füll das aus, tippe auf „Vorschlag erstellen“, kopiere den Text und schick ihn uns. Wir prüfen ihn, bevor er online geht.",
-"sug.org":"Organisation","sug.role":"Aufgabe","sug.city":"Stadt","sug.age":"Mindestalter","sug.agePh":"z. B. 14+","sug.url":"Link zur Bewerbung","sug.desc":"Was machen die Freiwilligen?","sug.create":"Vorschlag erstellen","sug.copy":"Text kopieren","sug.note":"Kopiere das und schick es an {email}.","sug.copyfail":"Automatisches Kopieren hat nicht geklappt. Markiere den Text oben und kopiere ihn.",
+"sug.h":"Fehlt etwas?","sug.p":"Jugendliche und Organisationen können ein Angebot vorschlagen. Füll das aus, tippe auf „Vorschlag erstellen“ und schick es mir per E-Mail. Ich prüfe es, bevor es online geht.",
+"sug.org":"Organisation","sug.role":"Aufgabe","sug.city":"Stadt","sug.age":"Mindestalter","sug.agePh":"z. B. 14+","sug.url":"Link zur Bewerbung","sug.desc":"Was machen die Freiwilligen?","sug.create":"Vorschlag erstellen","sug.copy":"Text kopieren","sug.note":"Oder kopier es und schick es an {email}.","sug.copyfail":"Automatisches Kopieren hat nicht geklappt. Markiere den Text oben und kopiere ihn.",
 "foot.1":"<b>Tri-Cities Teen Volunteer Finder</b>, ein Schülerprojekt aus den Tri-Cities.",
 "foot.2":"Stimmt etwas nicht oder fehlt ein Angebot? Schreib an <a href=\"mailto:{email}\">{email}</a>.",
 "foot.3":"Das Datum bei jedem Eintrag zeigt, wann ich zuletzt nachgeschaut habe. Manche Altersangaben stammen aus dem Freiwilligenverzeichnis von SD43, dann steht es dabei. Vieles ändert sich, also schau auf die Seite der Organisation, bevor du dich bewirbst.",
@@ -722,7 +729,8 @@ I18N.de = {
 "tl.fest.l":"Anfang März","tl.fest.t":"Festival du Bois","tl.fest.n":"Frankophones Festival in Maillardville.",
 "tl.july.l":"April","tl.july.t":"Bewerbung für Evergreen-Camps im Juli","tl.july.n":"Betreuung in Kunstcamps, ab 15.",
 "tl.poco.l":"Mai","tl.poco.t":"PoCo sucht Hilfe für Eislauf- und Radkurse","tl.poco.n":"Ab 14 und in Klasse 9.",
-"tl.cyc.l":"Juli","tl.cyc.t":"Coquitlam Youth Council nimmt Bewerbungen an","tl.cyc.n":"Für alle, die in Klasse 10–12 kommen."
+"tl.cyc.l":"Juli","tl.cyc.t":"Coquitlam Youth Council nimmt Bewerbungen an","tl.cyc.n":"Für alle, die in Klasse 10–12 kommen.",
+"card.share":"Teilen","card.report":"Fehler melden","toast.link":"Link kopiert!","more":"{n} weitere anzeigen","sort.open":"Sortieren: sucht gerade zuerst","nf":"Diese Seite gibt es nicht, deshalb bist du jetzt auf der Startseite.","sug.mail":"Als E-Mail öffnen"
 };
 
 I18N.fa = {
@@ -800,8 +808,8 @@ I18N.fa = {
 "faq.2.q":"چه کسی می‌تواند معرف من باشد؟","faq.2.a":"معلم، مربی یا رئیس قبلی خوب است، فقط از خانواده نباشد. اول از او اجازه بگیرید تا از تماس غافلگیر نشود.",
 "faq.3.q":"آیا این‌ها جزو ساعت‌های داوطلبی مدرسه حساب می‌شود؟","faq.3.a":"خیلی وقت‌ها بله، ولی به مدرسه‌تان بستگی دارد، پس از career centre بپرسید. بعضی جاها آخر کار توصیه‌نامه هم می‌دهند.",
 "faq.4.q":"اگر برای بیشترشان سنم کم باشد چه؟","faq.4.a":"سنتان را در فیلتر وارد کنید. بعضی از 12 یا 13 سالگی شروع می‌شوند، مثل شوراهای نوجوانان کتابخانه‌ها، BC SPCA (همراه پدر یا مادر) و برنامه‌های تعطیلات SHARE.",
-"sug.h":"جایی را می‌شناسید که اینجا نیست؟","sug.p":"دانش‌آموزان و سازمان‌ها می‌توانند آگهی پیشنهاد بدهند. این فرم را پر کنید، «ساختن پیشنهاد» را بزنید، بعد متن را کپی کنید و برای ما بفرستید. پیش از انتشار بررسی‌اش می‌کنیم.",
-"sug.org":"سازمان","sug.role":"نوع کار","sug.city":"شهر","sug.age":"حداقل سن","sug.agePh":"مثلاً 14","sug.url":"لینک درخواست","sug.desc":"داوطلب‌ها چه کار می‌کنند؟","sug.create":"ساختن پیشنهاد","sug.copy":"کپی متن","sug.note":"این متن را کپی کنید و به {email} بفرستید.","sug.copyfail":"کپی خودکار نشد. متن بالا را انتخاب و کپی کنید.",
+"sug.h":"جایی را می‌شناسید که اینجا نیست؟","sug.p":"دانش‌آموزان و سازمان‌ها می‌توانند آگهی پیشنهاد بدهند. این فرم را پر کنید، «ساختن پیشنهاد» را بزنید و برایم ایمیل کنید. پیش از انتشار بررسی‌اش می‌کنم.",
+"sug.org":"سازمان","sug.role":"نوع کار","sug.city":"شهر","sug.age":"حداقل سن","sug.agePh":"مثلاً 14","sug.url":"لینک درخواست","sug.desc":"داوطلب‌ها چه کار می‌کنند؟","sug.create":"ساختن پیشنهاد","sug.copy":"کپی متن","sug.note":"یا متن را کپی کنید و به {email} بفرستید.","sug.copyfail":"کپی خودکار نشد. متن بالا را انتخاب و کپی کنید.",
 "foot.1":"<b>Tri-Cities Teen Volunteer Finder</b>،‏ ساخته یک دانش‌آموز در Tri-Cities.",
 "foot.2":"اشتباهی دیدید یا جایی از قلم افتاده؟ به <a href=\"mailto:{email}\">{email}</a> ایمیل بزنید.",
 "foot.3":"تاریخ هر آگهی آخرین باری است که درباره‌اش جستجو کردم. بعضی سن‌ها از فهرست داوطلبی SD43 آمده و همان‌جا نوشته شده است. شرایط عوض می‌شود، پس پیش از درخواست دادن صفحه سازمان را ببینید.",
@@ -812,5 +820,6 @@ I18N.fa = {
 "tl.fest.l":"اوایل مارس","tl.fest.t":"جشنواره Festival du Bois","tl.fest.n":"جشنواره فرانسوی‌زبانان در Maillardville.",
 "tl.july.l":"آوریل","tl.july.t":"درخواست برای اردوهای ژوئیه Evergreen","tl.july.n":"مربی اردوی هنری، 15 سال به بالا.",
 "tl.poco.l":"مه","tl.poco.t":"جذب داوطلب اسکیت و دوچرخه در PoCo","tl.poco.n":"14 سال به بالا و در پایه 9.",
-"tl.cyc.l":"ژوئیه","tl.cyc.t":"پذیرش شورای جوانان Coquitlam","tl.cyc.n":"برای کسانی که وارد پایه 10 تا 12 می‌شوند."
+"tl.cyc.l":"ژوئیه","tl.cyc.t":"پذیرش شورای جوانان Coquitlam","tl.cyc.n":"برای کسانی که وارد پایه 10 تا 12 می‌شوند.",
+"card.share":"اشتراک‌گذاری","card.report":"گزارش مشکل","toast.link":"لینک کپی شد!","more":"نمایش {n} مورد دیگر","sort.open":"ترتیب: اول در حال پذیرش","nf":"آن صفحه وجود ندارد، پس صفحه اصلی را می‌بینید.","sug.mail":"باز کردن در ایمیل"
 };

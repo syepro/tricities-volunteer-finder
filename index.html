@@ -59,6 +59,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<noscript><style>.reveal { opacity: 1 !important; transform: none !important; } .stats { display: none !important; }</style></noscript>
 <style>
   /* =====================================================================
      STYLES
@@ -164,12 +165,12 @@
   .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
   .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-  @media (max-width: 760px) {   /* phone: the language picker shrinks to a globe button */
+  @media (max-width: 960px) {   /* phone and tablet: the language picker shrinks to a globe button */
     .lang-btn { width: 42px; height: 42px; padding: 0; justify-content: center; border-radius: 12px; }
     .lang-btn svg { width: 20px; height: 20px; }
     .lang-btn .cur, .lang-btn .chev { display: none; }
   }
-  @media (max-width: 760px) {   /* phone: links fold into the ☰ menu */
+  @media (max-width: 960px) {   /* phone and tablet: links fold into the ☰ menu */
     .topbar-inner { gap: 8px; height: 58px; }
     .nav-cta { display: inline-flex; }
     .menu-btn { display: flex; }
@@ -263,7 +264,7 @@
   .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 26px; flex-wrap: wrap; }
   .sec-head h2 { font-size: clamp(28px, 4.4vw, 40px); margin: 0; }
   .sec-head p { margin: 8px 0 0; color: var(--muted); font-size: 16.5px; max-width: 620px; }
-  .page-head h2 { font-size: clamp(36px, 6.5vw, 60px); line-height: 1; }
+  .page-head h1 { font-size: clamp(36px, 6.5vw, 60px); line-height: 1; font-weight: 700; max-width: none; }
   .page-head p { font-size: clamp(16.5px, 2vw, 19px); }
   .eyebrow { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
   #find, #guide { padding-top: 56px; }
@@ -299,7 +300,7 @@
 
   /* Nearby cities page */
   .beyond-jump { margin: -4px 0 8px; }
-  .beyond-jump small { opacity: .6; margin-inline-start: 4px; font-weight: 700; }
+  .beyond-jump small { opacity: .85; margin-inline-start: 4px; font-weight: 700; }
   .bgroup { margin-top: 44px; scroll-margin-top: 84px; }
   .bcity { display: flex; align-items: center; gap: 8px; font-size: clamp(22px, 3vw, 28px); margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
   .bcity svg { width: 20px; height: 20px; fill: none; stroke: var(--green); stroke-width: 2; }
@@ -573,6 +574,21 @@
     .reveal { opacity: 1; transform: none; }
   }
 
+  .mini { display: flex; gap: 18px; margin: -2px 0 -6px; }
+  .mini button, .mini a { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+  .mini button:hover, .mini a:hover { color: var(--ink); text-decoration-color: currentColor; }
+  .card.linked { outline: 3px solid var(--sun); outline-offset: 3px; }
+  .more-wrap { text-align: center; margin: 26px 0 0; } .more-wrap[hidden] { display: none; }
+  .bfilter { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 0 0 22px; }
+  .bfilter > div { flex: 0 1 230px; min-width: 0; } .bfilter > div.age { flex-basis: 110px; }
+  .bfilter .chip[hidden] { display: none; }
+  .nf { margin: 0 0 18px; padding: 12px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); max-width: 560px; } .nf[hidden] { display: none; }
+  #navSaved[hidden] { display: none; }
+  .navlinks a { white-space: nowrap; }
+  @media (min-width: 961px) { .navlinks { gap: 2px; } .navlinks a { padding: 8px 10px; } #navSaved .w { display: none; } }   /* just the star and number, to save space */
+  @media (max-width: 960px) { #navSaved .s { display: none; } }
+  @media (prefers-color-scheme: dark) { .tile .ico { color: color-mix(in srgb, var(--c) 45%, #fff); } }
+
   /* Right-to-left languages (Persian). Listing text stays English, so it keeps its own direction. */
   [dir="rtl"] *:not([lang="en"]) { letter-spacing: 0 !important; }
   [dir="rtl"] [lang="en"] { direction: ltr; text-align: left; }
@@ -601,9 +617,9 @@
 
 <nav class="topbar" aria-label="Main">
   <div class="wrap topbar-inner">
-    <a class="brand" href="/" aria-label="Tri-Cities Teen Volunteer Finder, home">
+    <a class="brand" href="/" aria-label="Tri-Cities Teen Volunteer Finder">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1f6b4a"/><path d="M5 23l7-9 4 5 3-4 8 8z" fill="#9fe0bd"/><circle cx="23" cy="10" r="3" fill="#f2b33d"/></svg>
-      <span><small>Tri-Cities Teen</small>Volunteer Finder</span>
+      <span><small>Tri-Cities Teen </small>Volunteer Finder</span>
     </a>
     <div class="navlinks" id="navlinks">
       <a href="/" data-nav="home" data-i="nav.home">Home</a>
@@ -611,6 +627,7 @@
       <a href="/future" data-nav="future" data-i="nav.future">Your future</a>
       <a href="/beyond" data-nav="beyond" data-i="nav.beyond">Nearby cities</a>
       <a href="/guide" data-nav="guide" data-i="nav.guide">How it works</a>
+      <a href="/find" id="navSaved" hidden></a>
     </div>
     <div class="lang"><button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" data-i-aria="lang.label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><span class="cur" id="langCur">English</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="lang-menu" id="langMenu" role="listbox"></ul></div>
     <a class="btn small nav-cta" href="/find" data-i="nav.cta">Find</a>
@@ -621,6 +638,7 @@
 <header class="hero" data-view="home">
   <div class="blob a" aria-hidden="true"></div><div class="blob b" aria-hidden="true"></div>
   <div class="wrap hero-inner">
+    <p class="nf" id="nf" role="status" data-i="nf" hidden>That page doesn't exist, so here's the home page instead.</p>
     <h1 id="heroH1">Find your<br><em class="rot"><span id="rotWord">volunteer spot</span></em><br>in the <span style="white-space:nowrap">Tri-Cities.</span></h1>
     <p class="lede" data-i="hero.lede">Volunteer spots for teens at libraries, city programs, arts centres, hatcheries and nonprofits, all in one place.</p>
     <div class="hero-cta">
@@ -692,7 +710,7 @@
     </section>
 
     <section class="block reveal" id="future" aria-labelledby="h-future" data-view="future">
-      <div class="sec-head page-head"><div><span class="eyebrow" data-i="fut.eyebrow">Your future</span><h2 id="h-future" data-i="fut.h">Build toward your future</h2><p data-i="fut.p">Planning for university or a career? Pick a path to see volunteering that fits it.</p></div></div>
+      <div class="sec-head page-head"><div><span class="eyebrow" data-i="fut.eyebrow">Your future</span><h1 id="h-future" data-i="fut.h">Build toward your future</h1><p data-i="fut.p">Planning for university or a career? Pick a path to see volunteering that fits it.</p></div></div>
       <div class="paths" id="paths"></div>
       <div class="path-panel" id="pathPanel" hidden></div>
       <div class="count-tips">
@@ -707,7 +725,7 @@
     </section>
 
     <section class="block" id="find" aria-labelledby="h-find" data-view="find">
-      <div class="sec-head page-head"><div><span class="eyebrow" data-i="find.eyebrow">Opportunities</span><h2 id="h-find" data-i="find.h">All opportunities</h2><p id="findSub" data-i="find.sub">Filter by your age, city and interests.</p></div></div>
+      <div class="sec-head page-head"><div><span class="eyebrow" data-i="find.eyebrow">Opportunities</span><h1 id="h-find" data-i="find.h">All opportunities</h1><p id="findSub" data-i="find.sub">Filter by your age, city and interests.</p></div></div>
       <p class="lang-note" hidden></p>
       <div class="focus-bar" id="focusBar" hidden>
         <button class="chip back" type="button" id="backHome" data-i="find.back">← Back</button>
@@ -720,7 +738,7 @@
             <label class="lbl" for="q" data-i="find.search">Search</label>
             <div class="field">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-              <input id="q" type="search" placeholder="Try “animals”, “library” or “camp”" data-i-ph="find.ph" autocomplete="off">
+              <input id="q" type="search" placeholder="Try “library”" data-i-ph="find.ph" autocomplete="off">
             </div>
           </div>
           <div>
@@ -733,11 +751,13 @@
       </div>
 
       <div class="toolbar">
-        <div class="count-wrap"><div class="count" id="count" aria-live="polite"></div><button class="chip active-path" type="button" id="pathChip" hidden></button></div>
+        <div class="count-wrap"><div class="count" id="count" role="heading" aria-level="2" aria-live="polite"></div><button class="chip active-path" type="button" id="pathChip" hidden></button></div>
         <div class="toggles">
+          <button class="chip" type="button" id="clearAll" data-i="empty.reset" hidden>Clear filters</button>
           <button class="chip" type="button" id="openOnly" aria-pressed="false" data-i="f.open">Accepting now</button>
           <button class="chip" type="button" id="savedOnly" aria-pressed="false">★ Saved (0)</button>
           <select id="sort" aria-label="Sort listings" data-i-aria="sort.aria">
+            <option value="open" data-i="sort.open">Sort: accepting now first</option>
             <option value="az" data-i="sort.az">Sort: organization A–Z</option>
             <option value="age" data-i="sort.age">Sort: youngest age first</option>
             <option value="city" data-i="sort.city">Sort: by city</option>
@@ -746,19 +766,26 @@
       </div>
       <a class="far-hint" id="farHint" href="/beyond" hidden></a>
       <div class="grid" id="list"></div>
+      <div class="more-wrap" id="moreWrap" hidden><button class="btn ghost" type="button" id="moreBtn"></button></div>
       <a class="beyond-cta" href="/beyond"><b data-i="far.cta.b">Want more options?</b> <span data-i="far.cta.s"><span class="beyondN"></span> more opportunities in Burnaby, New Westminster, Vancouver and other nearby cities →</span></a>
     </section>
 
     <section class="block" id="beyond" aria-labelledby="h-beyond" data-view="beyond">
-      <div class="sec-head page-head"><div><span class="eyebrow" data-i="beyond.eyebrow">Nearby cities</span><h2 id="h-beyond" data-i="beyond.h">Beyond the Tri-Cities</h2>
+      <div class="sec-head page-head"><div><span class="eyebrow" data-i="beyond.eyebrow">Nearby cities</span><h1 id="h-beyond" data-i="beyond.h">Beyond the Tri-Cities</h1>
         <p data-i="beyond.p">Bigger programs a SkyTrain or bus ride away, checked the same way as everything else. Kept separate so the main list stays local.</p></div></div>
       <p class="lang-note" hidden></p>
+      <div class="bfilter">
+        <div><label class="lbl" for="bCat" data-i="find.interest">Interest</label><select id="bCat"></select></div>
+        <div class="age"><label class="lbl" for="bAge" data-i="find.age">My age</label><input id="bAge" type="number" min="5" max="25" inputmode="numeric" placeholder="e.g. 14" data-i-ph="find.agePh"></div>
+        <button class="chip" type="button" id="bExtra" hidden></button>
+        <button class="chip" type="button" id="bClear" data-i="empty.reset" hidden>Clear filters</button>
+      </div>
       <div class="chips beyond-jump" id="beyondJump" aria-label="Jump to a city" data-i-aria="beyond.jump"></div>
       <div id="beyondList"></div>
     </section>
 
     <section class="block reveal" id="guide" aria-labelledby="h-guide" data-view="guide">
-      <div class="sec-head page-head"><div><span class="eyebrow" data-i="guide.eyebrow">How it works</span><h2 id="h-guide" data-i="guide.h">First time volunteering?</h2><p data-i="guide.p">How it usually works, from finding a spot to logging your hours.</p></div></div>
+      <div class="sec-head page-head"><div><span class="eyebrow" data-i="guide.eyebrow">How it works</span><h1 id="h-guide" data-i="guide.h">First time volunteering?</h1><p data-i="guide.p">How it usually works, from finding a spot to logging your hours.</p></div></div>
       <div class="steps">
         <div class="step"><b data-i="step.1.b">Pick two or three</b><span data-i="step.1.s">Save a few that match your age and interests. Applying to more than one helps, since popular programs fill up.</span></div>
         <div class="step"><b data-i="step.2.b">Read the requirements</b><span data-i="step.2.s">Check the minimum age, time commitment and dates. Some programs only take new volunteers at certain times of year.</span></div>
@@ -776,20 +803,21 @@
     <section class="block reveal" id="suggest" aria-labelledby="h-sug" data-view="guide">
       <div class="suggest">
         <div>
-          <h2 id="h-sug" data-i="sug.h">Know one we're missing?</h2>
-          <p data-i="sug.p">Students and organizations can suggest a listing. Fill this in, tap Create, then copy it and send it to us. We'll check it before it goes up.</p>
+          <h2 id="h-sug" data-i="sug.h">Know one I'm missing?</h2>
+          <p data-i="sug.p">Students and organizations can suggest a listing. Fill this in, tap Create, then email it to me. I'll check it before it goes up.</p>
         </div>
         <div>
           <form id="suggestForm" class="form-grid">
             <div><label class="lbl" for="sOrg" data-i="sug.org">Organization</label><input id="sOrg" type="text" required></div>
             <div><label class="lbl" for="sTitle" data-i="sug.role">Volunteer role</label><input id="sTitle" type="text" required></div>
             <div><label class="lbl" for="sCity" data-i="sug.city">City</label>
-              <select id="sCity"><option>Coquitlam</option><option>Port Coquitlam</option><option>Port Moody</option><option>Anmore / Belcarra</option><option>Tri-Cities wide</option></select></div>
+              <select id="sCity"><option>Coquitlam</option><option>Port Coquitlam</option><option>Port Moody</option><option>Anmore / Belcarra</option><option>Tri-Cities wide</option><option value="Nearby city" data-i="nav.beyond">Nearby cities</option></select></div>
             <div><label class="lbl" for="sAge" data-i="sug.age">Minimum age</label><input id="sAge" type="text" placeholder="e.g. 14+" data-i-ph="sug.agePh"></div>
             <div class="full"><label class="lbl" for="sUrl" data-i="sug.url">Link to apply</label><input id="sUrl" type="url" placeholder="https://"></div>
             <div class="full"><label class="lbl" for="sDesc" data-i="sug.desc">What do volunteers do?</label><textarea id="sDesc"></textarea></div>
             <div class="full" style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn" type="submit" data-i="sug.create">Create suggestion</button>
+              <a class="btn" id="sMail" style="display:none" data-i="sug.mail">Open in email</a>
               <button class="btn ghost" type="button" id="sCopy" style="display:none" data-i="sug.copy">Copy text</button>
             </div>
           </form>
@@ -812,7 +840,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="translations.js?v=10dd909b"></script>
+<script src="translations.js?v=74551eae"></script>
 <script>
 // =====================================================================
 //  SETTINGS
@@ -828,7 +856,7 @@ const CATS = {
     svg: '<circle cx="8" cy="7" r="2"/><circle cx="16" cy="7" r="2"/><circle cx="4.8" cy="12" r="1.8"/><circle cx="19.2" cy="12" r="1.8"/><path d="M12 12c-3 0-5 3-5 5.5 0 1.5 1.2 2.5 2.7 2.5.9 0 1.6-.5 2.3-.5s1.4.5 2.3.5c1.5 0 2.7-1 2.7-2.5C17 15 15 12 12 12z"/>' },
   "Arts & culture":        { c: "#a3367a", cs: "#f8dfee",
     svg: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-1-.8-1.4-.8-2.3 0-.9.7-1.7 1.7-1.7H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>' },
-  "Community & food":      { c: "#c0392b", cs: "#fbe0dc",
+  "Community & food":      { c: "#b53528", cs: "#fbe0dc",
     svg: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>' },
   "Environment":           { c: "#276b35", cs: "#dcefdc",
     svg: '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19l8-8"/>' },
@@ -840,7 +868,7 @@ const CATS = {
     svg: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>' },
   "Science & tech":        { c: "#2a5bd7", cs: "#dfe8fc",
     svg: '<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/>' },
-  "Recreation & events":   { c: "#0f7a6c", cs: "#d5f0ea",
+  "Recreation & events":   { c: "#0d7063", cs: "#d5f0ea",
     svg: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.9 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>' }
 };
 const icon = (cat) => `<svg viewBox="0 0 24 24" aria-hidden="true">${CATS[cat].svg}</svg>`;
@@ -1676,12 +1704,12 @@ const PATHS = {
   eng:    { c: "#2a5bd7", cs: "#dfe8fc", icon: "Science & tech" },
   health: { c: "#1f6f8b", cs: "#d9edf4", icon: "Health & care" },
   vet:    { c: "#9c4a0b", cs: "#fbe6d3", icon: "Animals" },
-  env:    { c: "#2f7d3f", cs: "#dcefdc", icon: "Environment" },
+  env:    { c: "#276b35", cs: "#dcefdc", icon: "Environment" },
   edu:    { c: "#6a4bc4", cs: "#e7e0fb", icon: "Kids & tutoring" },
-  law:    { c: "#9a6a00", cs: "#fbefcc", icon: "Leadership & councils" },
-  biz:    { c: "#c0392b", cs: "#fbe0dc", icon: "Community & food" },
+  law:    { c: "#7f5800", cs: "#fbefcc", icon: "Leadership & councils" },
+  biz:    { c: "#b53528", cs: "#fbe0dc", icon: "Community & food" },
   arts:   { c: "#a3367a", cs: "#f8dfee", icon: "Arts & culture" },
-  sport:  { c: "#0f7a6c", cs: "#d5f0ea", icon: "Recreation & events" }
+  sport:  { c: "#0d7063", cs: "#d5f0ea", icon: "Recreation & events" }
 };
 
 // =====================================================================
@@ -1710,7 +1738,9 @@ const BEYOND = LISTINGS.filter(l => !isTri(l));
 const BEYOND_CITIES = ["Burnaby", "New Westminster", "Vancouver", "North Vancouver", "Richmond", "Surrey", "Delta", "Around Metro Vancouver"];
 const inCat = (l, c) => l.category === c || (l.also || []).includes(c);
 const CAT_NAMES = Object.keys(CATS);
-const state = { q: "", age: null, city: "All", cat: "All", path: null, openOnly: false, savedOnly: false, sort: "az", focus: false };
+const state = { q: "", age: null, city: "All", cat: "All", path: null, openOnly: false, savedOnly: false, sort: "open", focus: false, tile: false };
+const FIRST = 24;   // how many cards show before "Show more"
+let showAll = false, lastFilter = "";
 let fromTile = false, backToTiles = false;
 // Each city has its own page (/coquitlam ...) that shows the Opportunities list for that city
 const CITY_PAGE = { "coquitlam": "Coquitlam", "port-coquitlam": "Port Coquitlam", "port-moody": "Port Moody" };
@@ -1827,7 +1857,7 @@ function tiles() {
       <span class="ico">${icon(n)}</span><span class="tname"><b>${esc(catName(n))}</b><small>${count} ${tr(count === 1 ? "tile.one" : "tile.many")}${near ? ` ${tr("tile.near", { n: near })}` : ""}</small></span><span class="tarrow" aria-hidden="true">→</span></button>`;
   }).join("");
   $("tiles").querySelectorAll(".tile").forEach(b => b.onclick = () => {
-    state.cat = b.dataset.cat; state.path = null; state.focus = true; fromTile = true; paths();
+    state.cat = b.dataset.cat; state.path = null; state.focus = true; state.tile = true; fromTile = true; paths();
     syncChips(); render();
     goView("find");
   });
@@ -1898,7 +1928,7 @@ function chipRow(el, items, key, label) {
     const b = document.createElement("button");
     b.className = "chip"; b.type = "button"; b.textContent = label(v);
     b.setAttribute("aria-pressed", state[key] === v);
-    b.onclick = () => { state[key] = v; syncChips(); render(); if (key === "cat") tiles(); };
+    b.onclick = () => { state[key] = v; if (key === "cat") state.tile = false; syncChips(); render(); if (key === "cat") tiles(); };
     el.appendChild(b);
   });
 }
@@ -1915,15 +1945,31 @@ function matches(l) {
   return textMatch(l);
 }
 
+// Words people search for that the listings say differently
+const SYN = {
+  dog: ["spca", "animal shelter"], cat: ["spca", "animal shelter"], pet: ["spca", "animal"], puppy: ["spca"], horse: ["riding", "equine"],
+  coding: ["stem", "tech"], programming: ["stem", "tech"], computer: ["stem", "tech"], robotics: ["stem", "tech"], engineering: ["stem"],
+  children: ["kids"], child: ["kids"], childcare: ["kids"], babysitting: ["kids"], tutor: ["homework", "reading buddies"], teaching: ["tutor", "camp", "class"], teacher: ["tutor", "camp", "class"],
+  gardening: ["garden"], theater: ["theatre"], drama: ["theatre"], acting: ["theatre"], elderly: ["senior"],
+  nurse: ["hospital", "patient"], doctor: ["hospital", "patient"], medical: ["hospital", "patient"], medicine: ["hospital", "patient"], hospital: ["patient"],
+  cooking: ["food", "kitchen"], baking: ["food", "kitchen"], homeless: ["food bank", "food rescue"], poverty: ["food bank", "food rescue"], charity: ["food bank", "fundrais"],
+  remote: ["online", "virtual", "zoom"], virtual: ["online", "zoom"], online: ["virtual", "zoom"], photography: ["photo"], video: ["film", "media"],
+  weekend: ["saturday", "sunday"], sport: ["soccer", "swim", "track", "skat"], libary: ["library"], fish: ["salmon", "hatchery"], science: ["stem"], stem: ["science"],
+  poco: ["port coquitlam"], pomo: ["port moody"], coq: ["coquitlam"], van: ["vancouver"]
+};
 function textMatch(l) {
   if (!state.q) return true;
-  const hay = [l.title, l.org, l.desc, l.category, l.city, l.who, l.when || "", l.pause || ""].join(" ").toLowerCase();
-  return state.q.split(/\s+/).every(w => hay.includes(w));
+  const hay = [l.title, l.org, l.desc, l.category, l.city, l.who, l.when || "", l.pause || "", l.city + " " + cityName(l.city), ...[l.category, ...(l.also || [])].map(catName)].join(" ").toLowerCase();
+  return state.q.split(/\s+/).every(w => {
+    const alts = [w, ...(SYN[w] || [])];
+    if (w.length > 3 && w.endsWith("s")) alts.push(w.slice(0, -1), ...(SYN[w.slice(0, -1)] || []));
+    return alts.some(a => /^[a-z0-9]/.test(a) ? new RegExp("(^|[^a-z0-9])" + a.replace(/[^a-z0-9 ]/g, "\\$&")).test(hay) : hay.includes(a));   // match the start of a word, so "cat" doesn't find "education"
+  });
 }
 
 function sorted(arr) {
   const a = arr.slice();
-  const p = x => x.status === "paused" ? 1 : 0;
+  const p = x => x.status === "paused" ? 2 : state.sort === "open" && x.status !== "open" ? 1 : 0;   // paused always goes last
   if (state.sort === "age") a.sort((x, y) => (x.minAge ?? 99) - (y.minAge ?? 99) || x.title.localeCompare(y.title));
   else if (state.sort === "city") a.sort((x, y) => x.city.localeCompare(y.city) || x.org.localeCompare(y.org));
   else a.sort((x, y) => x.org.localeCompare(y.org) || x.title.localeCompare(y.title));
@@ -1942,12 +1988,11 @@ function render(still) {
   const shown = sorted(LISTINGS.filter(matches));
   $("count").innerHTML = `${tr(shown.length === 1 ? "count.one" : "count.many", { n: shown.length })} <small>${tr("count.of", { total: TRI_LIST.length })}</small>`;
   $("savedOnly").textContent = tr("f.saved", { n: saved.size });
-  const far = (state.q || state.cat !== "All")
-    ? BEYOND.filter(l => textMatch(l) && (state.cat === "All" || inCat(l, state.cat))).length : 0;
+  const far = (state.q || state.cat !== "All" || state.path) && !state.savedOnly ? BEYOND.filter(farMatch).length : 0;
   $("farHint").hidden = !far;
   if (far) $("farHint").textContent = state.q
     ? tr(far === 1 ? "far.q1" : "far.qn", { n: far, q: state.q })
-    : tr(far === 1 ? "far.c1" : "far.cn", { n: far, c: catName(state.cat) });
+    : tr(far === 1 ? "far.c1" : "far.cn", { n: far, c: state.cat !== "All" ? catName(state.cat) : tr("path." + state.path + ".t") });
   const topic = state.cat !== "All";
   $("h-find").textContent = topic ? catName(state.cat) : tr("find.h");
   $("findSub").textContent = topic ? tr("find.topic", { d: tr("catd." + state.cat) }) : tr("find.sub");
@@ -1966,6 +2011,14 @@ function render(still) {
   if (state.path) { const P = PATHS[state.path], pt = tr("path." + state.path + ".t"); pc.hidden = false; pc.textContent = tr("path.chip", { t: pt }) + "  ✕"; pc.setAttribute("aria-label", tr("path.chipAria", { t: pt })); pc.style.setProperty("--c", P.c); }
   else pc.hidden = true;
   $("savedOnly").setAttribute("aria-pressed", state.savedOnly);
+  $("openOnly").setAttribute("aria-pressed", state.openOnly);
+  $("clearAll").hidden = state.focus || !(state.q || state.age || state.city !== "All" || state.cat !== "All" || state.path || state.openOnly || state.savedOnly);
+  savedNav(); renderBeyond();
+  const now = JSON.stringify([state.q, state.age, state.city, state.cat, state.path, state.openOnly, state.savedOnly, state.sort]);
+  if (now !== lastFilter) { lastFilter = now; showAll = false; }   // new filters start from the top again
+  const cut = !showAll && shown.length > FIRST + 6;
+  $("moreWrap").hidden = !cut;
+  if (cut) $("moreBtn").textContent = tr("more", { n: shown.length - FIRST });
   if (!shown.length) {
     list.innerHTML = `<div class="empty"><b>${tr(state.savedOnly && !saved.size ? "empty.nosaved" : "empty.none")}</b>` +
       tr(state.savedOnly && !saved.size ? "empty.tipsaved" : "empty.tip") +
@@ -1973,14 +2026,39 @@ function render(still) {
     $("reset").onclick = reset;
     return;
   }
-  list.innerHTML = shown.map(cardHTML).join("");
+  list.innerHTML = (cut ? shown.slice(0, FIRST) : shown).map(cardHTML).join("");
   bindStars(list);
+}
+$("moreBtn").onclick = () => { showAll = true; render(true); const c = $("list").children[FIRST]; if (c) { c.tabIndex = -1; c.focus({ preventScroll: true }); } };
+// "Saved" in the menu, once something is saved
+function savedNav() { const a = $("navSaved"); a.hidden = !saved.size; a.setAttribute("aria-label", tr("f.saved", { n: saved.size }).replace("★ ", "")); a.innerHTML = `<span class="w">${esc(tr("f.saved", { n: saved.size }))}</span><span class="s">★ ${saved.size}</span>`; }
+$("navSaved").addEventListener("click", e => {
+  e.preventDefault(); e.stopPropagation(); reset(); state.savedOnly = true; render(); closeMenu(); goView("find");
+});
+
+// Every listing has its own link: /find?listing=<name>. Used by Share and "Report a problem".
+const slugOf = l => (l.org + " " + l.title).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const listingLink = l => `https://tricitiesvolunteer.ca/${isTri(l) ? "find" : "beyond"}?listing=${slugOf(l)}`;
+const mailTo = (subject, body) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const reportLink = l => mailTo(`Problem with a listing: ${l.title} (${l.org})`, `What's wrong?\n\n\n\nListing: ${listingLink(l)}`);
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".share"); if (!b) return;
+  const l = LISTINGS.find(x => slugOf(x) === b.dataset.s), url = listingLink(l);
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ title: `${l.title} – ${l.org}`, url }); } catch (err) {} return; }
+  try { await navigator.clipboard.writeText(url); toast(tr("toast.link")); } catch (err) { prompt(tr("card.share"), url); }
+});
+function openLinked() {   // someone opened a shared link: scroll to that card and outline it
+  const want = new URLSearchParams(location.search).get("listing"), l = want && LISTINGS.find(x => slugOf(x) === want);
+  if (!l) return;
+  if (isTri(l)) { showAll = true; render(true); }
+  const show = () => { const c = document.querySelector(`#${isTri(l) ? "find" : "beyond"} [data-l="${want}"]`); if (c) { c.classList.add("linked"); c.scrollIntoView({ block: "center", behavior: "instant" }); } };
+  setTimeout(show, 100); if (document.fonts) document.fonts.ready.then(() => setTimeout(show, 150));   // again once the fonts settle
 }
 
 function cardHTML(l, i) {
   const id = idOf(l), on = saved.has(id), k = CATS[l.category];
   return `
-  <article class="card${l.status === "paused" ? " is-paused" : ""}" style="--c:${k.c};--cs:${k.cs};animation-delay:${Math.min(i, 12) * 25}ms">
+  <article data-l="${slugOf(l)}" class="card${l.status === "paused" ? " is-paused" : ""}" style="--c:${k.c};--cs:${k.cs};animation-delay:${Math.min(i, 12) * 25}ms">
     <div class="card-top">
       <span class="ico">${icon(l.category)}</span>
       <span class="cat">${esc(catName(l.category))}</span>
@@ -2002,6 +2080,7 @@ function cardHTML(l, i) {
         <a class="go" href="${esc(l.url)}" target="_blank" rel="noopener">${tr(l.status === "paused" ? "card.details" : "card.go")} ${ARROW}</a>
         <span class="checked">${CHECK}${tr("card.checked")} ${fmtDate(l.checked)}
       </div>
+      <div class="mini"><button type="button" class="share" data-s="${slugOf(l)}">${tr("card.share")}</button><a href="${esc(reportLink(l))}">${tr("card.report")}</a></div>
     </div>
   </article>`;
 }
@@ -2013,7 +2092,7 @@ function bindStars(root) {
       const r = b.getBoundingClientRect(), adding = !saved.has(id);
       if (adding) { saved.add(id); toast(tr("toast.saved")); burst(r.left + r.width / 2, r.top + r.height / 2); } else { saved.delete(id); toast(tr("toast.removed")); }
       persist();
-      $("savedOnly").textContent = tr("f.saved", { n: saved.size });
+      $("savedOnly").textContent = tr("f.saved", { n: saved.size }); savedNav();
       if (state.savedOnly && !adding) { render(true); return; }   // the card has to leave the list; don't replay the entrance
       // Otherwise update the star in place, so the page doesn't rebuild and flash
       document.querySelectorAll(".star").forEach(x => {
@@ -2029,20 +2108,31 @@ function bindStars(root) {
 }
 
 // "Nearby cities" page: same cards, grouped by city
+const farMatch = l => textMatch(l) && (state.cat === "All" || inCat(l, state.cat)) && (!state.path || (l.paths || []).includes(state.path)) && !(state.age && l.minAge && state.age < l.minAge);
 function renderBeyond() {
-  const groups = BEYOND_CITIES.map(c => [c, sorted(BEYOND.filter(l => l.city === c))]).filter(g => g[1].length);
+  $("bCat").innerHTML = ["All", ...CAT_NAMES].map(c => `<option value="${esc(c)}"${c === state.cat ? " selected" : ""}>${esc(catName(c))}</option>`).join("");
+  if (document.activeElement !== $("bAge")) $("bAge").value = state.age || "";
+  $("bClear").hidden = !(state.q || state.path || state.age || state.cat !== "All");
+  $("bExtra").hidden = !(state.q || state.path);   // a search or career path carried over from the other pages
+  $("bExtra").textContent = (state.q ? `“${state.q}”` : state.path ? tr("path.chip", { t: tr("path." + state.path + ".t") }) : "") + "  ✕";
+  const groups = BEYOND_CITIES.map(c => [c, sorted(BEYOND.filter(l => l.city === c && farMatch(l)))]).filter(g => g[1].length);
   $("beyondJump").innerHTML = groups.map(([c, ls]) =>
     `<button class="chip" type="button" data-to="${esc(slug(c))}">${esc(c)} <small>${ls.length}</small></button>`).join("");
   $("beyondJump").querySelectorAll("button").forEach(b => b.onclick = () =>
     document.getElementById("b-" + b.dataset.to).scrollIntoView({ behavior: "smooth", block: "start" }));
   $("beyondList").innerHTML = groups.map(([c, ls]) =>
-    `<div class="bgroup" id="b-${esc(slug(c))}"><h3 class="bcity">${PIN}${esc(c)} <small>${ls.length}</small></h3><div class="grid">${ls.map(cardHTML).join("")}</div></div>`).join("");
+    `<div class="bgroup" id="b-${esc(slug(c))}"><h2 class="bcity">${PIN}${esc(c)} <small>${ls.length}</small></h2><div class="grid">${ls.map(cardHTML).join("")}</div></div>`).join("");
+  if (!groups.length) $("beyondList").innerHTML = `<div class="empty"><b>${tr("empty.none")}</b>${tr("empty.tip")}</div>`;
   bindStars($("beyondList"));
 }
+const setAge = v => { const n = parseInt(v, 10); state.age = Number.isFinite(n) && n >= 5 && n <= 25 ? n : null; };
+$("bCat").onchange = e => { state.cat = e.target.value; state.tile = false; syncChips(); tiles(); render(true); };
+$("bAge").addEventListener("input", e => { setAge(e.target.value); $("age").value = state.age || ""; render(true); });
+$("bExtra").onclick = () => { if (state.q) { state.q = ""; $("q").value = ""; } else { state.path = null; paths(); } render(true); };
 const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, "-");
 
 function reset() {
-  Object.assign(state, { q: "", age: null, city: "All", cat: "All", path: null, openOnly: false, savedOnly: false, focus: false });
+  Object.assign(state, { q: "", age: null, city: "All", cat: "All", path: null, openOnly: false, savedOnly: false, focus: false, tile: false });
   paths();
   $("q").value = ""; $("age").value = "";
   $("openOnly").setAttribute("aria-pressed", "false");
@@ -2051,7 +2141,8 @@ function reset() {
 
 // Filters
 $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
-$("age").addEventListener("input", e => { const n = parseInt(e.target.value, 10); state.age = Number.isFinite(n) && n >= 5 && n <= 25 ? n : null; render(); });
+$("age").addEventListener("input", e => { setAge(e.target.value); render(); });
+$("clearAll").onclick = $("bClear").onclick = reset;
 $("openOnly").onclick = e => { state.openOnly = !state.openOnly; e.currentTarget.setAttribute("aria-pressed", state.openOnly); render(); };
 $("savedOnly").onclick = () => { state.savedOnly = !state.savedOnly; render(); };
 $("sort").onchange = e => { state.sort = e.target.value; render(); };
@@ -2069,7 +2160,8 @@ Minimum age: ${v("sAge") || "not sure"}
 Link: ${v("sUrl") || "none"}
 What volunteers do: ${v("sDesc") || "-"}`;
   $("sOut").textContent = text; $("sOut").style.display = "block";
-  $("sCopy").style.display = "inline-flex";
+  $("sCopy").style.display = $("sMail").style.display = "inline-flex";
+  $("sMail").href = mailTo("New listing suggestion: " + v("sOrg"), text);
   $("sNote").textContent = tr("sug.note", { email: CONTACT_EMAIL });
 });
 $("sCopy").onclick = async () => {
@@ -2133,10 +2225,11 @@ if (CLEAN) {
     e.preventDefault();
     goView(m[1] || "home");
   });
-  window.addEventListener("popstate", route);
+  window.addEventListener("popstate", () => route(true, true));
 }
-function route(animate = true) {
+function route(animate = true, back = false) {
   const h = currentKey();
+  $("nf").hidden = VIEW_OF[h] !== undefined;
   const v = VIEW_OF[h] || "home";
   const cp = CITY_PAGE[h] || null, ap = AGE_PAGE[h] || null;
   if (cp || ap) {
@@ -2147,7 +2240,9 @@ function route(animate = true) {
     state.city = "All"; state.age = null; $("age").value = ""; cityPage = null; agePage = null; syncChips(); render();
   } else { cityPage = null; agePage = null; }
   document.title = cp ? PAGE_TITLES.city(cp) : ap ? PAGE_TITLES.age(ap) : PAGE_TITLES[v] || PAGE_TITLES.home;
-  if (v === "find" && !fromTile && state.focus) { state.focus = false; render(); }
+  // Choosing "Opportunities" from the menu after tapping a topic shows everything, not just that topic
+  if (v === "find" && !fromTile && !back && state.tile) { state.cat = "All"; state.tile = false; state.focus = false; syncChips(); tiles(); render(); }
+  else if (v === "find" && !fromTile && !back && state.focus) { state.focus = false; render(); }
   fromTile = false;
   document.querySelectorAll("[data-view]").forEach(el => {
     const show = el.dataset.view === v;
@@ -2181,8 +2276,8 @@ function track(v) {
   send();
 }
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-window.addEventListener("hashchange", route);
-window.addEventListener("load", () => route(false));
+window.addEventListener("hashchange", () => route());
+window.addEventListener("load", () => { if (!fromTile && !state.tile) route(false, true); openLinked(); });
 $("backHome").onclick = () => { backToTiles = true; goView("home"); };
 $("allOpps").onclick = () => { state.cat = "All"; state.focus = false; syncChips(); tiles(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("moreFilters").onclick = () => {
