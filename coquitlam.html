@@ -582,6 +582,11 @@
 
   .mini { display: flex; gap: 18px; margin: -2px 0 -6px; }
   .mini button, .mini a { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+  .mini .share.copied, .mini .share.copied:hover { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px 6px 9px; border-radius: 999px; background: var(--green); color: var(--card); font-weight: 600; text-decoration: none; white-space: nowrap; animation: copied .28s cubic-bezier(.23,1,.32,1); }
+  .mini .share svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .mini .share path { stroke-dasharray: 1; animation: check .32s .1s cubic-bezier(.23,1,.32,1) both; }
+  @keyframes copied { from { transform: scale(.92); } } @keyframes check { from { stroke-dashoffset: 1; opacity: 0; } }
+  .mini { align-items: center; min-height: 36px; }
   .mini button:hover, .mini a:hover { color: var(--ink); text-decoration-color: currentColor; }
   .card.linked { outline: 3px solid var(--sun); outline-offset: 3px; }
   .more-wrap { text-align: center; margin: 26px 0 0; } .more-wrap[hidden] { display: none; }
@@ -2291,6 +2296,14 @@ $("navSaved").addEventListener("click", e => {
   e.preventDefault(); e.stopPropagation(); reset(); state.savedOnly = true; render(); closeMenu(); goView("find");
 });
 
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (err) {}
+  const was = document.activeElement, t = document.createElement("textarea"); let ok = false;   // some browsers block the newer way
+  t.value = text; t.style.cssText = "position:fixed;top:0;opacity:0"; document.body.append(t); t.select();
+  try { ok = document.execCommand("copy"); } catch (err) {}
+  t.remove(); if (was) was.focus({ preventScroll: true });
+  return ok;
+}
 // Every listing has its own link: /find?listing=<name>. Used by Share and "Report a problem".
 const slugOf = l => (l.org + " " + l.title).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const listingLink = l => `https://tricitiesvolunteer.ca/${isTri(l) ? "find" : "beyond"}?listing=${slugOf(l)}`;
@@ -2300,7 +2313,11 @@ document.addEventListener("click", async e => {
   const b = e.target.closest(".share"); if (!b) return;
   const l = LISTINGS.find(x => slugOf(x) === b.dataset.s), url = listingLink(l);
   if (navigator.share && matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ title: `${l.title} – ${l.org}`, url }); } catch (err) {} return; }
-  try { await navigator.clipboard.writeText(url); toast(tr("toast.link")); } catch (err) { prompt(tr("card.share"), url); }
+  if (!(await copyText(url))) { prompt(tr("card.share"), url); return; }
+  toast(tr("toast.link"));
+  // The button itself says so too, right where you tapped
+  clearTimeout(b._h); b.classList.add("copied"); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>${tr("toast.link")}`;
+  b._h = setTimeout(() => { b.classList.remove("copied"); b.textContent = tr("card.share"); }, 2500);
 });
 function openLinked() {   // someone opened a shared link: scroll to that card and outline it
   const want = new URLSearchParams(location.search).get("listing"), l = want && LISTINGS.find(x => slugOf(x) === want);
