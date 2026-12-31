@@ -63,7 +63,7 @@
 <meta name="twitter:image:alt" content="Find your volunteer spot in the Tri-Cities">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <noscript><style>.stats { display: none !important; }</style></noscript>
 <script>document.documentElement.classList.add("js", "first");</script>
 <style>
@@ -104,7 +104,7 @@
   * { box-sizing: border-box; }
   html, body { overflow-x: clip; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: "Inter", "Vazirmatn", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font-family: "Bricolage Grotesque", "Vazirmatn", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
   button { font: inherit; color: inherit; }
   a { color: var(--green); }
   h1, h2, h3 { font-family: "Bricolage Grotesque", "Vazirmatn", sans-serif; letter-spacing: -0.02em; }
@@ -136,7 +136,7 @@
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); margin-inline-end: auto; }
   .brand svg { width: 34px; height: 34px; flex: none; }
   .brand span { font-family: "Bricolage Grotesque", "Vazirmatn", sans-serif; font-weight: 800; font-size: 17px; line-height: 1.05; letter-spacing: -0.01em; }
-  .brand small { display: block; font-family: "Inter", "Vazirmatn", sans-serif; font-weight: 600; font-size: 11px; color: var(--muted); letter-spacing: .02em; }
+  .brand small { display: block; font-family: "Bricolage Grotesque", "Vazirmatn", sans-serif; font-weight: 600; font-size: 11px; color: var(--muted); letter-spacing: .02em; }
   .navlinks { display: flex; gap: 4px; }
   .navlinks a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14.5px; padding: 8px 12px; border-radius: 999px; transition: background .15s, color .15s; }
   .navlinks a:hover { color: var(--ink); background: var(--bg-2); }
@@ -645,7 +645,7 @@
   #sheet { display: none; }
   @media print {
     body:has(#sheet table) > *:not(#sheet) { display: none !important; }
-    #sheet { display: block; color: #000; background: #fff; font-family: "Inter", "Vazirmatn", system-ui, sans-serif; }
+    #sheet { display: block; color: #000; background: #fff; font-family: "Bricolage Grotesque", "Vazirmatn", system-ui, sans-serif; }
     body:has(#sheet table) { background: #fff; }
     #sheet h1 { font-size: 24px; max-width: none; } #sheet .who { font-size: 16px; margin: 4px 0 16px; } #sheet .sum { font-weight: 700; font-size: 16px; }
     #sheet table { width: 100%; border-collapse: collapse; font-size: 12px; } #sheet th, #sheet td { border: 1px solid #888; padding: 8px 6px; text-align: start; vertical-align: top; } #sheet .sig { width: 22%; height: 34px; } #sheet tr { break-inside: avoid; }
@@ -721,6 +721,75 @@
     -webkit-mask-image: linear-gradient(270deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); }
   @media (max-width: 640px) { [dir="rtl"] .path { padding: 10px 10px 10px 16px; } }
   @media (max-width: 480px) { [dir="rtl"] .step { padding: 0 56px 0 0; } }
+
+/* =====================================================================
+   Mixed theme: the original colours, mountains and sun, on white, with fewer boxes
+   ===================================================================== */
+:root { --bg: #ffffff; --bg-2: #edf4ee; --card: #ffffff; --field: #ffffff; --line: #d5dfd7; --pick: #cdebd6; --on-pick: #11442c; --go: #1a6e41; --shadow: none; --radius: 12px; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f1613; --bg-2: #1d2823; --card: #0f1613; --field: #17201c; --line: #2c3a33; --pick: #1f5a3e; --on-pick: #e4f7ea; --go: #7fd6a4; } }
+body { font-size: 16.5px; line-height: 1.55; } h1, h2, h3 { text-wrap: balance; } .blob, .eyebrow { display: none; }
+.btn { border-radius: 12px; } .btn:hover { transform: none; } .btn.ghost { border: 1.5px solid var(--line); }
+input[type="search"], input[type="number"], input[type="text"], input[type="url"], input[type="date"], select, textarea { border: 1.5px solid var(--line); border-radius: 10px; }
+.lbl { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.navlinks a, .navlinks.pilled .navpill { border-radius: 9px; } .navlinks.pilled .navpill { background: var(--bg-2); } .navlinks a.on { background: var(--bg-2); } .navlinks.pilled a.on { background: none; }
+.lang-btn { border-radius: 10px; } .topbar { border-bottom: 0; }
+
+/* Home: a sentence you fill in, over the mountains */
+.hero { background: linear-gradient(180deg, #ffffff 0%, #e9f4f1 55%, #d3e9ea 100%); } @media (prefers-color-scheme: dark) { html .hero { background: linear-gradient(180deg, var(--bg) 0%, #14231f 60%, #193034 100%); } }
+.hero h1 { font-size: 18px; font-weight: 600; letter-spacing: 0; line-height: 1.4; margin: 0; color: var(--muted); }
+.say { font-family: "Bricolage Grotesque", "Vazirmatn", sans-serif; font-size: clamp(34px, 5vw, 58px); font-weight: 700; line-height: 1.24; letter-spacing: -.03em; margin: 0; text-wrap: pretty; }
+.blank { --b: var(--pick); position: relative; display: inline; color: var(--on-pick); padding: 0 .16em; background: linear-gradient(var(--b) 0 0) 0 56% / 100% 1.06em no-repeat; border-radius: .16em; white-space: nowrap; }
+.blank svg { width: .36em; height: .36em; margin-inline-start: .14em; vertical-align: .1em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.blank select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 18px; padding: 0; border: 0; } .blank:hover { --b: #b5e0c2; } @media (prefers-color-scheme: dark) { .blank:hover { --b: #2a7450; } } .blank:focus-within { outline: 3px solid var(--green); outline-offset: 1px; }
+.say-go { display: grid; gap: 14px; justify-items: start; margin-top: 26px; } .say-go .btn { font-size: 18px; padding: 15px 22px; gap: 12px; } .say-go .btn b { font-variant-numeric: tabular-nums; opacity: .8; }
+.stats { background: none; box-shadow: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; border-radius: 0; } .stat { flex: none; padding: 0; text-align: start; } .stat + .stat::before, .stat:last-child { display: none; } .stat b { display: inline; font-size: 15.5px; } .stat span { display: inline; font-size: 15.5px; margin-inline-start: .3em; }
+@media (min-width: 960px) { .hero-inner { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 72px; padding-top: 64px; } .route { grid-column: 2; } .hero-inner > h1, #sayForm { grid-column: 1; } }
+@media (max-width: 640px) { .say-go .btn { width: 100%; justify-content: space-between; } .say-go { justify-items: stretch; } }
+
+.tile:hover { background: none; } .tile:hover .ico { transform: none; } .tl:hover { transform: none; } .tl:hover b { text-decoration: underline; }
+
+/* Filters, without the box */
+.finder, .suggest { background: none; border: 0; border-radius: 0; padding: 0; } .page-head { margin-bottom: 34px; }
+.chips { gap: 4px; margin-inline-start: -10px; } .chip, .toggles select { border: 0; border-radius: 9px; background: none; font-size: 16px; font-weight: 500; padding: 6px 10px; min-height: 36px; }
+.chip:hover { background: var(--bg-2); } .chip[aria-pressed="true"] { background: var(--pick); color: var(--on-pick); font-weight: 600; } .chip.active-path { background: var(--pick); color: var(--on-pick); }
+@media (min-width: 760px) { .finder:not(.h-form) > div:not(.row) { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; } .finder:not(.h-form) { gap: 14px; } .finder:not(.h-form) > div:not(.row) .lbl { margin: 0; } }
+.toolbar { margin: 42px 0 12px; } .count { font-family: "Bricolage Grotesque", "Vazirmatn", sans-serif; font-size: 23px; font-weight: 700; letter-spacing: -.02em; } .focus-bar { margin-inline-start: -10px; }
+
+/* Listings: rows you can scan */
+.grid { display: block; border-top: 2px solid var(--ink); } .card, .card:hover { transform: none; box-shadow: none; }
+.card { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) 176px; gap: 0 40px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; padding: 26px 0 24px; overflow: visible; }
+.card .cat { color: var(--c); font-weight: 600; font-size: 15px; margin-bottom: 4px; } @media (prefers-color-scheme: dark) { .card .cat { color: color-mix(in srgb, var(--c) 45%, #fff); } }
+.card h3 { font-size: 24px; line-height: 1.15; } .org { font-size: 16px; margin: 3px 0 0; } .card p { font-size: 16.5px; margin: 10px 0 0; max-width: 60ch; }
+.facts { margin: 27px 0 0; padding: 0; list-style: none; font-size: 15.5px; line-height: 1.45; display: grid; gap: 5px; align-content: start; } .facts .st { font-weight: 600; } .facts .st::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); margin-inline-end: 8px; } .facts .st.open { color: var(--go); } .facts .st.open::before { background: var(--go); border-color: var(--go); } .facts .w { color: var(--muted); } .soon { border-radius: 7px; }
+.act { display: grid; gap: 10px; align-content: start; justify-items: start; padding-top: 27px; } .go, .go:hover { background: var(--green); color: #fff; border-radius: 10px; font-size: 15.5px; padding: 11px 16px; } .go:hover { background: var(--green-2); } @media (prefers-color-scheme: dark) { .go, .go:hover { color: #0f1613; } }
+.star { background: var(--bg-2); border-radius: 10px; width: 40px; height: 40px; } .mini { margin: 0; padding: 0; border: 0; display: flex; gap: 14px; } .checked { font-size: 13.5px; }
+details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } details.how summary::before { display: none; } details.how summary { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); } details.how div { max-width: 60ch; margin-top: 0; }
+.pausemsg { background: none; border: 0; padding: 0; margin-top: 10px; font-size: 15.5px; } .empty { background: none; border: 0; text-align: start; padding: 36px 0; }
+@media (max-width: 900px) { .card { grid-template-columns: 1fr; gap: 14px; padding: 24px 0 22px; } .facts, .act { margin: 0; padding: 0; } .facts { grid-template-columns: 1fr 1fr; gap: 5px 16px; } .facts li:has(.soon), .facts .w { grid-column: 1 / -1; } .act { grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; } }
+.card.linked { outline: 0; box-shadow: inset 5px 0 var(--sun); padding-inline-start: 20px; } [dir="rtl"] .card.linked { box-shadow: inset -5px 0 var(--sun); }
+.more-wrap { text-align: start; margin-top: 24px; }
+
+/* Your future, steps, hours: same ideas, no boxes or side stripes */
+#future { --band: var(--bg); padding-top: 56px; } .paths { gap: 6px 26px; } .path, .path:hover { border: 0; border-radius: 10px; background: none; padding: 8px 12px 8px 8px; margin-inline-start: -8px; transform: none; box-shadow: none; } .path:hover { background: var(--bg-2); } .path .ico, .path[aria-pressed="true"] .ico { background: none; width: 30px; height: 30px; } .path .ico svg { width: 26px; height: 26px; } .path b { font-size: 19px; } .path .n { background: none; min-width: 0; padding: 0; color: var(--muted); font-size: 14px; } .path[aria-pressed="true"] { background: var(--pick); } .path[aria-pressed="true"] b, .path[aria-pressed="true"] .n, .path[aria-pressed="true"] .ico { color: var(--on-pick); }
+.path-panel { border: 0; border-top: 2px solid var(--ink); border-radius: 0; background: none; padding: 26px 0 0; } .pp-grid { gap: 32px; } .pp-grid div { background: none; border-radius: 0; padding: 0; } .pp-grid b { text-transform: none; letter-spacing: 0; font-size: 16.5px; } .path-panel .btn { background: var(--green); } @media (prefers-color-scheme: dark) { .path-panel .btn { color: #0f1613; } .path .ico { color: color-mix(in srgb, var(--c) 45%, #fff); } }
+.step:hover { transform: none; box-shadow: none; } .step .step-link { display: block; margin-top: 8px; } .h-form { gap: 16px 20px; } .suggest { border-top: 2px solid var(--ink); padding-top: 28px; }
+.brand small { font-family: inherit; }
+
+@media (prefers-reduced-motion: no-preference) { .blank span { display: inline-block; } .blank.set span { animation: setin .28s cubic-bezier(.23,1,.32,1); } @keyframes setin { from { transform: translateY(.35em); opacity: 0; } } }
+.stop small { white-space: nowrap; } .stop .go-arrow { display: none; } .hero-inner { grid-template-columns: minmax(0, 1fr); } @media (min-width: 960px) { .hero-inner { grid-template-columns: minmax(0, 1fr) 310px; } } @media (max-width: 359px) { .stop b { font-size: 17px; } }
+.faq details { padding: 0; } .faq summary { padding-top: 16px; padding-bottom: 16px; } .faq details p { padding-bottom: 4px; }
+.tl .d { text-transform: none; letter-spacing: 0; font-size: 15px; }
+@media (prefers-color-scheme: dark) { html .path-panel .pp-grid b { color: color-mix(in srgb, var(--c) 45%, #fff); } }
+
+.cityword { display: inline-block; }
+
+/* Filters: quiet labels, options that look tappable, one clearly picked */
+.finder:not(.h-form) .lbl { color: var(--muted); font-weight: 500; } .finder .chips { gap: 8px; margin: 0; }
+.finder .chip, .toolbar .chip, .toolbar select, .beyond-jump .chip { background: var(--chip); border: 1.5px solid var(--chip-line); font-weight: 500; } .finder .chip:hover, .toolbar .chip:hover { background: var(--chip); border-color: var(--green); }
+:root { --chip: #f4f8f5; --chip-line: #cbd8cf; } @media (prefers-color-scheme: dark) { :root { --chip: #1c2722; --chip-line: #3b4c43; } }
+.finder .chip[aria-pressed="true"], .toolbar .chip[aria-pressed="true"], .toolbar .chip.active-path { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; } @media (prefers-color-scheme: dark) { .finder .chip[aria-pressed="true"], .toolbar .chip[aria-pressed="true"], .toolbar .chip.active-path { color: #0f1613; } }
+#cats .chip { display: inline-flex; align-items: center; gap: 7px; } #cats .chip svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } @media (prefers-color-scheme: dark) { #cats .chip svg { stroke: color-mix(in srgb, var(--c) 45%, #fff); } } #cats .chip[aria-pressed="true"] svg { stroke: currentColor; }
+.finder:not(.h-form) { gap: 18px; } .toggles { gap: 8px; }
 </style>
 <script data-goatcounter="https://tricitiesvolunteer.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Teen volunteer opportunities near the Tri-Cities","url":"https://tricitiesvolunteer.ca/beyond","numberOfItems":32,"itemListElement":[{"@type":"ListItem","position":1,"name":"Wildlife hospital volunteer – Wildlife Rescue Association of BC","url":"https://www.wildliferescue.ca/get-involved/volunteer"},{"@type":"ListItem","position":2,"name":"Junior Instructor – Geering Up (UBC Engineering)","url":"https://geeringup.apsc.ubc.ca/join-us/general-information/volunteering/"},{"@type":"ListItem","position":3,"name":"STEM Leadership Program – Geering Up (UBC Engineering)","url":"https://geeringup.apsc.ubc.ca/join-us/general-information/volunteering/"},{"@type":"ListItem","position":4,"name":"Summer Academy volunteer – Science Alive (SFU)","url":"https://sciencealive.ca/volunteer-with-us"},{"@type":"ListItem","position":5,"name":"Core volunteer – Science World","url":"https://www.scienceworld.ca/volunteer/"},{"@type":"ListItem","position":6,"name":"Junior medical volunteer – Odyssey Medical","url":"https://odysseymedical.ca/crew/whoisodysseycrew/"},{"@type":"ListItem","position":7,"name":"Volunteer Youth Program – Fraser River Discovery Centre","url":"https://fraserriverdiscovery.org/becomeavolunteer/"},{"@type":"ListItem","position":8,"name":"Museum volunteer – Burnaby Village Museum","url":"https://burnabyvillagemuseum.ca/EN/main/support/volunteers.html"},{"@type":"ListItem","position":9,"name":"Youth centre volunteer – City of Burnaby Youth Services","url":"https://app.betterimpact.com/PublicOrganization/1be816d4-d817-4b59-bbdb-aba2e978c186/1"},{"@type":"ListItem","position":10,"name":"Summer camp volunteer – SFU Camps","url":"https://www.sfu.ca/camps/opportunities/volunteer-opportunities.html"},{"@type":"ListItem","position":11,"name":"Warehouse & program pack volunteer – Greater Vancouver Food Bank","url":"https://foodbank.bc.ca/volunteer/individual-volunteers/"},{"@type":"ListItem","position":12,"name":"Reading Buddies – New Westminster Public Library","url":"https://nwpl.ca/teens"},{"@type":"ListItem","position":13,"name":"Parks & recreation volunteer – City of New Westminster","url":"https://newwestcity.ca/parks-and-recreation/volunteering"},{"@type":"ListItem","position":14,"name":"Patient & family volunteer – BC Children's Hospital","url":"https://app.betterimpact.com/PublicOrganization/77a715dc-d284-4b7b-8590-6782245d8250/1"},{"@type":"ListItem","position":15,"name":"EcoSteward & Nature House volunteer – Stanley Park Ecology","url":"https://stanleyparkecology.ca/?p=58040"},{"@type":"ListItem","position":16,"name":"Summer camp assistant – VanDusen Botanical Garden","url":"https://app.betterimpact.com/PublicOrganization/5757625f-27eb-4d6c-9df5-ff3182c978da/Activity/d3cfedc9-1393-4cbd-a7bf-04a793bc0ab8/1"},{"@type":"ListItem","position":17,"name":"YouthToSea leadership program – Ocean Wise","url":"https://ocean.org/action/youthtosea-be-a-leader"},{"@type":"ListItem","position":18,"name":"Reading Buddies – Vancouver Public Library","url":"https://www.vpl.ca/programs/reading-buddies-teens"},{"@type":"ListItem","position":19,"name":"Teen library volunteer – North Vancouver City Library","url":"https://www.nvcl.ca/teen-volunteer-registration"},{"@type":"ListItem","position":20,"name":"Teen Ambassadors – Richmond Public Library","url":"https://www.yourlibrary.ca/teens/teen-ambassadors/"},{"@type":"ListItem","position":21,"name":"Raptor rehab volunteer – OWL Rehabilitation Society","url":"https://www.owlrehab.org/"},{"@type":"ListItem","position":22,"name":"Reading Buddies – Surrey Libraries","url":"https://surreylibraries.ca/reading-buddies"},{"@type":"ListItem","position":23,"name":"Peer & special events volunteer – Canuck Place Children's Hospice","url":"https://www.canuckplace.org/resource-hub/interested-in-volunteering-at-canuck-place/"},{"@type":"ListItem","position":24,"name":"Art class & summer art days volunteer – Burnaby Art Gallery","url":"https://app.betterimpact.com/PublicOrganization/3d127d9a-738d-413f-9ae1-37b7f9f2ce4c/1"},{"@type":"ListItem","position":25,"name":"VGH Youth Leadership Program – VGH & UBC Hospital Foundation","url":"https://vghfoundation.ca/giving/youth-leadership/"},{"@type":"ListItem","position":26,"name":"Ecology Centre volunteer – Lynn Canyon Ecology Centre","url":"https://ecologycentre.ca/volunteer/"},{"@type":"ListItem","position":27,"name":"Summer soccer camp volunteer – Royal Soccer Club","url":"https://royalsoccer.com"},{"@type":"ListItem","position":28,"name":"Peer Leader – CTS Youth Society","url":"https://www.ctsyouthsociety.com/"},{"@type":"ListItem","position":29,"name":"Donor centre volunteer – Canadian Blood Services","url":"https://www.blood.ca"},{"@type":"ListItem","position":30,"name":"Stewardship events: invasive pulls & planting – Invasive Species Council of Metro Vancouver","url":"https://iscmv.ca/about-us/our-work/burnaby-stewardship/"},{"@type":"ListItem","position":31,"name":"Festival volunteer – Vancouver International Children's Festival","url":"https://app.betterimpact.com/Application?OrganizationGuid=fc7ac456-0bb1-42b0-9869-194498a46166&ApplicationFormNumber=1"},{"@type":"ListItem","position":32,"name":"Online or in-person mentor – Learning Buddies Network","url":"https://www.learningbuddiesnetwork.com/mentor-application-form"}]}</script>
@@ -754,15 +823,10 @@
   <div class="blob a" aria-hidden="true"></div><div class="blob b" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <p class="nf" id="nf" role="status" data-i="nf" hidden>That page doesn't exist, so here's the home page instead.</p>
-    <h1 id="heroH1">Find your<br><em class="rot"><span id="rotWord">volunteer spot</span></em><br>in the <span style="white-space:nowrap">Tri-Cities.</span></h1>
-    <p class="lede" data-i="hero.lede">Volunteer spots for teens at libraries, city programs, arts centres, hatcheries and nonprofits, all in one place.</p>
-    <div class="hero-cta">
-      <a class="btn" href="/find">
-        <span data-i="hero.cta">Find opportunities</span>
-        <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="btn ghost" href="/guide" data-i="hero.cta2">New to volunteering?</a>
-    </div>
+    <h1 id="heroH1">Find your volunteer spot in the Tri-Cities.</h1>
+    <!-- The fill-in sentence is the search. The words you can change are filled in by heroText() -->
+    <form id="sayForm" action="/find"><p class="say" id="say">I'm <label class="blank" data-k="age"><span>15</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5l5 5 5-5"/></svg></label>. I want to help with <label class="blank" data-k="cat"><span>anything</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5l5 5 5-5"/></svg></label> in <label class="blank" data-k="city"><span>the Tri-Cities</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5l5 5 5-5"/></svg></label>.</p>
+      <div class="say-go"><button class="btn" type="submit"><span data-i="hero.cta">Find opportunities</span> <b id="sayN"></b></button><div class="stats" id="stats"></div></div></form>
     <!-- City shortcuts: one stop per city (filled in by the script) -->
     <div class="route" id="route"></div>
   </div>
@@ -788,7 +852,6 @@
 
 <main id="main" tabindex="-1">
   <div class="wrap">
-    <div class="stats" id="stats" data-view="home"></div>
 
     <section class="block reveal" aria-labelledby="h-cats" data-view="home">
       <div class="sec-head"><div><h2 id="h-cats" data-i="cats.h">What are you into?</h2><p data-i="cats.p">Tap a topic to jump straight to matching opportunities.</p></div></div>
@@ -2028,11 +2091,35 @@ function applyStatic() {
   if (linksReady) fixLinks();
 }
 function fitRot() { const w = $("rotWord"); if (w) w.parentElement.style.setProperty("--uw", w.offsetWidth + "px"); }
+const SAY = {
+  en: ["I'm {age}. I want to help with {cat} in {city}.", "anything", "the Tri-Cities", c => c.toLowerCase()],
+  zh: ["我{age}岁，想在{city}做{cat}方面的志愿者。", "任何", "三城区"], "zh-hant": ["我{age}歲，想在{city}做{cat}方面的義工。", "任何", "三聯市"],
+  ko: ["저는 {age}살이고, {city}에서 {cat} 봉사를 하고 싶어요.", "모든 분야", "트라이시티"], ja: ["{age}歳です。{city}で{cat}のボランティアがしたいです。", "何か", "トライシティーズ"],
+  es: ["Tengo {age} años. Quiero ayudar con {cat} en {city}.", "lo que sea", "Tri-Cities", c => c.toLowerCase()],
+  fr: ["J'ai {age} ans. Ce qui m'intéresse : {cat}, {city}.", "tout", "dans les Tri-Cities", c => c.toLowerCase(), c => "à " + c],
+  de: ["Ich bin {age}. Ich interessiere mich für {cat} in {city}.", "alles", "den Tri-Cities"], fa: ["{age} سال دارم. می‌خواهم در زمینهٔ {cat} در {city} داوطلب شوم.", "هر کاری", "Tri-Cities"] };
+const say = { age: 15, cat: "All", city: "All" };
+const sayHits = () => TRI_LIST.filter(l => (say.cat === "All" || inCat(l, say.cat)) && (say.city === "All" || l.city === say.city || l.city === "Tri-Cities wide") && !(l.minAge && say.age < l.minAge)).length;
 function heroText() {
-  const a = tr("hero.a"), b = tr("hero.b"); ROT = tr("hero.w").split("|"); rotI = 0;
-  $("heroH1").innerHTML = (a ? esc(a) + "<br>" : "") + `<em class="rot"><span id="rotWord">${esc(ROT[0])}</span></em>` + (b ? "<br>" + esc(b) : "");
-  requestAnimationFrame(fitRot);
+  ROT = []; $("heroH1").textContent = [tr("hero.a"), tr("hero.w").split("|")[0], tr("hero.b")].filter(Boolean).join(" ");
+  const [text, any, tri, low = c => c, at = c => c] = SAY[LANG] || SAY.en;
+  const opts = { age: [12, 13, 14, 15, 16, 17, 18].map(a => [a, a]), cat: [["All", any], ...CAT_NAMES.map(c => [c, low(catName(c))])], city: [["All", tri], ...["Port Moody", "Coquitlam", "Port Coquitlam"].map(c => [c, at(cityName(c))])] };
+  const name = { age: "find.age", cat: "find.interest", city: "find.city" };
+  $("say").innerHTML = esc(text).replace(/\{(\w+)\}/g, (_, k) => `<label class="blank" data-k="${k}"><span>${esc(String(opts[k].find(o => String(o[0]) === String(say[k]))[1]))}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5l5 5 5-5"/></svg><select aria-label="${esc(tr(name[k]))}">${opts[k].map(o => `<option value="${esc(String(o[0]))}"${String(o[0]) === String(say[k]) ? " selected" : ""}>${esc(String(o[1]))}</option>`).join("")}</select></label>`);
+  $("sayN").textContent = sayHits();
 }
+document.addEventListener("change", e => {
+  const b = e.target.closest(".blank"); if (!b) return;
+  say[b.dataset.k] = b.dataset.k === "age" ? +e.target.value : e.target.value;
+  b.querySelector("span").textContent = e.target.selectedOptions[0].textContent; b.classList.remove("set"); void b.offsetWidth; b.classList.add("set");
+  $("sayN").textContent = sayHits();
+});
+document.addEventListener("submit", e => {
+  if (e.target.id !== "sayForm") return; e.preventDefault(); reset();
+  state.age = say.age; $("age").value = say.age; state.cat = say.cat; state.city = say.city; fromTile = true; syncChips(); tiles(); render();
+  morph(say.cat !== "All" ? $("say").querySelector('[data-k="cat"] span') : e.target.querySelector(".btn span"));
+  goView("find");
+});
 function pickLang() {
   try { const q = new URLSearchParams(location.search).get("lang"); if (q && I18N[q]) { try { localStorage.setItem("tcvf-lang", q); } catch (e) {} return q; } } catch (e) {}
   try { const sv = localStorage.getItem("tcvf-lang"); if (sv && I18N[sv]) return sv; } catch (e) {}
@@ -2089,6 +2176,7 @@ function routeStops() {
     `<button class="stop" type="button" data-city="${c}"><b>${esc(cityName(c))}</b><small>${opps(n(c))}<span class="go-arrow" aria-hidden="true">→</span></small></button>`).join("") +
     `<button class="stop end" type="button" data-city=""><b>${tr("nav.beyond")}</b><small>${opps(BEYOND.length)}<span class="go-arrow" aria-hidden="true">→</span></small></button>`;
   $("route").querySelectorAll(".stop").forEach(b => b.onclick = () => {
+    morph(b.querySelector("b"));
     goView(b.dataset.city ? CITY_SLUG[b.dataset.city] : "beyond");
   });
 }
@@ -2171,6 +2259,7 @@ function chipRow(el, items, key, label) {
   items.forEach(v => {
     const b = document.createElement("button");
     b.className = "chip"; b.type = "button"; b.textContent = label(v);
+    if (CATS[v]) { b.style.setProperty("--c", CATS[v].c); b.insertAdjacentHTML("afterbegin", icon(v)); }   // topic icon in its own colour
     b.setAttribute("aria-pressed", state[key] === v);
     b.onclick = () => { state[key] = v; if (key === "cat") state.tile = false; syncChips(); render(); if (key === "cat") tiles(); };
     el.appendChild(b);
@@ -2265,7 +2354,7 @@ function render(still) {
   $("h-find").textContent = topic ? catName(state.cat) : tr("find.h");
   $("findSub").textContent = topic ? tr("find.topic", { d: tr("catd." + state.cat) }) : tr("find.sub");
   if (cityPage && state.city === cityPage && !topic) {
-    $("h-find").textContent = tr("city.h", { c: cityName(cityPage) });
+    $("h-find").innerHTML = esc(tr("city.h", { c: "\u0001" })).replace("\u0001", `<span class="cityword">${esc(cityName(cityPage))}</span>`);
     $("findSub").textContent = tr("city.p", { c: cityName(cityPage), n: cityCount(cityPage) });
   }
   if (agePage && state.age === agePage && state.city === "All" && !topic) {
@@ -2366,30 +2455,27 @@ function cardHTML(l, i) {
   const id = idOf(l), on = saved.has(id), k = CATS[l.category];
   return `
   <article data-l="${slugOf(l)}" class="card${l.status === "paused" ? " is-paused" : ""}" style="--c:${k.c};--cs:${k.cs}">
-    <div class="card-top">
-      <span class="ico">${icon(l.category)}</span>
-      <span class="cat">${esc(catName(l.category))}</span>
-      <button class="star" type="button" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${tr(on ? "star.remove" : "star.save")}: ${esc(l.title)}">${STAR}</button>
-    </div>
-    <div class="card-body">
+    <div class="what">
+      <div class="cat">${esc(catName(l.category))}</div>
       <h3 lang="en">${esc(l.title)}</h3>
       <div class="org" lang="en">${esc(l.org)}</div>
       <p lang="en">${esc(l.desc)}</p>
-      ${soonLabel(l)}
-      <div class="meta">
-        <span class="pill age ${l.minAge ? "" : "unknown"}" lang="en">${esc(l.who)}</span>
-        <span class="pill ${l.status}"><span class="dot"></span>${tr("status." + l.status)}</span>
-        <span class="pill city">${PIN}${esc(cityName(l.city))}</span>
-        ${l.time ? `<span class="pill city">${CLOCK}${l.time.map(x => esc(tr("time." + x))).join(" · ")}</span>` : ""}
-      </div>
-      ${l.status === "paused" ? `<div class="pausemsg">${PAUSE}<span><b>${tr("card.paused")}</b> ${l.pause ? `<span lang="en">${esc(l.pause)}</span>` : tr("card.back")}</span></div>` : ""}
-      ${l.when ? `<div class="when" lang="en">${esc(l.when)}</div>` : ""}
+      ${l.status === "paused" ? `<div class="pausemsg"><span><b>${tr("card.paused")}</b> ${l.pause ? `<span lang="en">${esc(l.pause)}</span>` : tr("card.back")}</span></div>` : ""}
       <details class="how"><summary>${tr("card.how")}</summary><div lang="en">${esc(l.how)}</div></details>
-      <div class="foot">
-        <a class="go" href="${esc(l.url)}" target="_blank" rel="noopener">${tr(l.status === "paused" ? "card.details" : "card.go")} ${ARROW}</a>
-        <span class="checked">${CHECK}${tr("card.checked")} ${fmtDate(l.checked)}
-      </div>
+    </div>
+    <ul class="facts">
+      ${soonLabel(l) ? `<li>${soonLabel(l)}</li>` : ""}
+      <li class="st ${l.status}">${tr("status." + l.status)}</li>
+      <li lang="en">${esc(l.who)}</li>
+      <li>${esc(cityName(l.city))}</li>
+      ${l.time ? `<li>${l.time.map(x => esc(tr("time." + x))).join(", ")}</li>` : ""}
+      ${l.when ? `<li class="w" lang="en">${esc(l.when)}</li>` : ""}
+    </ul>
+    <div class="act">
+      <a class="go" href="${esc(l.url)}" target="_blank" rel="noopener">${tr(l.status === "paused" ? "card.details" : "card.go")} ${ARROW}</a>
+      <button class="star" type="button" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${tr(on ? "star.remove" : "star.save")}: ${esc(l.title)}">${STAR}</button>
       <div class="mini"><button type="button" class="share" data-s="${slugOf(l)}">${tr("card.share")}</button><a href="${esc(reportLink(l))}">${tr("card.report")}</a></div>
+      <span class="checked">${tr("card.checked")} ${fmtDate(l.checked)}</span>
     </div>
   </article>`;
 }
@@ -2626,8 +2712,12 @@ if (CLEAN) {
 const ORDER = ["home", "find", "future", "beyond", "guide", "hours"];
 let viewNow = null, morphing = null;
 const morph = el => { morphing = el; };
+document.querySelectorAll(".next-link").forEach(a => a.addEventListener("click", e => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) morph(a.querySelector("b")); }, true));
 function route(animate = true, back = false) {
-  const v = VIEW_OF[currentKey()] || "home", from = viewNow, el = morphing; viewNow = v; morphing = null;
+  const v = VIEW_OF[currentKey()] || "home", from = viewNow; let el = morphing; viewNow = v; morphing = null;
+  // Going home from a city page: its name goes back to the list of cities
+  const cityBack = v === "home" && !el && (from === "find" ? cityPage : from === "beyond" ? "" : null);
+  if (cityBack || cityBack === "") { const w = from === "find" ? document.querySelector("#h-find .cityword") : $("h-beyond"); if (w && w.getBoundingClientRect().bottom > 60) el = w; }
   if (!animate || !from || from === v || CALM.matches || !document.startViewTransition || document.hidden) { showPage(animate, back); return; }
   const root = document.documentElement, fwd = ORDER.indexOf(v) >= ORDER.indexOf(from) ? 1 : -1;
   root.classList.remove("first");
@@ -2637,7 +2727,7 @@ function route(animate = true, back = false) {
   const vt = document.startViewTransition(() => {
     if (el) el.style.viewTransitionName = "";
     showPage(animate, back);
-    if (el) { to = v === "find" ? $("h-find") : [...document.querySelectorAll(".tile")].filter(t => t.dataset.cat === state.cat).map(t => t.querySelector("b"))[0]; if (to) to.style.viewTransitionName = "topic"; }
+    if (el) { to = v === "find" ? $("h-find").querySelector(".cityword") || $("h-find") : v !== "home" ? document.querySelector(`[data-view="${v}"] h1`) : typeof cityBack === "string" ? $("route").querySelector(`[data-city="${cityBack}"] b`) : [...document.querySelectorAll(".tile")].filter(t => t.dataset.cat === state.cat).map(t => t.querySelector("b"))[0]; if (to) to.style.viewTransitionName = "topic"; }
   });
   vt.ready.catch(() => {}); vt.finished.finally(() => { if (to) to.style.viewTransitionName = ""; });
 }
@@ -2767,15 +2857,6 @@ function motion() {
   };
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
 
-  // Gentle card tilt on desktop
-  if (window.matchMedia("(hover: hover)").matches) {
-    $("list").addEventListener("pointermove", e => {
-      const c = e.target.closest(".card"); if (!c) return;
-      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      c.style.transform = `translateY(-3px) rotateX(${-y * 4}deg) rotateY(${x * 4}deg)`;
-    });
-    $("list").addEventListener("pointerout", e => { const c = e.target.closest(".card"); if (c && !c.contains(e.relatedTarget)) c.style.transform = ""; });
-  }
 }
 
 // Little confetti burst when saving
