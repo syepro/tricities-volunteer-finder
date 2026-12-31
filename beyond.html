@@ -808,6 +808,14 @@ details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } detai
 .wrap, .say-menu, .toast { zoom: var(--z); }
 @media (min-width: 1360px) { .hero-inner { padding-top: 44px; padding-bottom: calc((19.2vw + 6px) / var(--z)); } section[id], .bgroup { scroll-margin-top: calc(80px * var(--z)); } }
 
+/* Phones: city, interest and time fold away under one button */
+.fold-btn { display: none; }
+@media (max-width: 640px) {
+  .fold-btn { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--chip-line); border-radius: 10px; background: var(--chip); font-weight: 600; text-align: start; cursor: pointer; }
+  .fold-btn b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--green); font-weight: 600; text-align: end; } .fold-btn svg { flex: none; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s cubic-bezier(.23,1,.32,1); }
+  .fold-btn[aria-expanded="true"] svg { transform: rotate(180deg); } .finder.folded .fold-btn ~ div { display: none; } .finder:not(.h-form) { gap: 14px; } .page-head { margin-bottom: 24px; } .toolbar { margin-top: 26px; }
+}
+
 .cityword { display: inline-block; }
 
 /* Filters: quiet labels, options that look tappable, one clearly picked */
@@ -938,7 +946,7 @@ details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } detai
         <button class="chip" type="button" id="allOpps" data-i="find.all">See all</button>
         <button class="chip" type="button" id="moreFilters" aria-controls="finder" aria-expanded="false" data-i="find.more">More filters</button>
       </div>
-      <div class="finder" id="finder">
+      <div class="finder folded" id="finder">
         <div class="row">
           <div>
             <label class="lbl" for="q" data-i="find.search">Search</label>
@@ -952,6 +960,8 @@ details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } detai
             <input id="age" type="number" min="5" max="25" inputmode="numeric" placeholder="e.g. 14" data-i-ph="find.agePh">
           </div>
         </div>
+        <!-- Phones only: the choices below fold away so the listings aren't pushed off the screen -->
+        <button class="fold-btn" type="button" id="foldBtn" aria-expanded="false" aria-controls="cities cats times"><span id="foldT">More filters</span><b id="foldPicked"></b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5l5 5 5-5"/></svg></button>
         <div><span class="lbl" data-i="find.city">City</span><div class="chips" id="cities"></div></div>
         <div><span class="lbl" data-i="find.interest">Interest</span><div class="chips" id="cats"></div></div>
         <div><span class="lbl" data-i="find.time">Time</span><div class="chips" id="times"></div></div>
@@ -2377,7 +2387,7 @@ const SYN = {
   dog: ["spca", "animal shelter"], cat: ["spca", "animal shelter"], pet: ["spca", "animal"], puppy: ["spca"], horse: ["riding", "equine"],
   coding: ["stem", "tech"], programming: ["stem", "tech"], computer: ["stem", "tech"], robotics: ["stem", "tech"], engineering: ["stem"],
   children: ["kids"], child: ["kids"], childcare: ["kids"], babysitting: ["kids"], tutor: ["homework", "reading buddies"], teaching: ["tutor", "camp", "class"], teacher: ["tutor", "camp", "class"],
-  gardening: ["garden"], theater: ["theatre"], drama: ["theatre"], acting: ["theatre"], elderly: ["senior"],
+  gardening: ["garden"], theater: ["theatre"], drama: ["theatre"], acting: ["theatre"], elderly: ["senior"], old: ["senior"], home: ["online", "virtual", "zoom"],
   nurse: ["hospital", "patient"], doctor: ["hospital", "patient"], medical: ["hospital", "patient"], medicine: ["hospital", "patient"], hospital: ["patient"],
   cooking: ["food", "kitchen"], baking: ["food", "kitchen"], homeless: ["food bank", "food rescue"], poverty: ["food bank", "food rescue"], charity: ["food bank", "fundrais"],
   remote: ["online", "virtual", "zoom"], virtual: ["online", "zoom"], online: ["virtual", "zoom"], photography: ["photo"], video: ["film", "media"],
@@ -2401,7 +2411,8 @@ function sorted(arr) {
   else if (state.sort === "age") a.sort((x, y) => (x.minAge ?? 99) - (y.minAge ?? 99) || x.title.localeCompare(y.title));
   else if (state.sort === "city") a.sort((x, y) => x.city.localeCompare(y.city) || x.org.localeCompare(y.org));
   else a.sort((x, y) => x.org.localeCompare(y.org) || x.title.localeCompare(y.title));
-  return a.sort((x, y) => p(x) - p(y));
+  const u = x => state.age && !x.minAge ? 1 : 0;   // with an age picked, places that say they take that age come before ones that don't list one
+  return a.sort((x, y) => p(x) - p(y) || (state.sort === "open" ? u(x) - u(y) : 0));
 }
 
 const STAR = '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.9 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>';
@@ -2454,6 +2465,8 @@ function render(still) {
   if (!topic) state.focus = false;
   $("focusBar").hidden = !state.focus;
   $("finder").hidden = state.focus;
+  $("foldT").textContent = tr("find.more");
+  $("foldPicked").textContent = [state.city !== "All" && cityName(state.city), state.cat !== "All" && catName(state.cat), state.time !== "All" && timeName(state.time)].filter(Boolean).join(" · ");
   const pc = $("pathChip");
   if (state.path) { const P = PATHS[state.path], pt = tr("path." + state.path + ".t"); pc.hidden = false; pc.textContent = tr("path.chip", { t: pt }) + "  ✕"; pc.setAttribute("aria-label", tr("path.chipAria", { t: pt })); pc.style.setProperty("--c", P.c); }
   else pc.hidden = true;
@@ -2893,7 +2906,10 @@ document.addEventListener("click", e => { if (!CLEAN && e.target.closest('a[href
 window.addEventListener("load", () => { if (!fromTile && !state.tile) route(false, true); openLinked(); });
 $("backHome").onclick = () => { backToTiles = true; morph($("h-find")); goView("home"); };
 $("allOpps").onclick = () => { state.cat = "All"; state.focus = false; syncChips(); tiles(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+const fold = shut => { $("finder").classList.toggle("folded", shut); $("foldBtn").setAttribute("aria-expanded", !shut); };
+$("foldBtn").onclick = () => fold(!$("finder").classList.contains("folded"));
 $("moreFilters").onclick = () => {
+  fold(false);
   state.focus = false; render();
   $("finder").classList.add("opening"); setTimeout(() => $("finder").classList.remove("opening"), 400);
 };
