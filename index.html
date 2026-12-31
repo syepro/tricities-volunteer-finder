@@ -816,6 +816,11 @@ details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } detai
   .fold-btn[aria-expanded="true"] svg { transform: rotate(180deg); } .finder.folded .fold-btn ~ div { display: none; } .finder:not(.h-form) { gap: 14px; } .page-head { margin-bottom: 24px; } .toolbar { margin-top: 26px; }
 }
 
+/* The star sits right beside the main button, as one pair */
+.act .go svg { flex: none; } .act { grid-template-columns: auto auto; justify-content: start; gap: 12px 8px; } .act .go { min-height: 44px; } .act .star { width: 44px; height: auto; min-height: 44px; align-self: stretch; } .act .mini, .act .checked { grid-column: 1 / -1; } .act .checked { margin-top: -4px; }
+@media (min-width: 901px) { .card { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) 212px; gap: 0 32px; } }
+@media (max-width: 900px) { .act { grid-template-columns: auto auto; } }
+
 .cityword { display: inline-block; }
 
 /* Filters: quiet labels, options that look tappable, one clearly picked */
