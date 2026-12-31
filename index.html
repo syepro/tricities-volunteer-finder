@@ -778,7 +778,7 @@ details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } detai
 .brand small { font-family: inherit; }
 
 @media (prefers-reduced-motion: no-preference) { .blank span { display: inline-block; } .blank.set span { animation: setin .28s cubic-bezier(.23,1,.32,1); } @keyframes setin { from { transform: translateY(.35em); opacity: 0; } } }
-.stop small { white-space: nowrap; } .stop .go-arrow { display: none; } .hero-inner { grid-template-columns: minmax(0, 1fr); } @media (min-width: 960px) { .hero-inner { grid-template-columns: minmax(0, 1fr) 310px; } } @media (max-width: 359px) { .stop b { font-size: 17px; } }
+.stop small { white-space: nowrap; } .stop .go-arrow { display: none; } .hero-inner { grid-template-columns: minmax(0, 1fr); } @media (min-width: 960px) { .hero-inner { grid-template-columns: minmax(0, 1fr) 330px; } } @media (max-width: 359px) { .stop b { font-size: 17px; } }
 .faq details { padding: 0; } .faq summary { padding-top: 16px; padding-bottom: 16px; } .faq details p { padding-bottom: 4px; }
 .tl .d { text-transform: none; letter-spacing: 0; font-size: 15px; }
 @media (prefers-color-scheme: dark) { html .path-panel .pp-grid b { color: color-mix(in srgb, var(--c) 45%, #fff); } }
@@ -802,6 +802,11 @@ details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } detai
 .flystar { position: fixed; left: 0; top: 0; z-index: 90; width: 26px; height: 26px; pointer-events: none; } .flystar svg { width: 26px; height: 26px; fill: var(--sun); stroke: #b97f0c; stroke-width: 1.4; stroke-linejoin: round; }
 @media (prefers-reduced-motion: no-preference) { .langfade::view-transition-old(root) { animation: lang-out .16s ease-out both; } .langfade::view-transition-new(root) { animation: lang-in .2s ease-out both; } @keyframes lang-out { to { opacity: 0; } } @keyframes lang-in { from { opacity: 0; } } }
 @media (prefers-reduced-motion: reduce) { .navlinks, .navlinks a, .blank > svg { transition: none !important; } }
+
+/* Big screens: everything grows a step, so the page doesn't look zoomed out */
+:root { --z: 1; } @media (min-width: 1360px) { :root { --z: 1.08; } } @media (min-width: 1600px) { :root { --z: 1.2; } } @media (min-width: 2200px) { :root { --z: 1.36; } }
+.wrap, .say-menu, .toast { zoom: var(--z); }
+@media (min-width: 1360px) { .hero-inner { padding-top: 44px; padding-bottom: calc((19.2vw + 6px) / var(--z)); } section[id], .bgroup { scroll-margin-top: calc(80px * var(--z)); } }
 
 .cityword { display: inline-block; }
 
@@ -2162,11 +2167,12 @@ function openSay(blank, byMouse) {
   }).join("");
   document.body.append(box); blank.classList.add("open"); sayMenu = { box, blank, sel };
   // Under the word, kept on the screen; above it if there's no room below
-  const r = blank.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight, rtl = document.documentElement.dir === "rtl", pad = 12;
+  const r = blank.getBoundingClientRect(), w = box.getBoundingClientRect().width, h = box.getBoundingClientRect().height, rtl = document.documentElement.dir === "rtl", pad = 12;
+  const z = parseFloat(getComputedStyle(box).zoom) || 1;   // big screens are scaled up
   const left = Math.max(pad, Math.min(rtl ? r.right - w : r.left, document.documentElement.clientWidth - w - pad));
-  if (r.bottom + 22 + h > innerHeight && r.top - 10 - h <= 60) box.style.maxHeight = Math.max(180, innerHeight - r.bottom - 22) + "px";   // short window: scroll inside the menu
+  if (r.bottom + 22 + h > innerHeight && r.top - 10 - h <= 60) box.style.maxHeight = Math.max(180, innerHeight - r.bottom - 22) / (parseFloat(getComputedStyle(box).zoom) || 1) + "px";   // short window: scroll inside the menu
   const up = r.bottom + 10 + h > innerHeight && r.top - 10 - h > 60;
-  box.style.left = left + scrollX + "px"; box.style.top = (up ? r.top - 10 - h : r.bottom + 10) + scrollY + "px"; box.classList.toggle("up", up);
+  box.style.left = (left + scrollX) / z + "px"; box.style.top = ((up ? r.top - 10 - h : r.bottom + 10) + scrollY) / z + "px"; box.classList.toggle("up", up);
   (box.querySelector('[aria-selected="true"]') || box.firstChild).focus({ preventScroll: true });
   box.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
@@ -2414,10 +2420,10 @@ function cardSpots(list) {
 }
 function glide(list, before) {
   if (!before) return;
-  let k = 0;
+  let k = 0; const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1;
   list.querySelectorAll(".card").forEach(c => {
     const r = c.getBoundingClientRect(); if (r.top > innerHeight + 200 || r.bottom < -200) return;
-    const was = before.get(c.dataset.l), dx = was ? was[0] - r.left : 0, dy = was ? was[1] - r.top : 0, ease = "cubic-bezier(.23,1,.32,1)";
+    const was = before.get(c.dataset.l), dx = was ? (was[0] - r.left) / z : 0, dy = was ? (was[1] - r.top) / z : 0, ease = "cubic-bezier(.23,1,.32,1)";
     if (was && Math.abs(dy) < 1400) { if (dx || dy) c.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 300, easing: ease }); }
     else c.animate([{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 240, delay: Math.min(k++, 6) * 25, easing: ease, fill: "backwards" });
   });
