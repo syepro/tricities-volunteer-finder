@@ -821,6 +821,12 @@ details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } detai
 @media (min-width: 901px) { .card { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) 212px; gap: 0 32px; } }
 @media (max-width: 900px) { .act { grid-template-columns: auto auto; } }
 
+/* Tidy-ups: every page title starts at the same height, controls line up, one line instead of two */
+#find, #beyond, #future, #guide, #hours { padding-top: 56px; } @media (max-width: 640px) { #find, #beyond, #future, #guide, #hours { padding-top: 36px; } }
+.bfilter select, .bfilter input { height: 50px; } .bfilter .chip { min-height: 50px; } .beyond-jump { margin: 0 0 8px; gap: 8px; } .bcity { border-bottom: 0; padding-bottom: 0; margin-bottom: 14px; }
+@media (max-width: 640px) { .bfilter { display: grid; grid-template-columns: 1fr 1fr; } .bfilter > div:first-child { grid-column: 1 / -1; } }
+#guide .faq { border-top: 0; } .next-link > span { display: block; text-wrap: balance; } .path .n { display: inline; margin-inline-start: 6px; }
+
 .cityword { display: inline-block; }
 
 /* Filters: quiet labels, options that look tappable, one clearly picked */
@@ -1089,7 +1095,7 @@ details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } detai
 <div class="toast" id="toast" role="status"></div>
 <div id="sheet" aria-hidden="true"></div>
 
-<script src="translations.js?v=b350b2c7"></script>
+<script src="translations.js?v=28e92c3c"></script>
 <script>
 // =====================================================================
 //  SETTINGS
@@ -1407,7 +1413,7 @@ const LISTINGS = [
   { title: "Youth animal volunteer", org: "BC SPCA", city: "Tri-Cities wide",
     paths: ["vet"],
     category: "Animals", minAge: 12, who: "12–15 with a parent; 16–18 alone in some roles",
-    desc: "Help care for animals at the SPCA. Ages 12–15 volunteer alongside a parent or guardian. Not every location takes under-16s.",
+    desc: "Help care for animals at the SPCA. Ages 12–15 volunteer alongside a parent or guardian. Not every location takes teens under 16.",
     how: "Click Apply Now and pick the nearest location. Tri-Cities contact: tricitiesvolunteers@spca.bc.ca.",
     status: "open", url: "https://spca.bc.ca/ways-to-help/volunteer/youth-volunteers/", checked: "2026-12-26" },
 
@@ -2104,6 +2110,7 @@ const PATHS = {
 //  COMING UP: dated items. Past dates hide themselves.
 // =====================================================================
 const TIMELINE = [   // wording is in translations.js (tl.<id>.l, .t, .n)
+  { id: "gvfb",   date: "2027-01-04", url: "https://foodbank.bc.ca/volunteer/individual-volunteers/" },
   { id: "parlez", date: "2027-01-08", url: "https://coqlibrary.ca/parlez-nous-en-francais/" },
   { id: "tac",    date: "2027-01-20", url: "https://coqlibrary.ca/teen-advisory-council/" },
   { id: "spring", date: "2027-01-31", url: "https://evergreenculturalcentre.ca/get-involved/volunteer-opportunities/" },
