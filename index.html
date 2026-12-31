@@ -2842,7 +2842,7 @@ function showPage(animate, back) {
     Object.assign(state, { city: cp || "All", age: ap, cat: "All", time: "All", path: null, q: "", focus: false, openOnly: false, savedOnly: false });
     $("q").value = ""; $("age").value = ap || ""; paths(); syncChips();
     cityPage = cp; agePage = ap; render();
-  } else if ((cityPage || agePage) && v === "find" && !fromTile) {   // left a city or age page for "Opportunities": show everything again
+  } else if ((cityPage || agePage) && !fromTile) {   // left a city or age page: drop its filter, or it would quietly stay on
     state.city = "All"; state.age = null; $("age").value = ""; cityPage = null; agePage = null; syncChips(); render();
   } else { cityPage = null; agePage = null; }
   if (v === "hours") requestAnimationFrame(() => H_TEXT.forEach(id => hGrow($(id))));
