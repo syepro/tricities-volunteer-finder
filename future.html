@@ -827,6 +827,10 @@ details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } detai
 @media (max-width: 640px) { .bfilter { display: grid; grid-template-columns: 1fr 1fr; } .bfilter > div:first-child { grid-column: 1 / -1; } }
 #guide .faq { border-top: 0; } .next-link > span { display: block; text-wrap: balance; } .path .n { display: inline; margin-inline-start: 6px; }
 
+/* Groups on the page for 12-year-olds */
+.agegroup { font-size: clamp(22px, 3vw, 28px); margin: 64px 0 0; padding-bottom: 14px; border-bottom: 2px solid var(--ink); } .agegroup:first-child { margin-top: 18px; } .agegroup small { font-size: 15px; color: var(--muted); font-weight: 600; letter-spacing: 0; } .grid:has(> .agegroup:first-child) { border-top: 0; }
+.empty.short { border-radius: 0; padding: 30px 0; border-bottom: 1px solid var(--line); }
+
 .cityword { display: inline-block; }
 
 /* Filters: quiet labels, options that look tappable, one clearly picked */
@@ -912,7 +916,7 @@ details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } detai
     <section class="block reveal about" data-view="home" aria-labelledby="h-about">
       <h2 id="h-about" data-i="about.h">Teen volunteering in Coquitlam, Port Coquitlam and Port Moody</h2>
       <p data-i="about.p">I'm a student in the Tri-Cities, and I made this to put teen volunteer spots in one place. There are libraries, city programs, salmon hatcheries, arts centres, food banks and more. It's free, and you don't need an account.</p>
-      <p data-i="about.ages">Browse by age: <a href="/age-13">13</a>, <a href="/age-14">14</a>, <a href="/age-15">15</a>, <a href="/age-16">16 and up</a>.</p>
+      <p data-i="about.ages">Browse by age: <a href="/age-12">12</a>, <a href="/age-13">13</a>, <a href="/age-14">14</a>, <a href="/age-15">15</a>, <a href="/age-16">16 and up</a>.</p>
       <p data-i="about.links">Browse by city: <a href="/coquitlam">Coquitlam</a>, <a href="/port-coquitlam">Port Coquitlam</a>, <a href="/port-moody">Port Moody</a>, or <a href="/beyond">nearby cities</a> like Burnaby and Vancouver.</p>
     </section>
 
@@ -1085,7 +1089,7 @@ details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } detai
 <footer>
   <div class="wrap">
     <div data-i="foot.1"><b>Tri-Cities Teen Volunteer Finder</b>, made by a student in the Tri-Cities.</div>
-    <div class="foot-browse" data-i="foot.browse"><a href="/coquitlam">Coquitlam</a> · <a href="/port-coquitlam">Port Coquitlam</a> · <a href="/port-moody">Port Moody</a> · <a href="/beyond">Nearby cities</a> · By age: <a href="/age-13">13</a> · <a href="/age-14">14</a> · <a href="/age-15">15</a> · <a href="/age-16">16+</a> · <a href="/hours">Hours log</a></div>
+    <div class="foot-browse" data-i="foot.browse"><a href="/coquitlam">Coquitlam</a> · <a href="/port-coquitlam">Port Coquitlam</a> · <a href="/port-moody">Port Moody</a> · <a href="/beyond">Nearby cities</a> · By age: <a href="/age-12">12</a> · <a href="/age-13">13</a> · <a href="/age-14">14</a> · <a href="/age-15">15</a> · <a href="/age-16">16+</a> · <a href="/hours">Hours log</a></div>
     <div data-i="foot.2">See something wrong, or know a spot I missed? Email <a href="mailto:hello@tricitiesvolunteer.ca">hello@tricitiesvolunteer.ca</a>.</div>
     <div data-i="foot.3">The date on each listing is when I last looked it up. Some ages come from the SD43 volunteer directory, and those say so. Things change, so check the organization's page before you apply.</div>
   </div>
@@ -1094,7 +1098,7 @@ details.how { border: 0; padding: 0; margin-top: 6px; font-size: 15.5px; } detai
 <div class="toast" id="toast" role="status"></div>
 <div id="sheet" aria-hidden="true"></div>
 
-<script src="translations.js?v=28e92c3c"></script>
+<script src="translations.js?v=10698a40"></script>
 <script>
 // =====================================================================
 //  SETTINGS
@@ -1130,6 +1134,7 @@ const icon = (cat) => `<svg viewBox="0 0 24 24" aria-hidden="true">${CATS[cat].s
 // =====================================================================
 //  LISTINGS: edit this list to add, update or remove opportunities.
 //  minAge:  number used by the age filter (null = not stated)
+//           "High school students" = 14, since SD43 high school starts in grade 9
 //  any:     true if the place says there is no minimum age
 //  who:     who can apply, in words
 //  status:  "open" (apply now), "seasonal" (opens at certain times), "full" (full right now)
@@ -1484,7 +1489,7 @@ const LISTINGS = [
   // ---------- Science, tech & older-teen programs ----------
   { title: "Learn to Code volunteer", org: "Code Ninjas Coquitlam", city: "Coquitlam",
     paths: ["eng", "edu"],
-    category: "Science & tech", also: ["Kids & tutoring"], minAge: null, who: "High school students (age not listed)",
+    category: "Science & tech", also: ["Kids & tutoring"], minAge: 14, who: "High school students (age not listed)",
     desc: "Help kids learn to code by building their own games at 1130 Austin Avenue. Knowing some basic coding helps. Code Ninjas is a business, so ask your school if the hours count.",
     when: "After-school and Saturday shifts, plus spring break. New volunteers go to an orientation first. The last ones were in March and November 2026.",
     time: ["regular", "breaks"],
@@ -1507,7 +1512,7 @@ const LISTINGS = [
     status: "open", url: "https://cyberseniors.org/", checked: "2026-12-30" },
   { title: "Junior Camp Leader", org: "Science World", city: "Vancouver",
     paths: ["eng", "edu"],
-    category: "Science & tech", also: ["Kids & tutoring"], minAge: null, who: "High school students (age not listed)",
+    category: "Science & tech", also: ["Kids & tutoring"], minAge: 14, who: "High school students (age not listed)",
     desc: "Help the camp leaders run Science World's science camps: hands-on activities, games and looking after campers.",
     when: "Applications closed June 28 in 2026, so check in spring.",
     time: ["breaks"],
@@ -1786,7 +1791,7 @@ const LISTINGS = [
   { title: "Track meet volunteer", org: "Coquitlam Cheetahs Track & Field Club", city: "Coquitlam",
     paths: ["sport"],
     category: "Recreation & events",
-    minAge: null,
+    minAge: 14,
     who: "High school students",
     desc: "Help at big track meets at Percy Perry Stadium: measure jumps and throws, rake the sand pit and set the high-jump bar. No experience needed, and each day counts as 8 hours. Food is provided.",
     when: "The home meet is around the end of May (May 30–31 in 2026). The club also hosted the BC Championships on July 3–5, 2026.",
@@ -1992,7 +1997,7 @@ const LISTINGS = [
     paths: ["arts", "edu"],
     category: "Arts & culture",
     also: ["Kids & tutoring"],
-    minAge: null,
+    minAge: 14,
     who: "High school students (age not listed)",
     desc: "Help with kids' art classes, summer art camps, gallery tours and community art events at the gallery in Deer Lake Park.",
     time: ["breaks"],
@@ -2152,8 +2157,10 @@ const PAGE_TITLES = {
 };
 let cityPage = null;
 // Age pages (/age-13 ...): the Opportunities list for one age
-const AGE_PAGE = { "age-13": 13, "age-14": 14, "age-15": 15, "age-16": 16 };
+const AGE_PAGE = { "age-12": 12, "age-13": 13, "age-14": 14, "age-15": 15, "age-16": 16 };
 let agePage = null;
+const takes = a => TRI_LIST.filter(l => l.any || (l.minAge && l.minAge <= a));   // places that say they take this age
+const opensAt = a => TRI_LIST.filter(l => l.minAge === a);
 const ageCount = a => TRI_LIST.filter(l => !l.minAge || l.minAge <= a).length;   // same rule as the age filter
 const cityCount = c => TRI_LIST.filter(l => l.city === c || l.city === "Tri-Cities wide").length;   // same rule as the city filter
 const $ = (id) => document.getElementById(id);
@@ -2512,7 +2519,7 @@ function render(still) {
   }
   if (agePage && state.age === agePage && state.city === "All" && !topic) {
     $("h-find").textContent = tr("age.h", { a: agePage });
-    $("findSub").textContent = tr("age.p", { a: agePage, n: ageCount(agePage) });
+    $("findSub").textContent = agePage === 12 ? tr("age.p12", { n: takes(12).length, m: opensAt(13).length }) : tr("age.p", { a: agePage, n: ageCount(agePage) });
   }
   if (!topic) state.focus = false;
   $("focusBar").hidden = !state.focus;
@@ -2535,11 +2542,22 @@ function render(still) {
     list.innerHTML = `<div class="empty"><b>${tr(state.savedOnly && !saved.size ? "empty.nosaved" : "empty.none")}</b>` +
       tr(state.savedOnly && !saved.size ? "empty.tipsaved" : "empty.tip") +
       `<br><br><button class="btn small" type="button" id="reset">${tr("empty.reset")}</button></div>`;
+    const others = state.age && !state.q && !state.savedOnly ? sorted(takes(state.age)).slice(0, 9) : [];
+    if (others.length) {   // nothing for this age here, so show places that do take it
+      list.innerHTML = `<div class="empty short"><b>${tr("empty.age", { a: state.age })}</b>${tr("empty.agetip", { a: state.age })}<br><br><button class="btn small" type="button" id="reset">${tr("empty.reset")}</button></div>` + others.map(cardHTML).join("");
+      bindStars(list);
+    }
     $("reset").onclick = reset;
     return;
   }
   const before = cardSpots(list);
-  list.innerHTML = (cut ? shown.slice(0, FIRST) : shown).map(cardHTML).join("");
+  const plain12 = agePage === 12 && state.age === 12 && !state.q && state.city === "All" && !topic && state.time === "All" && !state.path && !state.openOnly && !state.savedOnly && state.sort === "open";
+  if (plain12) {   // /age-12: sure things first, then ones to ask about, then what's next
+    $("moreWrap").hidden = true;
+    const yes = new Set(takes(12));
+    list.innerHTML = [["age.g1", shown.filter(l => yes.has(l))], ["age.g2", shown.filter(l => !yes.has(l))], ["age.g3", sorted(opensAt(13))]]
+      .map(([k, L]) => L.length ? `<h2 class="agegroup">${esc(tr(k, { a: 12, b: 13 }))} <small>${L.length}</small></h2>` + L.map(cardHTML).join("") : "").join("");
+  } else list.innerHTML = (cut ? shown.slice(0, FIRST) : shown).map(cardHTML).join("");
   bindStars(list); glide(list, before);
 }
 $("moreBtn").onclick = () => { showAll = true; render(true); const c = $("list").children[FIRST]; if (c) { c.tabIndex = -1; c.focus({ preventScroll: true }); } };
@@ -2838,7 +2856,7 @@ $("pathChip").onclick = () => { state.path = null; paths(); render(); };
 // =====================================================================
 //  PAGES: the header switches between views using #home, #find, #future, #guide
 // =====================================================================
-const VIEW_OF = { "": "home", home: "home", "age-13": "find", "age-14": "find", "age-15": "find", "age-16": "find", "coquitlam": "find", "port-coquitlam": "find", "port-moody": "find", find: "find", future: "future", beyond: "beyond", guide: "guide", hours: "hours", suggest: "guide" };
+const VIEW_OF = { "": "home", home: "home", "age-12": "find", "age-13": "find", "age-14": "find", "age-15": "find", "age-16": "find", "coquitlam": "find", "port-coquitlam": "find", "port-moody": "find", find: "find", future: "future", beyond: "beyond", guide: "guide", hours: "hours", suggest: "guide" };
 const viewHref = n => CLEAN ? (n === "home" ? "/" : "/" + n) : "#" + n;
 function currentKey() {
   const h = location.hash.replace("#", "");

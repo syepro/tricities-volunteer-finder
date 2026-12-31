@@ -87,12 +87,13 @@ for (const [slug, c] of [["coquitlam", "Coquitlam"], ["port-coquitlam", "Port Co
     h: EN["city.h"].replace("{c}", c), sub: EN["city.p"].replace("{c}", c).replace("{n}", L.length),
     list: L, ld: [itemList(`Teen volunteer opportunities in ${c}`, L, "/" + slug)] }));
 }
-for (const n of [13, 14, 15, 16]) {
-  const L = forAge(n);
+for (const n of [12, 13, 14, 15, 16]) {
+  const sure = tri.filter(l => l.any || (l.minAge && l.minAge <= n));
+  const L = n === 12 ? [...sure, ...forAge(n).filter(l => !sure.includes(l))] : forAge(n);   // for 12, places that say yes come first
   built.push(page("age-" + n, {
     title: PAGE_TITLES.age(n),
-    desc: `${L.length} places a ${n}-year-old can volunteer in Coquitlam, Port Coquitlam and Port Moody: libraries, city programs, arts centres, animal shelters and more.`,
-    h: EN["age.h"].replace("{a}", n), sub: EN["age.p"].replace("{a}", n).replace("{n}", L.length),
+    desc: n === 12 ? `Where a 12-year-old can volunteer in Coquitlam, Port Coquitlam and Port Moody: ${sure.length} places that say yes, more you can ask about, and what opens up at 13.` : `${L.length} places a ${n}-year-old can volunteer in Coquitlam, Port Coquitlam and Port Moody: libraries, city programs, arts centres, animal shelters and more.`,
+    h: EN["age.h"].replace("{a}", n), sub: n === 12 ? EN["age.p12"].replace("{n}", sure.length).replace("{m}", tri.filter(l => l.minAge === 13).length) : EN["age.p"].replace("{a}", n).replace("{n}", L.length),
     list: L, ld: [itemList(`Volunteer opportunities for ${n}-year-olds in the Tri-Cities`, L, "/age-" + n)] }));
 }
 built.push(page("beyond", {
